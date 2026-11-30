@@ -36,6 +36,13 @@ widget) et les scripts de build de ce dépôt.
 - l'ingénierie sociale et les attaques nécessitant un accès physique à un appareil déverrouillé ;
 - les rapports issus d'un scanner automatique sans impact démontré.
 
+## Dépendances connues acceptées
+
+- `minimatch` (déni de service, GHSA-g3hv-75wg-m249, modérée) : signalée par `npm audit` via
+  `electron-builder`, un outil de build Electron qui n'est pas embarqué dans l'application. Aucune
+  version corrigée n'est atteignable sans rétrograder `electron-builder`. Risque accepté, à
+  réévaluer à chaque mise à jour d'`electron-builder`.
+
 ## Données et vie privée
 
 - Pas de compte, pas de serveur : les préférences, modes et historique restent sur l'appareil
@@ -88,6 +95,13 @@ widget) and the build scripts in this repository.
 - vulnerabilities in third-party dependencies (Angular, Capacitor plugins…): report them to their maintainers;
 - social engineering and attacks that require physical access to an unlocked device;
 - automated scanner reports without a demonstrated impact.
+
+## Known accepted dependency advisories
+
+- `minimatch` (denial of service, GHSA-g3hv-75wg-m249, moderate): reported by `npm audit` via
+  `electron-builder`, an Electron build tool that is not shipped inside the application. No patched
+  version is reachable without downgrading `electron-builder`. Risk accepted, to be re-evaluated at
+  each `electron-builder` update.
 
 ## Data and privacy
 

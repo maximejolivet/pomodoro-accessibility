@@ -5,13 +5,18 @@ ANDROID_RAW := android/app/src/main/res/raw
 NODE_TS := node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON
 
 .DEFAULT_GOAL := help
-.PHONY: help install dev build watch test test-a11y sync sounds icons desktop-icons ui-icons clean ios android open-ios open-android electron-dev electron-dmg electron-win
+.PHONY: help install update dev build watch test test-a11y sync sounds icons desktop-icons ui-icons clean ios android open-ios open-android electron-dev electron-dmg electron-win
 
 help: ## Affiche cette aide
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
 
 install: ## Installe les dépendances
 	npm install
+
+update: ## Met à jour les dépendances (patch et mineures) puis lance l'audit de sécurité
+	npx -y npm-check-updates -u --target minor
+	npm install
+	-npm audit
 
 dev: ## Lance le serveur de dev (http://localhost:4200)
 	npx ng serve --open
