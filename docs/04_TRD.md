@@ -315,7 +315,7 @@ page (le logo, sans la version) prend ensuite le relais.
 
 ## Installation et commandes
 
-**Prérequis :** Node.js 24.15+ (voir `.nvmrc`) · npm 10+ · Xcode (iOS) · Android Studio (Android)
+**Prérequis :** Node.js 26.13+ (voir `.nvmrc`) · npm 10+ · Xcode (iOS) · Android Studio (Android)
 
 ```bash
 git clone <url-du-repo> pomodoro-tdah
@@ -748,7 +748,7 @@ all versions open the same way. The web boot screen (logo, without the version) 
 
 ## Installation and commands
 
-**Prerequisites:** Node.js 24.15+ (see `.nvmrc`) · npm 10+ · Xcode (iOS) · Android Studio (Android)
+**Prerequisites:** Node.js 26.13+ (see `.nvmrc`) · npm 10+ · Xcode (iOS) · Android Studio (Android)
 
 ```bash
 git clone <repo-url> pomodoro-tdah
