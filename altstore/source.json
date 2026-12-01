@@ -23,6 +23,15 @@
       ],
       "versions": [
         {
+          "version": "1.0.1",
+          "buildVersion": "2",
+          "date": "2026-12-01",
+          "localizedDescription": "Écran de démarrage natif sur iOS, nouvelle icône et mises à jour de sécurité.",
+          "downloadURL": "https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.1/Pomodoro-TDAH-1.0.1.ipa",
+          "size": 952438,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "1.0",
           "buildVersion": "1",
           "date": "2026-11-14",
