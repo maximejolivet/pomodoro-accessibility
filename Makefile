@@ -14,7 +14,7 @@ install: ## Installe les dépendances
 	npm install
 
 update: ## Met à jour les dépendances (patch et mineures) puis lance l'audit de sécurité
-	npx -y npm-check-updates -u --target minor
+	npx -y npm-check-updates -u --target minor --reject @axe-core/playwright
 	npm install
 	-npm audit
 
