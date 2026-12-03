@@ -241,7 +241,7 @@ description: Comprehensive UX/UI/Accessibility & Platform Compatibility Audit fo
 - [✓] PWA installable on home screen
 - [✓] Offline capability via service worker
 
-### iOS Support (Capacitor)
+### Android Support (Capacitor)
 - [✓] Haptic feedback via @capacitor/haptics
 - [✓] Local notifications via @capacitor/local-notifications
 - [✓] Screen-always-on via @capacitor-community/keep-awake
@@ -251,9 +251,7 @@ description: Comprehensive UX/UI/Accessibility & Platform Compatibility Audit fo
 
 ### Additional Plugins
 - @capacitor/app - App lifecycle & system events
-- @capacitor/filesystem - File I/O operations
 - @capacitor/android - Android native bridge
-- @capacitor/ios - iOS native bridge
 
 ---
 
@@ -265,7 +263,7 @@ description: Comprehensive UX/UI/Accessibility & Platform Compatibility Audit fo
 | UI | 5/5 |
 | Accessibility | 5/5 |
 | Mobile Responsiveness | 5/5 |
-| Android/iOS Support | 5/5 |
+| Android Support | 5/5 |
 
 **Overall: Production Ready [✓]**
 
@@ -279,7 +277,7 @@ description: Comprehensive UX/UI/Accessibility & Platform Compatibility Audit fo
 
 **Accessibility:** WCAG AA [✓] Keyboard [✓] Screen reader [✓] Contrast [✓] RTL [✓]
 
-**Mobile:** iOS [✓] Android [✓] PWA [✓] Offline [✓] Haptics [✓]
+**Mobile:** Android [✓] PWA [✓] Offline [✓] Haptics [✓]
 
 ---
 

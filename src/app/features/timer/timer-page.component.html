@@ -3,7 +3,7 @@
   [class.sport]="session.sportMode()"
   [style.--sport-c]="session.selectedPreset().color"
 >
-  <h1 class="sr-only">Pomodoro Accessibilité</h1>
+  <h1 class="sr-only">{{ i18n.t('app.name') }}</h1>
   <!-- Zone d'annonces vocales pour lecteurs d'écran -->
   <div
     aria-live="polite"
@@ -29,7 +29,7 @@
        alors que le panneau se déclare aria-modal -->
   <div
     class="stage-content"
-    [attr.inert]="showSheet || showTutorial() ? '' : null"
+    [attr.inert]="showSheet || showTutorial() || session.routineDetailsOpen() ? '' : null"
   >
     <!-- Reste affiché jusqu'à la prochaine action : une alerte qui passe se rate. -->
     <p
@@ -45,7 +45,7 @@
     </p>
 
     <app-timer-dial (openSettings)="openSheet()" />
-    <app-routine-strip />
+    <app-routine-rail />
 
     <a
       routerLink="/accessibility"
@@ -65,6 +65,7 @@
   </div>
 
   <app-settings-sheet [open]="showSheet" (closed)="onSheetClosed()" />
+  <app-routine-details />
 
   <!-- Au premier lancement seulement : cinq vues qui disent ce que fait l'application -->
   <app-tutorial *ngIf="showTutorial()" (closed)="onTutorialClosed()" />

@@ -13,7 +13,7 @@ Items are picked up as described in the [Kanban](docs/10_KANBAN.md); the require
 Things the automated checks cannot confirm. See the open questions of the
 [project brief](docs/01_PROJECT_BRIEF.md) and the native setup in the [TRD](docs/04_TRD.md).
 
-- [ ] `cap open ios` and `cap open android` still open the IDE now that `open` is overridden to v11
+- [ ] `cap open android` still opens the IDE now that `open` is overridden to v11
       (`package.json` → `overrides`). It works through `require(esm)`, which needs Node 24 or newer.
 - [ ] The dial on a real phone and a real tablet: the case was widened to 8 px from the screen edges, its
       height is capped by the screen, and the control buttons were shrunk to 72 / 52 px.
@@ -27,8 +27,6 @@ The versions in use are listed in the [TRD](docs/04_TRD.md).
 - [ ] **`@axe-core/playwright` 4.14**: pinned to `~4.13` because 4.14 adds `label-content-name-mismatch`,
       which fails 9 accessibility tests. Fix the accessible names (visible text must be part of the name),
       then lift the pin.
-- [ ] **`minimatch` advisories** (6 moderate, `npm audit`): they come from `electron-builder` and only
-      affect the desktop build. Upgrade `electron-builder` once a release fixes them without a breaking change.
 - [ ] **Renovate config migration**: let Renovate open its migration PR for `renovate.json`.
 - [x] Merge the open Gradle updates ([#13](https://github.com/maximejolivet/pomodoro-accessibility/pull/13),
       [#14](https://github.com/maximejolivet/pomodoro-accessibility/pull/14)).

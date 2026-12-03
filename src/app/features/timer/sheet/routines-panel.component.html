@@ -8,6 +8,7 @@
     <div
       class="routine-cell"
       *ngFor="let r of routineService.routines()"
+      [class.routine-cell-morning]="r.id === 'routine-morning'"
       [style.--c]="r.steps[0].color"
     >
       <button

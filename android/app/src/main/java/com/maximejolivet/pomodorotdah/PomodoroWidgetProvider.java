@@ -9,7 +9,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Build;
-import android.os.Bundle;
 import android.os.SystemClock;
 import android.util.TypedValue;
 import android.view.View;
@@ -18,20 +17,16 @@ import android.widget.RemoteViews;
 import java.util.Locale;
 
 /**
- * Widget d'écran d'accueil : le cadran de l'app, et sous lui le temps et le mode.
+ * Widget d'écran d'accueil : seulement le cadran du minuteur et son temps. Pas de mode,
+ * pas d'objectif de focus.
  *
- * Deux horloges cohabitent, et c'est ce qui rend le widget tenable pour la batterie :
- * le <b>chronomètre</b> égrène les secondes tout seul, sans que rien ne le réveille, et une
- * <b>alarme</b> ne redessine le cadran qu'au changement de graduation - une fois par minute.
- * Le décompte arrêté, l'alarme l'est aussi : un cadran figé n'a aucune raison de réveiller
- * le téléphone.
+ * Deux horloges cohabitent, et c'est ce qui le rend tenable pour la batterie : le
+ * <b>chronomètre</b> égrène les secondes tout seul, et une <b>alarme</b> ne redessine le
+ * cadran qu'au changement de graduation. Le décompte arrêté, l'alarme l'est aussi.
  */
 public class PomodoroWidgetProvider extends AppWidgetProvider {
 
     static final String ACTION_TICK = "com.maximejolivet.pomodorotdah.WIDGET_TICK";
-
-    /** Au-delà de cette largeur, le widget a la place d'afficher le temps à côté du cadran. */
-    private static final int WIDE_DP = 220;
 
     /** Le bitmap voyage par IPC : au-delà, la transaction casse. 320 px suffisent largement. */
     private static final int MAX_DIAL_PX = 320;
@@ -43,7 +38,7 @@ public class PomodoroWidgetProvider extends AppWidgetProvider {
     }
 
     @Override
-    public void onAppWidgetOptionsChanged(Context context, AppWidgetManager manager, int id, Bundle options) {
+    public void onAppWidgetOptionsChanged(Context context, AppWidgetManager manager, int id, android.os.Bundle options) {
         render(context, manager, id);
     }
 
@@ -68,29 +63,24 @@ public class PomodoroWidgetProvider extends AppWidgetProvider {
 
     private static void render(Context context, AppWidgetManager manager, int id) {
         WidgetState state = WidgetState.load(context);
-        Bundle options = manager.getAppWidgetOptions(id);
+        android.os.Bundle options = manager.getAppWidgetOptions(id);
         int widthDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 110);
         int heightDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110);
-        boolean wide = widthDp >= WIDE_DP;
 
-        RemoteViews views = new RemoteViews(
-            context.getPackageName(),
-            wide ? R.layout.widget_pomodoro_wide : R.layout.widget_pomodoro
-        );
+        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_pomodoro);
 
         views.setInt(R.id.widget_root, "setBackgroundResource",
             state.dark ? R.drawable.widget_bg_dark : R.drawable.widget_bg_light);
 
-        // Le cadran fait la hauteur disponible en large, la largeur en compact.
-        int sideDp = wide ? heightDp : widthDp;
-        int px = Math.min(MAX_DIAL_PX, Math.max(96, dpToPx(context, sideDp - 16)));
+        // Le cadran prend le plus petit côté disponible, le temps se pose dessous.
+        int sideDp = Math.min(widthDp, heightDp);
+        int px = Math.min(MAX_DIAL_PX, Math.max(96, dpToPx(context, sideDp - 40)));
         Bitmap dial = DialBitmap.render(
             state.dialUnits(), state.color, state.dark,
             state.inSeconds ? state.labelSecShort : null, px
         );
         views.setImageViewBitmap(R.id.widget_dial, dial);
 
-        views.setInt(R.id.widget_dot, "setColorFilter", state.color);
         int ink = state.dark ? 0xFFE8ECEE : 0xFF2F3336;
         int muted = state.dark ? 0xFFA0ABB1 : 0xFF5F6A6F;
 
@@ -103,31 +93,13 @@ public class PomodoroWidgetProvider extends AppWidgetProvider {
             }
             views.setViewVisibility(R.id.widget_time, View.VISIBLE);
             views.setViewVisibility(R.id.widget_time_static, View.GONE);
-            views.setTextColor(R.id.widget_time, wide ? state.color : ink);
+            views.setTextColor(R.id.widget_time, ink);
         } else {
             views.setChronometer(R.id.widget_time, SystemClock.elapsedRealtime(), null, false);
             views.setViewVisibility(R.id.widget_time, View.GONE);
             views.setViewVisibility(R.id.widget_time_static, View.VISIBLE);
             views.setTextViewText(R.id.widget_time_static, formatSeconds(state.secondsLeft()));
             views.setTextColor(R.id.widget_time_static, state.isPaused() ? muted : ink);
-        }
-
-        String name = state.isFinished() ? state.labelFinished : state.name;
-        views.setTextViewText(R.id.widget_mode, name);
-        views.setTextColor(R.id.widget_mode, wide ? ink : muted);
-
-        if (wide) {
-            views.setTextViewText(R.id.widget_state, state.isPaused() ? state.labelPaused : "");
-            views.setViewVisibility(R.id.widget_state, state.isPaused() ? View.VISIBLE : View.GONE);
-            views.setTextColor(R.id.widget_state, muted);
-
-            int focus = state.focusToday();
-            boolean reached = state.goalMinutes > 0 && focus >= state.goalMinutes;
-            views.setTextViewText(R.id.widget_goal_label, reached ? state.labelGoalReached : state.labelToday);
-            views.setTextViewText(R.id.widget_goal_value, focus + " / " + state.goalMinutes + " min");
-            views.setTextColor(R.id.widget_goal_label, muted);
-            views.setTextColor(R.id.widget_goal_value, muted);
-            views.setProgressBar(R.id.widget_goal, Math.max(1, state.goalMinutes), focus, false);
         }
 
         // Toucher le widget ouvre l'app, et rien d'autre : il montre, il ne commande pas.
@@ -145,8 +117,7 @@ public class PomodoroWidgetProvider extends AppWidgetProvider {
 
     /**
      * Pose l'alarme du prochain changement de graduation, et seulement si le décompte tourne.
-     * Une minute sur un cadran gradué en minutes ; cinq secondes quand il compte des secondes,
-     * où une alarme par seconde coûterait plus que ce qu'elle montre.
+     * Une minute sur un cadran gradué en minutes ; cinq secondes quand il compte des secondes.
      */
     private static void scheduleTick(Context context) {
         WidgetState state = WidgetState.load(context);
@@ -165,8 +136,8 @@ public class PomodoroWidgetProvider extends AppWidgetProvider {
         if (untilNext < 1000) untilNext += step;
         long at = System.currentTimeMillis() + untilNext;
 
-        // Alarme exacte quand le système l'accorde - toujours le cas avant Android 12 -
-        // sinon une alarme ordinaire : le cadran retardera un peu, il ne s'arrêtera pas.
+        // Alarme exacte quand le système l'accorde, sinon une alarme ordinaire : le cadran
+        // retardera un peu, il ne s'arrêtera pas.
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms.canScheduleExactAlarms()) {
             alarms.setExact(AlarmManager.RTC, at, pending);
         } else {

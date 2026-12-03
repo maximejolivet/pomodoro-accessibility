@@ -8,9 +8,8 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        // Plugins locaux à l'app : ils s'enregistrent avant que le bridge ne démarre.
+        // Plugin local à l'app : il s'enregistre avant que le bridge ne démarre.
         registerPlugin(WidgetBridgePlugin.class);
-        registerPlugin(LiveStatusPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

@@ -5,7 +5,6 @@
 | Cible       | Exigence                                                                                           |
 | ----------- | -------------------------------------------------------------------------------------------------- |
 | Navigateurs | Navigateurs modernes supportant Web Audio et les propriétés logiques CSS                           |
-| iOS         | iOS 15 ou plus                                                                                     |
 | Android     | Notifications à canaux ; la permission d'alarme exacte peut être nécessaire à partir d'Android 12  |
 | macOS, Windows | Application Electron : DMG macOS (Apple Silicon) et installeur Windows x64 |
 | Écrans      | Conception mobile d'abord ; thème clair et sombre ; sens d'écriture gauche→droite et droite→gauche |
@@ -18,7 +17,7 @@
 | Langage               | TypeScript                    | 6                              | Typage strict du domaine                                      |
 | Flux asynchrones      | RxJS                          | 7.8                            | Ticks du décompte                                             |
 | Styles                | Tailwind CSS + PostCSS        | 4 / 8                          | Utilitaires, jetons de thème                                  |
-| Natif                 | Capacitor                     | 8                              | Pont web ↔ iOS / Android                                      |
+| Natif                 | Capacitor                     | 8                              | Pont web ↔ Android                                      |
 | Bureau                | Electron, electron-builder    | 44 / 26                        | Application macOS et Windows |
 | Widget Android        | Java, `AppWidgetProvider`     | Android 7+ (API 24)            | Widget d'écran d'accueil                                      |
 | Tests unitaires       | Karma + Jasmine               | 6 / 7                          | Outillage en place, **aucune spécification écrite à ce jour** |
@@ -26,7 +25,7 @@
 | Exécution             | Node.js                       | ^24.15.0 (`engines`, `.nvmrc`) | Outillage et scripts                                          |
 
 Plugins Capacitor : `@capacitor/app`, `@capacitor/local-notifications`, `@capacitor/haptics`,
-`@capacitor/filesystem`, `@capacitor-community/keep-awake`, plus les plugins locaux Android `WidgetBridge` et `LiveStatus`.
+`@capacitor-community/keep-awake`, plus les plugins locaux Android `WidgetBridge` et `LiveStatus`.
 
 ## Intégration native
 
@@ -34,7 +33,6 @@ Plugins Capacitor : `@capacitor/app`, `@capacitor/local-notifications`, `@capaci
 
 | Plateforme | Mise en œuvre                                                                                                         |
 | ---------- | --------------------------------------------------------------------------------------------------------------------- |
-| iOS        | L'application écrit elle-même les WAV dans `Library/Sounds` au lancement, via `@capacitor/filesystem`                 |
 | Android    | `make sounds` copie les WAV dans `android/app/src/main/res/raw` ; l'application crée un canal de notification par son |
 
 ⚠️ **Un canal Android est immuable.** Son son est fixé à sa création : le recréer ne le change
@@ -87,7 +85,7 @@ requérir `SCHEDULE_EXACT_ALARM` dans `AndroidManifest.xml`. Aucun effet dans le
 `cancelPending()` filtre donc sur cette borne : sans ce filtre, le premier retour au premier plan
 effacerait tous les rappels (RG-22). Les jours sont convertis d'ISO 8601 vers la numérotation de
 Capacitor, qui compte à partir du dimanche. Android replace les rappels après un redémarrage
-(`LocalNotificationRestoreReceiver`), iOS les garde dans le centre de notifications.
+(`LocalNotificationRestoreReceiver`).
 
 L'appui sur un rappel est reçu par `localNotificationActionPerformed` : `extra.routineId` remonte
 jusqu'à `SessionService`, qui **arme** la routine sans la démarrer (RG-21).
@@ -114,7 +112,7 @@ permission.
 
 Le widget attend qu'on aille le voir ; celui-ci se pose sur l'écran verrouillé. Une seule
 méthode côté web - `LiveStatusService.update()` - reçoit **le même état que le widget**, au
-même moment. Elle n'agit que sur Android : iOS n'a ni widget ni Live Activity.
+même moment. Elle n'agit que sur Android.
 
 |                 | Android                                                     |
 | --------------- | ----------------------------------------------------------- |
@@ -183,8 +181,6 @@ L'application tourne aussi sur macOS et Windows, dans une fenêtre Electron (`el
 ## Guide du build mobile
 
 ```bash
-make ios          # première fois seulement
-make open-ios     # build + sync + Xcode
 
 make android      # première fois seulement
 make open-android # build + sync + Android Studio
@@ -206,8 +202,7 @@ Ils suivent une autre vie que les alertes de session :
   chaque semaine sans que l'app ait à s'exécuter ;
 - leurs identifiants partent de 1000, ce qui les met **hors de portée** de l'annulation faite
   à chaque retour au premier plan - sans cela, ouvrir l'app une fois effacerait les rappels ;
-- Android les replace après un redémarrage de l'appareil, iOS les garde dans le centre de
-  notifications ;
+- Android les replace après un redémarrage de l'appareil ;
 - l'appui ouvre l'app avec la routine armée sur le cadran : rien ne démarre tout seul.
 
 Ils empruntent le carillon de fin, faute de son propre à ce jour.
@@ -216,7 +211,6 @@ Ils empruntent le carillon de fin, faute de son propre à ce jour.
 
 Ils sont générés à partir des mêmes motifs que l'app (`src/app/core/helpers/sound-patterns.ts`) :
 
-- **iOS** : l'app écrit elle-même les WAV dans `Library/Sounds` au lancement, rien à faire ;
 - **Android** : `make sounds` (appelé par `make sync`) copie les WAV dans
   `android/app/src/main/res/raw`, et l'app crée un canal de notification par son.
 
@@ -258,7 +252,7 @@ Sur Android 12+, les alarmes exactes peuvent nécessiter la permission
 le dire : ⚙︎ → *Réglages* → **Tester une notification** en programme une à cinq secondes - le
 temps de verrouiller l'écran - et nomme ce qui manque le cas échéant (autorisation refusée,
 alarme exacte absente). Le lien **Autoriser les alarmes exactes** ouvre l'écran système
-« Alarmes et rappels » ; sur iOS et dans le navigateur, il annonce que cet écran n'existe pas.
+« Alarmes et rappels » ; dans le navigateur, il annonce que cet écran n'existe pas.
 
 ⚠️ Passer d'accordé à refusé depuis cet écran fait **redémarrer l'application** et efface les
 alarmes exactes déjà programmées : c'est le système Android qui l'impose, pas l'app.
@@ -268,7 +262,7 @@ alarmes exactes déjà programmées : c'est le système Android qui l'impose, pa
 Deux SVG, une commande :
 
 - `resources/app-icon.svg` - l'icône entière, boîtier compris, plein cadre : c'est le système
-  qui arrondit les coins (iOS) ;
+  qui arrondit les coins ;
 - `resources/app-icon-foreground.svg` - le cadran seul, sans boîtier, sur fond transparent. Il
   sert à l'icône adaptative d'Android, dont le fond est une couleur (`ic_launcher_background`,
   le bleu du boîtier) et la forme est découpée par le lanceur, et aux écrans de lancement
@@ -279,8 +273,6 @@ affiche l'app, donc les dégradés et le `mix-blend-mode` du cadran sortent iden
 
 | Sortie             | Détail                                                                           |
 | ------------------ | -------------------------------------------------------------------------------- |
-| iOS, icône         | `AppIcon-512@2x.png` (1024 px, sans canal alpha : l'App Store le refuse)         |
-| iOS, lancement     | rien de généré : `LaunchScreen.storyboard` pose `BootLogo.imageset` (de `favicon.svg`) |
 | Android, icônes    | `ic_launcher`, `ic_launcher_round` et `ic_launcher_foreground` sur cinq densités |
 | Android, lancement | `splash.png`, portrait et paysage, sur cinq densités                             |
 | Web                | `public/apple-touch-icon.png` (180 px)                                           |
@@ -289,33 +281,9 @@ Le dessin de l'avant-plan tient dans un disque de 63 unités sur les 108 de la t
 l'intérieur des 66 unités sûres : aucun masque de lanceur, si serré soit-il, ne mord sur
 l'anneau. À vérifier si l'on retouche le SVG.
 
-#### L'ouverture, en trois temps
-
-Sur **iOS** l'ouverture est beige : la même couleur (`#f5f2ea`) sert à l'écran de lancement, à la
-WebView et à la page, pour qu'aucune page blanche ne s'affiche pendant le chargement de l'app.
-
-1. **L'écran de lancement du système** (`LaunchScreen.storyboard`) - une image fixe : le logo
-   (`BootLogo`, 96 pt) centré sur le beige.
-2. **L'écran d'amorçage** - le même logo, centré et de même taille, avec la version de l'app en
-   dessous (`v1.0`, lue dans `MARKETING_VERSION`). Une vue native (`SceneDelegate.swift`) recouvre
-   la WebView jusqu'à ce que la page ait chargé ; dessous, `src/index.html` affiche déjà le même
-   logo et la même version en SVG et CSS en ligne, donc le relais se fait sans saut. La page
-   apprend la version par `AppBridgeViewController`. Angular remplace le contenu de `<app-root>`
-   dès qu'il démarre.
-3. **L'application**, qui reprend son propre thème.
-
-Le logo pulse doucement ; sous `prefers-reduced-motion` il reste immobile. Le fond de la WebView
-se règle dans `capacitor.config.ts` (`ios.backgroundColor`) ; la page passe d'elle-même sur un fond
-sombre quand le thème sombre est actif.
-
-Sur **Android**, l'écran de lancement ne change pas : noir, avec le cadran (`splash.png`). Sur
-Android 12 et au-delà, le système impose son propre écran ; `values-v31/styles.xml` lui donne le
-même noir et la même icône, pour que toutes les versions ouvrent pareil. L'écran d'amorçage de la
-page (le logo, sans la version) prend ensuite le relais.
-
 ## Installation et commandes
 
-**Prérequis :** Node.js 24.15+ (voir `.nvmrc`) · npm 10+ · Xcode (iOS) · Android Studio (Android)
+**Prérequis :** Node.js 26.13+ (voir `.nvmrc`) · npm 10+ · Android Studio (Android)
 
 ```bash
 git clone <url-du-repo> pomodoro-tdah
@@ -338,9 +306,9 @@ Lancer `make` seul affiche l'aide.
 | `make test-a11y`                      | Tests d'accessibilité (axe-core + clavier, via Playwright)                         |
 | `make sync`                           | Build, copie dans `www/`, `npx cap sync`, puis `make sounds`                       |
 | `make sounds`                         | Génère les sons de notification (WAV, crête à −1 dBFS) et les copie dans `res/raw` |
-| `make icons`                          | Génère icônes et écrans de lancement (iOS, Android, web) depuis `resources/*.svg`  |
-| `make ios` / `make android`           | Ajoute la plateforme native (une seule fois)                                       |
-| `make open-ios` / `make open-android` | Sync puis ouvre Xcode / Android Studio                                             |
+| `make icons`                          | Génère icônes et écrans de lancement (Android, web) depuis `resources/*.svg`  |
+| `make android`           | Ajoute la plateforme native (une seule fois)                                       |
+| `make open-android` | Sync puis ouvre Android Studio                                             |
 | `make electron-dev`                   | Build puis lance l'app Electron (macOS)                                            |
 | `make electron-dmg` / `electron-win`  | Génère le DMG macOS / l'installeur Windows x64 dans `release/`                     |
 | `make clean`                          | Supprime `dist/`, `www/`, `release/` et le cache Angular                                       |
@@ -354,7 +322,7 @@ La première exécution de `make test-a11y` demande le navigateur de test :
 ### Commandes
 
 Le `Makefile` est le point d'entrée (`make` seul affiche l'aide) : `install`, `dev`, `build`,
-`watch`, `test`, `sync`, `sounds`, `icon`, `ios`, `android`, `open-ios`, `open-android`, `clean`.
+`watch`, `test`, `sync`, `sounds`, `icon`, `android`, `open-android`, `clean`.
 Les scripts npm correspondants sont `start`, `build`, `watch`, `test`, `test:a11y`.
 
 ### Build web
@@ -369,7 +337,7 @@ Les scripts npm correspondants sont `start`, `build`, `watch`, `test`, `test:a11
 
 `make sync` : build → copie de `dist/pomodoro-tdah/browser` dans `www/` → `npx cap sync` →
 `make sounds` (génération des WAV et copie dans `res/raw` si le dossier Android existe).
-`make open-ios` / `make open-android` enchaînent `sync` puis l'ouverture de l'IDE natif.
+`make open-android` enchaîne `sync` puis l'ouverture de l'IDE natif.
 
 ### Intégration continue
 
@@ -385,8 +353,7 @@ La version de Node vient de `.nvmrc` ; le cache npm est activé.
 ### Déploiement
 
 Le build web est un ensemble de fichiers statiques : n'importe quel hébergement statique convient,
-sans variable d'environnement ni service annexe. Les versions mobiles sont produites depuis Xcode
-et Android Studio. Il n'existe pas de versions publiées : seule la dernière version de `main` est
+sans variable d'environnement ni service annexe. Les versions mobiles sont produites depuis Android Studio. Il n'existe pas de versions publiées : seule la dernière version de `main` est
 maintenue.
 
 ## Sécurité et confidentialité
@@ -421,7 +388,6 @@ maintenue.
 | ------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | Historique plafonné à 500 sessions                | Taille de `localStorage` ; au-delà, l'intérêt statistique est marginal                 |
 | Pas d'export de données par l'utilisateur         | Non spécifié à ce jour                                                                 |
-| Ni widget ni décompte permanent sur iOS           | Retirés ; seul Android les a                                                           |
 | Contrat `WidgetState` dupliqué TypeScript / Java  | Pas de génération de code ; toute évolution se fait des deux côtés                     |
 | Pas de tests avec lecteur d'écran réel            | Vérification automatique et revue de code seulement ; écart publié dans la déclaration |
 | Tests d'accessibilité sur Chromium seul           | Un seul moteur en CI                                                                   |
@@ -457,7 +423,6 @@ alternative et améliorée) où les symboles sont déjà ceux de la personne.
 | Target   | Requirement                                                                                   |
 | -------- | --------------------------------------------------------------------------------------------- |
 | Browsers | Modern browsers supporting Web Audio and CSS logical properties                               |
-| iOS      | iOS 15 or later                                                                               |
 | Android  | Channel-based notifications; the exact alarm permission may be required from Android 12       |
 | macOS, Windows | Electron app: macOS DMG (Apple Silicon) and Windows x64 installer |
 | Screens  | Mobile-first design; light and dark themes; left-to-right and right-to-left writing direction |
@@ -470,7 +435,7 @@ alternative et améliorée) où les symboles sont déjà ceux de la personne.
 | Language             | TypeScript                    | 6                              | Strict typing of the domain                            |
 | Asynchronous streams | RxJS                          | 7.8                            | Countdown ticks                                        |
 | Styles               | Tailwind CSS + PostCSS        | 4 / 8                          | Utilities, theme tokens                                |
-| Native               | Capacitor                     | 8                              | Web ↔ iOS / Android bridge                             |
+| Native               | Capacitor                     | 8                              | Web ↔ Android bridge                             |
 | Desktop              | Electron, electron-builder    | 44 / 26                        | macOS and Windows app |
 | Android widget       | Java, `AppWidgetProvider`     | Android 7+ (API 24)            | Home screen widget                                     |
 | Unit tests           | Karma + Jasmine               | 6 / 7                          | Tooling in place, **no specification written to date** |
@@ -478,7 +443,7 @@ alternative et améliorée) où les symboles sont déjà ceux de la personne.
 | Runtime              | Node.js                       | ^24.15.0 (`engines`, `.nvmrc`) | Tooling and scripts                                    |
 
 Capacitor plugins: `@capacitor/app`, `@capacitor/local-notifications`, `@capacitor/haptics`,
-`@capacitor/filesystem`, `@capacitor-community/keep-awake`, plus the local Android plugins `WidgetBridge` and `LiveStatus`.
+`@capacitor-community/keep-awake`, plus the local Android plugins `WidgetBridge` and `LiveStatus`.
 
 ## Native integration
 
@@ -486,7 +451,6 @@ Capacitor plugins: `@capacitor/app`, `@capacitor/local-notifications`, `@capacit
 
 | Platform | Implementation                                                                                                                     |
 | -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| iOS      | The application itself writes the WAV files into `Library/Sounds` at launch, via `@capacitor/filesystem`                           |
 | Android  | `make sounds` copies the WAV files into `android/app/src/main/res/raw`; the application creates one notification channel per sound |
 
 ⚠️ **An Android channel is immutable.** Its sound is fixed at creation: recreating it does not change it. A channel
@@ -534,8 +498,7 @@ in `AndroidManifest.xml`. No effect in the browser.
 
 `cancelPending()> therefore filters on this boundary: without that filter, the first return to the foreground would
 erase every reminder (RG-22). The days are converted from ISO 8601 to Capacitor's numbering, which counts from Sunday.
-Android reschedules the reminders after a restart (`LocalNotificationRestoreReceiver`); iOS keeps them in the
-notification centre.
+Android reschedules the reminders after a restart (`LocalNotificationRestoreReceiver`).
 
 A tap on a reminder is received by `localNotificationActionPerformed`: `extra.routineId` goes up to `SessionService`,
 which **arms** the routine without starting it (RG-21).
@@ -558,8 +521,7 @@ the system. On return, the test must be run again: it is the test that judges, n
 ### Persistent countdown outside the app
 
 The widget waits for you to look at it; this one sits on the locked screen. A single method on the web side -
-`LiveStatusService.update()` - receives **the same state as the widget**, at the same moment. It is active on Android
-only: iOS has neither a widget nor a Live Activity.
+`LiveStatusService.update()` - receives **the same state as the widget**, at the same moment. It is active on Android only.
 
 |                   | Android                                                     |
 | ----------------- | ----------------------------------------------------------- |
@@ -623,8 +585,6 @@ The application also runs on macOS and Windows, in an Electron window (`electron
 ## Mobile build guide
 
 ```bash
-make ios          # first time only
-make open-ios     # build + sync + Xcode
 
 make android      # first time only
 make open-android # build + sync + Android Studio
@@ -645,7 +605,7 @@ They follow a different life from session alerts:
   the app having to run;
 - their identifiers start at 1000, which puts them **out of reach** of the cancellation done on
   every return to the foreground - without this, opening the app once would erase the reminders;
-- Android re-schedules them after a device restart, iOS keeps them in the notification centre;
+- Android re-schedules them after a device restart;
 - tapping opens the app with the routine armed on the dial: nothing starts on its own.
 
 They borrow the end chime, as they have no sound of their own yet.
@@ -654,7 +614,6 @@ They borrow the end chime, as they have no sound of their own yet.
 
 They are generated from the same patterns as the app (`src/app/core/helpers/sound-patterns.ts`):
 
-- **iOS**: the app writes the WAV files into `Library/Sounds` itself at launch; nothing to do;
 - **Android**: `make sounds` (called by `make sync`) copies the WAV files into
   `android/app/src/main/res/raw`, and the app creates a notification channel per sound.
 
@@ -694,7 +653,7 @@ On Android 12+, exact alarms may require the `SCHEDULE_EXACT_ALARM` permission i
 `AndroidManifest.xml`. The app does not wait for the end of a session to tell you: ⚙︎ → *Settings* →
 **Test a notification** schedules one in one to five seconds - enough time to lock the screen - and
 names what is missing if necessary (permission refused, exact alarm absent). The **Allow exact
-alarms** link opens the system screen "Alarms & reminders"; on iOS and in the browser, it says that
+alarms** link opens the system screen "Alarms & reminders"; in the browser, it says that
 this screen does not exist.
 
 ⚠️ Switching from granted to refused on this screen **restarts the application** and erases the exact
@@ -704,8 +663,7 @@ alarms already scheduled: this is imposed by Android, not by the app.
 
 Two SVG files, one command:
 
-- `resources/app-icon.svg` - the whole icon, case included, full bleed: the system rounds the corners
-  (iOS);
+- `resources/app-icon.svg` - the whole icon, case included, full bleed: the system rounds the corners;
 - `resources/app-icon-foreground.svg` - the dial alone, without the case, on a transparent background.
   It is used for the Android adaptive icon, whose background is a colour (`ic_launcher_background`,
   the blue of the case) and whose shape is cut out by the launcher, and for the Android launch screens.
@@ -715,8 +673,6 @@ the app, so the gradients and the dial's `mix-blend-mode` come out identical:
 
 | Output          | Detail                                                                            |
 | --------------- | --------------------------------------------------------------------------------- |
-| iOS, icon       | `AppIcon-512@2x.png` (1024 px, no alpha channel: the App Store rejects it)        |
-| iOS, launch     | none generated: `LaunchScreen.storyboard` uses `BootLogo.imageset` (from `favicon.svg`) |
 | Android, icons  | `ic_launcher`, `ic_launcher_round` and `ic_launcher_foreground` at five densities |
 | Android, launch | `splash.png`, portrait and landscape, at five densities                           |
 | Web             | `public/apple-touch-icon.png` (180 px)                                            |
@@ -724,31 +680,9 @@ the app, so the gradients and the dial's `mix-blend-mode` come out identical:
 The foreground drawing fits in a 63-unit disc on the 108-unit canvas, so inside the 66 safe units: no
 launcher mask, however tight, bites into the ring. To be checked if the SVG is retouched.
 
-#### Opening, in three steps
-
-On **iOS** the opening is beige: the same colour (`#f5f2ea`) is used by the launch screen, the web view and
-the page, so that no white page shows while the app loads.
-
-1. **The system launch screen** (`LaunchScreen.storyboard`) - a fixed image: the logo (`BootLogo`,
-   96 pt) centred on beige.
-2. **The boot screen** - the same logo, centred and the same size, with the app version under it
-   (`v1.0`, read from `MARKETING_VERSION`). A native view (`SceneDelegate.swift`) is laid over the web view
-   until the page has loaded; under it, `src/index.html` already shows the same logo and version as inline
-   SVG and CSS, so the hand-over has no jump. The page learns the version from `AppBridgeViewController`.
-   Angular replaces the content of `<app-root>` once it starts.
-3. **The application**, which takes over its own theme.
-
-The logo pulses gently; under `prefers-reduced-motion` it stays still. The web view background is set in
-`capacitor.config.ts` (`ios.backgroundColor`); the page switches to a dark background by itself when the
-dark theme is on.
-
-On **Android** the launch screen is unchanged: black, with the dial (`splash.png`). On Android 12 and later,
-the system imposes its own screen; `values-v31/styles.xml` gives it the same black and the same icon, so that
-all versions open the same way. The web boot screen (logo, without the version) then takes over.
-
 ## Installation and commands
 
-**Prerequisites:** Node.js 24.15+ (see `.nvmrc`) · npm 10+ · Xcode (iOS) · Android Studio (Android)
+**Prerequisites:** Node.js 26.13+ (see `.nvmrc`) · npm 10+ · Android Studio (Android)
 
 ```bash
 git clone <repo-url> pomodoro-tdah
@@ -771,9 +705,9 @@ Running `make` on its own shows the help.
 | `make test-a11y`                      | Accessibility tests (axe-core + keyboard, via Playwright)                               |
 | `make sync`                           | Build, copy into `www/`, `npx cap sync`, then `make sounds`                             |
 | `make sounds`                         | Generates the notification sounds (WAV, peak at −1 dBFS) and copies them into `res/raw` |
-| `make icons`                          | Generates icons and launch screens (iOS, Android, web) from `resources/*.svg`           |
-| `make ios` / `make android`           | Adds the native platform (once only)                                                    |
-| `make open-ios` / `make open-android` | Syncs, then opens Xcode / Android Studio                                                |
+| `make icons`                          | Generates icons and launch screens (Android, web) from `resources/*.svg`           |
+| `make android`           | Adds the native platform (once only)                                                    |
+| `make open-android` | Syncs, then opens Android Studio                                                |
 | `make electron-dev`                   | Builds then runs the Electron app (macOS)                                 |
 | `make electron-dmg` / `electron-win`  | Builds the macOS DMG / the Windows x64 installer into `release/`          |
 | `make clean`                          | Removes `dist/`, `www/`, `release/` and the Angular cache                                           |
@@ -787,7 +721,7 @@ The first run of `make test-a11y` requires the test browser:
 ### Commands
 
 The `Makefile` is the entry point (`make` on its own shows the help): `install`, `dev`, `build`, `watch`, `test`, `sync`,
-`sounds`, `icon`, `ios`, `android`, `open-ios`, `open-android`, `clean`. The matching npm scripts are `start`, `build`, `watch`,
+`sounds`, `icon`, `android`, `open-android`, `clean`. The matching npm scripts are `start`, `build`, `watch`,
 `test`, `test:a11y`.
 
 ### Web build
@@ -801,7 +735,7 @@ The `Makefile` is the entry point (`make` on its own shows the help): `install`,
 ### Mobile chain
 
 `make sync`: build → copy of `dist/pomodoro-tdah/browser` into `www/` → `npx cap sync` → `make sounds` (generation of the WAV
-files and copy into `res/raw` if the Android folder exists). `make open-ios` / `make open-android` chain `sync` and then open the
+files and copy into `res/raw` if the Android folder exists). `make open-android` chains `sync` and then open the
 native IDE.
 
 ### Continuous integration
@@ -818,7 +752,7 @@ The Node version comes from `.nvmrc`; the npm cache is enabled.
 ### Deployment
 
 The web build is a set of static files: any static host will do, with no environment variable and no add-on service. The mobile
-versions are produced from Xcode and Android Studio. There are no published versions: only the latest version of `main` is maintained.
+versions are produced from Android Studio. There are no published versions: only the latest version of `main` is maintained.
 
 ## Security and privacy
 
@@ -850,7 +784,6 @@ versions are produced from Xcode and Android Studio. There are no published vers
 | ------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | History capped at 500 sessions                          | Size of `localStorage`; beyond that, the statistical value is marginal       |
 | No data export by the user                              | Not specified to date                                                        |
-| No widget or persistent countdown on iOS                | Removed; only Android has them                                               |
 | `WidgetState` contract duplicated in TypeScript / Java  | No code generation; any change is made on both sides                         |
 | No tests with a real screen reader                      | Automatic checks and code review only; the gap is published in the statement |
 | Accessibility tests on Chromium only                    | A single engine in CI                                                        |

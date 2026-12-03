@@ -46,7 +46,7 @@ export class HapticsService {
     this.haptics()
       .then(({ Haptics }) => Haptics.vibrate({ duration }))
       .catch(() => {
-        // pas de vibration sur cette plateforme (iOS sur le web, ordinateur) : le son,
+        // pas de vibration sur cette plateforme (navigateur, ordinateur) : le son,
         // la voix et le signal visuel restent
       });
   }
