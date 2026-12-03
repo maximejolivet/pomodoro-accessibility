@@ -140,6 +140,7 @@ export const en: Dictionary = {
   'routine.reminderHint': 'A notification at the set time: it opens the routine, ready to start',
   'routine.reminderTime': 'Time',
   'routine.reminderDays': 'Days',
+  'routine.reminderInvalid': 'To keep the reminder, set a time and at least one day. Otherwise, turn it off.',
   'routine.reminderAt': 'reminder at {time}',
   'routine.reminderWeb': 'On the web the reminder does not fire: it needs the Android app.',
 

@@ -140,6 +140,7 @@ export const ar: Dictionary = {
   'routine.reminderHint': 'إشعار في الوقت المحدد: يفتح الروتين جاهزًا للبدء',
   'routine.reminderTime': 'الوقت',
   'routine.reminderDays': 'الأيام',
+  'routine.reminderInvalid': 'للإبقاء على التذكير، حدِّد وقتًا ويومًا واحدًا على الأقل. وإلا فأوقفه.',
   'routine.reminderAt': 'تذكير في {time}',
   'routine.reminderWeb': 'على الويب لا يعمل التذكير: يحتاج تطبيق Android.',
 

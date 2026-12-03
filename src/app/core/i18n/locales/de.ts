@@ -140,6 +140,7 @@ export const de: Dictionary = {
   'routine.reminderHint': 'Eine Mitteilung zur eingestellten Zeit: sie öffnet die Routine, startklar',
   'routine.reminderTime': 'Uhrzeit',
   'routine.reminderDays': 'Tage',
+  'routine.reminderInvalid': 'Um die Erinnerung zu behalten, lege eine Uhrzeit und mindestens einen Tag fest. Sonst schalte sie aus.',
   'routine.reminderAt': 'Erinnerung um {time}',
   'routine.reminderWeb': 'Im Web kommt die Erinnerung nicht: sie braucht die Android-App.',
 

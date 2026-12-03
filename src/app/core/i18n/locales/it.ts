@@ -140,6 +140,7 @@ export const it: Dictionary = {
   'routine.reminderHint': "Una notifica all'ora indicata: apre la routine, pronta a partire",
   'routine.reminderTime': 'Ora',
   'routine.reminderDays': 'Giorni',
+  'routine.reminderInvalid': 'Per mantenere il promemoria, indica un orario e almeno un giorno. Altrimenti disattivalo.',
   'routine.reminderAt': 'promemoria alle {time}',
   'routine.reminderWeb': "Sul web il promemoria non parte: richiede l'app Android.",
 

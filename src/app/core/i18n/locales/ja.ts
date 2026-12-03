@@ -140,6 +140,7 @@ export const ja: Dictionary = {
   'routine.reminderHint': '決めた時刻に通知が届き、タップするとルーティンが開いて開始の準備ができる',
   'routine.reminderTime': '時刻',
   'routine.reminderDays': '曜日',
+  'routine.reminderInvalid': 'リマインダーを残すには、時刻と少なくとも1つの曜日を指定してください。そうでなければオフにしてください。',
   'routine.reminderAt': '{time} にリマインド',
   'routine.reminderWeb': 'ウェブ版では通知は届きません。Android アプリが必要です。',
 

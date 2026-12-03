@@ -139,6 +139,7 @@ export const fr = {
   'routine.reminderHint': "Une notification à l'heure dite : elle ouvre la routine, prête à démarrer",
   'routine.reminderTime': 'Heure',
   'routine.reminderDays': 'Jours',
+  'routine.reminderInvalid': 'Pour garder le rappel, indiquez une heure et au moins un jour. Sinon, désactivez-le.',
   'routine.reminderAt': 'rappel à {time}',
   'routine.reminderWeb': "Sur le web, le rappel ne part pas : il demande l'app Android.",
 
