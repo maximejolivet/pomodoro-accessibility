@@ -7,7 +7,7 @@ import { PreferencesService } from '../../../core/services/preferences.service';
 import { SessionService } from '../../../core/services/session.service';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { FlagComponent } from '../../../shared/components/flag/flag.component';
-import { canKeepAwake, canVibrate } from '../../../core/helpers/capabilities';
+import { canVibrate } from '../../../core/helpers/capabilities';
 
 /** Onglet « Réglages » : thème, son, langue, tutoriel. */
 @Component({
@@ -28,7 +28,6 @@ export class SettingsTabComponent {
 
   /** Un réglage qui ne peut rien faire sur cette plateforme n'est pas affiché. */
   readonly hasVibration = canVibrate();
-  readonly hasKeepAwake = canKeepAwake();
 
   setLanguage(choice: LangChoice): void {
     this.i18n.setChoice(choice);

@@ -59,7 +59,6 @@ export const pt: Dictionary = {
   'settings.hapticsHint': 'Um padrão diferente em cada marco',
   'settings.autoExtra': '+5 min automático no final',
   'settings.autoChain': 'Encadear trabalho → pausa',
-  'settings.keepAwake': 'Tela sempre ligada',
   'settings.language': 'Idioma',
   'settings.languageAuto': 'Auto',
   'settings.duration': 'Duração',

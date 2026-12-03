@@ -59,7 +59,6 @@ export const ja: Dictionary = {
   'settings.hapticsHint': '段階ごとに異なるパターン',
   'settings.autoExtra': '終了時に自動で+5分',
   'settings.autoChain': '作業 → 休憩を続ける',
-  'settings.keepAwake': '画面をつけたままにする',
   'settings.language': '言語',
   'settings.languageAuto': '自動',
   'settings.duration': '時間',

@@ -26,7 +26,6 @@
     "@angular/platform-browser": "^22.3.2",
     "@angular/platform-browser-dynamic": "^22.3.2",
     "@angular/router": "^22.3.2",
-    "@capacitor-community/keep-awake": "^8.0.1",
     "@capacitor/android": "^8.6.3",
     "@capacitor/app": "^8.1.2",
     "@capacitor/cli": "^8.6.3",

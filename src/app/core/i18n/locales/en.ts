@@ -59,7 +59,6 @@ export const en: Dictionary = {
   'settings.hapticsHint': 'A different pattern at each milestone',
   'settings.autoExtra': 'Auto +5 min at the end',
   'settings.autoChain': 'Chain work → break',
-  'settings.keepAwake': 'Keep screen on',
   'settings.language': 'Language',
   'settings.languageAuto': 'Auto',
   'settings.duration': 'Duration',

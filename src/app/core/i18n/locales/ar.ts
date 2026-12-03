@@ -59,7 +59,6 @@ export const ar: Dictionary = {
   'settings.hapticsHint': 'نمط مختلف عند كل مرحلة',
   'settings.autoExtra': '+5 دقائق تلقائيًا في النهاية',
   'settings.autoChain': 'تسلسل عمل ← استراحة',
-  'settings.keepAwake': 'إبقاء الشاشة مضاءة',
   'settings.language': 'اللغة',
   'settings.languageAuto': 'تلقائي',
   'settings.duration': 'المدة',

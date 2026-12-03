@@ -44,13 +44,6 @@
     </span>
     <input type="checkbox" role="switch" class="switch" [checked]="prefs.autoChain()" (change)="prefs.setAutoChain($any($event.target).checked)" [attr.aria-label]="i18n.t('settings.autoChain')" />
   </label>
-  <label class="setting" *ngIf="hasKeepAwake">
-    <span class="setting-label">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" /><path d="M12 6.5v3M9.5 8h5" /></svg>
-      {{ i18n.t('settings.keepAwake') }}
-    </span>
-    <input type="checkbox" role="switch" class="switch" [checked]="prefs.keepAwake()" (change)="session.setKeepAwake($any($event.target).checked)" [attr.aria-label]="i18n.t('settings.keepAwake')" />
-  </label>
   <label class="setting opendyslexic-setting">
     <span class="setting-label">
       <app-icon name="opendyslexic" aria-hidden="true"></app-icon>

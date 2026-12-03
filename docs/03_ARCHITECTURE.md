@@ -36,7 +36,6 @@ src/
     │       ├── speech.service.ts       # Temps restant dit à voix haute (Web Speech)
     │       ├── haptics.service.ts      # Motifs de vibration par palier (Capacitor Haptics)
     │       ├── notification.service.ts # Notifications locales Capacitor + sons natifs + rappels hebdomadaires
-    │       ├── keep-awake.service.ts   # Écran toujours allumé
     │       └── widget.service.ts       # État transmis au widget Android
     └── features/               # Une page par dossier
         ├── timer/
@@ -159,7 +158,6 @@ redemande le maintien d'écran.
 | `SpeechService`       | Annonce vocale (Web Speech)        |
 | `HapticsService`      | Motifs de vibration                |
 | `NotificationService` | Notifications locales              |
-| `KeepAwakeService`    | Maintien de l'écran                |
 | `WidgetService`       | Widget Android                     |
 | `I18nService`         | Langue et traduction               |
 
@@ -186,9 +184,6 @@ navigateur en propose une, et se masque si la synthèse manque.
 
 `NotificationService` - crée un canal Android par son, et un canal
 silencieux pour les alertes muettes.
-
-`KeepAwakeService` - vérifie le support, ignore les échecs, redemande le verrou au retour au
-premier plan.
 
 `WidgetService` - actif uniquement sur Android ; n'envoie que si l'état JSON a changé ; réessaie au
 changement suivant en cas d'échec.
@@ -389,7 +384,6 @@ src/
     │       ├── speech.service.ts       # Remaining time read aloud (Web Speech)
     │       ├── haptics.service.ts      # Vibration patterns per milestone (Capacitor Haptics)
     │       ├── notification.service.ts # Capacitor local notifications + native sounds + weekly reminders
-    │       ├── keep-awake.service.ts   # Screen kept on
     │       └── widget.service.ts       # State sent to the Android widget
     └── features/               # One page per folder
         ├── timer/
@@ -507,7 +501,6 @@ remaining notifications; on return it cancels them, catches up on the state and 
 | `SpeechService`       | Voice announcement (Web Speech) |
 | `HapticsService`      | Vibration patterns              |
 | `NotificationService` | Local notifications             |
-| `KeepAwakeService`    | Screen on                       |
 | `WidgetService`       | Android widget                  |
 | `I18nService`         | Language and translation        |
 
@@ -531,8 +524,6 @@ vibration does not exist (browser, computer).
 
 `NotificationService` - creates one Android channel per sound, and a silent
 channel for the silent alerts.
-
-`KeepAwakeService` - checks support, ignores failures, requests the lock again on return to the foreground.
 
 `WidgetService` - active only on Android; sends only if the JSON state has changed; retries at the next change on failure.
 

@@ -59,7 +59,6 @@ export const de: Dictionary = {
   'settings.hapticsHint': 'Ein eigenes Muster bei jeder Marke',
   'settings.autoExtra': 'Automatisch +5 min am Ende',
   'settings.autoChain': 'Arbeit → Pause verketten',
-  'settings.keepAwake': 'Bildschirm anlassen',
   'settings.language': 'Sprache',
   'settings.languageAuto': 'Auto',
   'settings.duration': 'Dauer',

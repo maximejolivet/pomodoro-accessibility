@@ -58,7 +58,6 @@ export const fr = {
   'settings.hapticsHint': 'Un motif différent à chaque palier',
   'settings.autoExtra': '+5 min auto à la fin',
   'settings.autoChain': 'Enchaîner travail → pause',
-  'settings.keepAwake': 'Écran toujours allumé',
   'settings.language': 'Langue',
   'settings.languageAuto': 'Auto',
   'settings.duration': 'Durée',

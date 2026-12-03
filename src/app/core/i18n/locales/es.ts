@@ -59,7 +59,6 @@ export const es: Dictionary = {
   'settings.hapticsHint': 'Un patrón distinto en cada aviso',
   'settings.autoExtra': '+5 min automático al final',
   'settings.autoChain': 'Encadenar trabajo → pausa',
-  'settings.keepAwake': 'Pantalla siempre encendida',
   'settings.language': 'Idioma',
   'settings.languageAuto': 'Auto',
   'settings.duration': 'Duración',

@@ -59,7 +59,6 @@ export const it: Dictionary = {
   'settings.hapticsHint': 'Uno schema diverso a ogni traguardo',
   'settings.autoExtra': '+5 min automatici alla fine',
   'settings.autoChain': 'Concatena lavoro → pausa',
-  'settings.keepAwake': 'Schermo sempre acceso',
   'settings.language': 'Lingua',
   'settings.languageAuto': 'Auto',
   'settings.duration': 'Durata',

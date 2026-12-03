@@ -18,7 +18,6 @@ import { routineRounds, routineSeconds, type Routine, type RoutineStep } from '.
 import type { ActiveSession } from '../models/session.model';
 import { HapticsService } from './haptics.service';
 import { HistoryService } from './history.service';
-import { KeepAwakeService } from './keep-awake.service';
 import { NotificationService } from './notification.service';
 import { AppStateService } from './app-state.service';
 import { PreferencesService } from './preferences.service';
@@ -49,7 +48,6 @@ export class SessionService {
   private readonly speech = inject(SpeechService);
   private readonly notifications = inject(NotificationService);
   private readonly appState = inject(AppStateService);
-  private readonly keepAwake = inject(KeepAwakeService);
   private readonly widget = inject(WidgetService);
   private readonly live = inject(LiveStatusService);
   private readonly i18n = inject(I18nService);
@@ -240,7 +238,6 @@ export class SessionService {
     this.timer.finished$.subscribe(lateBy => this.onFinished(lateBy));
     this.timer.isRunning$.subscribe(running => {
       this.isRunning.set(running);
-      this.keepAwake.set(running && this.prefs.keepAwake());
       this.syncWidget();
     });
 
@@ -283,7 +280,6 @@ export class SessionService {
     this.appState.isActive$.subscribe(isActive => {
       if (isActive) {
         this.notifications.cancelAll();
-        this.keepAwake.refresh();
         this.history.refreshDay();
       } else {
         this.scheduleAlerts();
@@ -557,11 +553,6 @@ export class SessionService {
       return;
     }
     this.say(this.i18n.t('notif.milestoneTitle', { m: MILESTONES[0] }));
-  }
-
-  setKeepAwake(on: boolean): void {
-    this.prefs.setKeepAwake(on);
-    this.keepAwake.set(on && this.isRunning());
   }
 
   // ---------- Sessions & enchaînement ----------
