@@ -55,11 +55,8 @@ export const en: Dictionary = {
 
   'settings.dark': 'Dark mode',
   'settings.sound': 'Sound',
-  'settings.haptics': 'Vibration',
-  'settings.hapticsHint': 'A different pattern at each milestone',
   'settings.autoExtra': 'Auto +5 min at the end',
   'settings.autoChain': 'Chain work → break',
-  'settings.keepAwake': 'Keep screen on',
   'settings.language': 'Language',
   'settings.languageAuto': 'Auto',
   'settings.duration': 'Duration',
@@ -143,6 +140,7 @@ export const en: Dictionary = {
   'routine.reminderHint': 'A notification at the set time: it opens the routine, ready to start',
   'routine.reminderTime': 'Time',
   'routine.reminderDays': 'Days',
+  'routine.reminderInvalid': 'To keep the reminder, set a time and at least one day. Otherwise, turn it off.',
   'routine.reminderAt': 'reminder at {time}',
   'routine.reminderWeb': 'On the web the reminder does not fire: it needs the Android app.',
 
@@ -191,6 +189,6 @@ export const en: Dictionary = {
   'tutorial.4.title': 'Modes and routines',
   'tutorial.4.text': 'In ⚙︎, pick a mode - work, break - or a routine: a sequence of steps in pictures that follow on their own.',
   'tutorial.5.title': 'Warned your way',
-  'tutorial.5.text': 'Three milestones announce the end: a sound, a vibration on phones, a coloured flash or the voice. It all lives in ⚙︎.',
+  'tutorial.5.text': 'Three milestones announce the end: a sound, a coloured flash or the voice. It all lives in ⚙︎.',
   'notif.channel.end': 'Timer end'
 };

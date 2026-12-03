@@ -55,11 +55,8 @@ export const ja: Dictionary = {
 
   'settings.dark': 'ダークモード',
   'settings.sound': '音',
-  'settings.haptics': '振動',
-  'settings.hapticsHint': '段階ごとに異なるパターン',
   'settings.autoExtra': '終了時に自動で+5分',
   'settings.autoChain': '作業 → 休憩を続ける',
-  'settings.keepAwake': '画面をつけたままにする',
   'settings.language': '言語',
   'settings.languageAuto': '自動',
   'settings.duration': '時間',
@@ -143,6 +140,7 @@ export const ja: Dictionary = {
   'routine.reminderHint': '決めた時刻に通知が届き、タップするとルーティンが開いて開始の準備ができる',
   'routine.reminderTime': '時刻',
   'routine.reminderDays': '曜日',
+  'routine.reminderInvalid': 'リマインダーを残すには、時刻と少なくとも1つの曜日を指定してください。そうでなければオフにしてください。',
   'routine.reminderAt': '{time} にリマインド',
   'routine.reminderWeb': 'ウェブ版では通知は届きません。Android アプリが必要です。',
 

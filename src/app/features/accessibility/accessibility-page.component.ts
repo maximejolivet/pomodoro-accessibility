@@ -7,7 +7,7 @@ import type { IconName } from '../../core/services/icons.service';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { DECLARATION_DATE, loadA11yText, type A11yText } from './accessibility.i18n';
 
-const PROFILE_ICONS: IconName[] = ['blind', 'keyboard', 'search', 'hearing', 'vibration', 'brain', 'font', 'image'];
+const PROFILE_ICONS: IconName[] = ['blind', 'keyboard', 'search', 'hearing', 'brain', 'font', 'image'];
 
 @Component({
   selector: 'app-accessibility-page',
@@ -26,6 +26,16 @@ export class AccessibilityPageComponent implements OnDestroy {
   readonly texts = signal<A11yText | null>(null);
   private readonly injector = inject(Injector);
   private focused = false;
+
+  /**
+   * Lien d'évitement. Le lien ordinaire change l'URL en « #contenu-principal », et le
+   * routeur, qui ne connaît pas ce fragment, renvoie sur le minuteur : on déplace le focus
+   * à la main, sans toucher à l'adresse.
+   */
+  skipToContent(event: Event): void {
+    event.preventDefault();
+    document.getElementById('contenu-principal')?.focus();
+  }
 
   /** Date d'établissement de la déclaration, écrite dans la langue affichée. */
   readonly declarationDate = computed(() =>

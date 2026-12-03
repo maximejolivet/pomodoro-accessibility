@@ -53,6 +53,8 @@ export class RoutinesPanelComponent {
   readonly openStep = signal<string | null>(null);
   /** Action destructive en attente de second appui. */
   readonly confirming = signal<'delete' | 'restore' | null>(null);
+  /** Rappel activé sans heure ou sans jour : l'enregistrement est refusé et le dit. */
+  readonly reminderError = signal(false);
 
   readonly activeRoutineId = computed(() => this.session.activeRoutine()?.id ?? null);
 
@@ -305,6 +307,12 @@ export class RoutinesPanelComponent {
   save(): void {
     const draft = this.draft();
     if (!draft) return;
+    // Sans heure ou sans jour, le rappel tombait en silence : on le dit et on garde l'éditeur ouvert
+    const { enabled, time, days } = draft.reminder;
+    if (enabled && (!time || !days.length)) {
+      this.reminderError.set(true);
+      return;
+    }
     const saved: Routine = {
       id: draft.routine.id,
       ...this.label(draft.name, draft.routine.nameKey, this.i18n.t('routine.new')),
@@ -369,6 +377,7 @@ export class RoutinesPanelComponent {
 
   private setDraft(draft: RoutineDraft | null): void {
     this.draft.set(draft);
+    this.reminderError.set(false);
     this.editing.emit(draft !== null);
     if (draft) this.revealChosenIcons();
   }

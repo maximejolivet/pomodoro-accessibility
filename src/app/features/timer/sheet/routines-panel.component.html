@@ -147,6 +147,8 @@
             name="reminder-time"
             required
             [(ngModel)]="d.reminder.time"
+            [attr.aria-invalid]="reminderError() && !d.reminder.time ? 'true' : null"
+            [attr.aria-describedby]="reminderError() ? 'reminder-error' : null"
           />
         </label>
 
@@ -171,6 +173,10 @@
 
         <p class="reminder-web" *ngIf="!isNative">
           {{ i18n.t("routine.reminderWeb") }}
+        </p>
+
+        <p class="reminder-error" id="reminder-error" role="alert" *ngIf="reminderError()">
+          {{ i18n.t("routine.reminderInvalid") }}
         </p>
       </ng-container>
     </div>

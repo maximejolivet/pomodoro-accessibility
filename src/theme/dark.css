@@ -31,6 +31,8 @@ app-root.dark {
   --neutral: #3a4248;
   --neutral-edge: #1a1e22;
   --range-bg: #15181b;
+  /* Clair sur fond sombre : le noir par défaut de l'anneau disparaît (1,67:1 sur Fermer). */
+  --focus-ring: #e8ecee;
   --backdrop: rgba(0, 0, 0, 0.55);
   /* Le rouge du thème clair ne donne que 2,6:1 sur une surface sombre. */
   --danger: #ff8a92;

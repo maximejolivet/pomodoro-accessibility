@@ -55,11 +55,8 @@ export const es: Dictionary = {
 
   'settings.dark': 'Modo oscuro',
   'settings.sound': 'Sonido',
-  'settings.haptics': 'Vibración',
-  'settings.hapticsHint': 'Un patrón distinto en cada aviso',
   'settings.autoExtra': '+5 min automático al final',
   'settings.autoChain': 'Encadenar trabajo → pausa',
-  'settings.keepAwake': 'Pantalla siempre encendida',
   'settings.language': 'Idioma',
   'settings.languageAuto': 'Auto',
   'settings.duration': 'Duración',
@@ -143,6 +140,7 @@ export const es: Dictionary = {
   'routine.reminderHint': 'Una notificación a la hora indicada: abre la rutina, lista para empezar',
   'routine.reminderTime': 'Hora',
   'routine.reminderDays': 'Días',
+  'routine.reminderInvalid': 'Para conservar el recordatorio, indica una hora y al menos un día. Si no, desactívalo.',
   'routine.reminderAt': 'recordatorio a las {time}',
   'routine.reminderWeb': 'En la web el recordatorio no suena: necesita la app de Android.',
 

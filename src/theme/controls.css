@@ -48,21 +48,29 @@
   font-variant-numeric: tabular-nums;
 }
 
+/*
+ * Zone de toucher de 44 px (WCAG 2.5.8 et notre seuil) : la piste reste une barre de
+ * 14 px, peinte dans la zone de contenu ; le remplissage transparent autour la rend
+ * cliquable. L'ombre intérieure est retirée : elle suivrait le bord de la zone de 44 px.
+ */
 .duration input {
   --c: #8b6fd6;
+  box-sizing: border-box;
   width: 100%;
-  height: 14px;
+  height: 44px;
   margin: 0;
+  padding: 15px 0;
   border-radius: 999px;
   appearance: none;
   -webkit-appearance: none;
-  background: linear-gradient(90deg, var(--c) var(--pct), var(--range-bg) var(--pct));
-  box-shadow: inset 0 2px 3px rgba(20, 40, 50, 0.25);
+  background: linear-gradient(90deg, var(--c) var(--pct), var(--range-bg) var(--pct)) content-box;
+  background-clip: content-box;
   cursor: pointer;
 }
 
 [dir='rtl'] .duration input {
-  background: linear-gradient(270deg, var(--c) var(--pct), var(--range-bg) var(--pct));
+  background: linear-gradient(270deg, var(--c) var(--pct), var(--range-bg) var(--pct)) content-box;
+  background-clip: content-box;
 }
 
 .duration input::-webkit-slider-thumb {
@@ -242,4 +250,13 @@
   .switch::after {
     transition: none;
   }
+}
+
+/*
+ * Anneau de focus pour tout élément qui n'a pas sa règle propre (bouton Fermer, etc.) :
+ * sans elle, le focus retombe sur le noir par défaut, invisible sur fond sombre.
+ */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }

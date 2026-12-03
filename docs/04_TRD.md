@@ -24,8 +24,7 @@
 | Tests d'accessibilité | Playwright + axe-core         | 1.63 / 4.13                    | Non-régression RGAA / WCAG                                    |
 | Exécution             | Node.js                       | ^24.15.0 (`engines`, `.nvmrc`) | Outillage et scripts                                          |
 
-Plugins Capacitor : `@capacitor/app`, `@capacitor/local-notifications`, `@capacitor/haptics`,
-`@capacitor-community/keep-awake`, plus les plugins locaux Android `WidgetBridge` et `LiveStatus`.
+Plugins Capacitor : `@capacitor/app`, `@capacitor/local-notifications`, `@capacitor/haptics`, plus les plugins locaux Android `WidgetBridge` et `LiveStatus`.
 
 ## Intégration native
 
@@ -442,8 +441,7 @@ alternative et améliorée) où les symboles sont déjà ceux de la personne.
 | Accessibility tests  | Playwright + axe-core         | 1.63 / 4.13                    | RGAA / WCAG regression testing                         |
 | Runtime              | Node.js                       | ^24.15.0 (`engines`, `.nvmrc`) | Tooling and scripts                                    |
 
-Capacitor plugins: `@capacitor/app`, `@capacitor/local-notifications`, `@capacitor/haptics`,
-`@capacitor-community/keep-awake`, plus the local Android plugins `WidgetBridge` and `LiveStatus`.
+Capacitor plugins: `@capacitor/app`, `@capacitor/local-notifications`, `@capacitor/haptics`, plus the local Android plugins `WidgetBridge` and `LiveStatus`.
 
 ## Native integration
 

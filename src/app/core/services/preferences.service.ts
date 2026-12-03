@@ -1,5 +1,4 @@
 import { Injectable, signal } from '@angular/core';
-import { Capacitor } from '@capacitor/core';
 import { readFlag, readOption, readPref, writeFlag, writePref } from '../helpers/storage';
 import { SPEECH_MODES, VISUAL_ALERTS, type SpeechMode, type VisualAlert } from '../models/preferences.model';
 
@@ -13,14 +12,10 @@ export class PreferencesService {
   readonly darkMode = signal(PreferencesService.initialDarkMode());
   readonly opendyslexic = signal(readFlag('opendyslexic', false));
   readonly sound = signal(readFlag('sound'));
-  /** Vibration : motif par palier, et confirmation au réglage. Seul canal d'alerte tactile. */
-  readonly haptics = signal(readFlag('haptics'));
   /** À 0, relance automatiquement 5 minutes pour terminer ce qui est en cours (sessions de travail). */
   readonly autoExtra = signal(readFlag('auto-extra'));
   /** Enchaîne automatiquement travail → pause → travail. */
   readonly autoChain = signal(readFlag('auto-chain', false));
-  /** Écran allumé : activé par défaut sur l'app native seulement, pas dans un navigateur. */
-  readonly keepAwake = signal(readFlag('keep-awake', Capacitor.isNativePlatform()));
   /** Signal visuel aux paliers et à la fin : la seule alerte qui reste sans le son. */
   readonly visualAlert = signal<VisualAlert>(readOption('visual-alert', VISUAL_ALERTS, 'soft'));
   /**
@@ -50,11 +45,6 @@ export class PreferencesService {
     writeFlag('sound', on);
   }
 
-  setHaptics(on: boolean): void {
-    this.haptics.set(on);
-    writeFlag('haptics', on);
-  }
-
   setAutoExtra(on: boolean): void {
     this.autoExtra.set(on);
     writeFlag('auto-extra', on);
@@ -63,11 +53,6 @@ export class PreferencesService {
   setAutoChain(on: boolean): void {
     this.autoChain.set(on);
     writeFlag('auto-chain', on);
-  }
-
-  setKeepAwake(on: boolean): void {
-    this.keepAwake.set(on);
-    writeFlag('keep-awake', on);
   }
 
   setVisualAlert(level: VisualAlert): void {

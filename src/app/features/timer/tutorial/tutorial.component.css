@@ -211,8 +211,9 @@
   --c: inherit;
   padding: 11px 18px;
   font-size: 15px;
-  background: color-mix(in srgb, var(--c) 65%, #000);
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+  /* Repli : sans couleur de vue, le fond retomberait sur le crème et le blanc n'aurait que 1,1:1. */
+  /* Pas d'ombre de texte : axe la prend pour la couleur de fond et fait tomber le contraste sous 4,5:1. */
+  background: color-mix(in srgb, var(--c, #8b6fd6) 65%, #000);
 }
 
 .btn-neutral {

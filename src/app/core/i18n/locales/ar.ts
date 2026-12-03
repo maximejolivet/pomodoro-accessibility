@@ -55,11 +55,8 @@ export const ar: Dictionary = {
 
   'settings.dark': 'الوضع الداكن',
   'settings.sound': 'الصوت',
-  'settings.haptics': 'الاهتزاز',
-  'settings.hapticsHint': 'نمط مختلف عند كل مرحلة',
   'settings.autoExtra': '+5 دقائق تلقائيًا في النهاية',
   'settings.autoChain': 'تسلسل عمل ← استراحة',
-  'settings.keepAwake': 'إبقاء الشاشة مضاءة',
   'settings.language': 'اللغة',
   'settings.languageAuto': 'تلقائي',
   'settings.duration': 'المدة',
@@ -143,6 +140,7 @@ export const ar: Dictionary = {
   'routine.reminderHint': 'إشعار في الوقت المحدد: يفتح الروتين جاهزًا للبدء',
   'routine.reminderTime': 'الوقت',
   'routine.reminderDays': 'الأيام',
+  'routine.reminderInvalid': 'للإبقاء على التذكير، حدِّد وقتًا ويومًا واحدًا على الأقل. وإلا فأوقفه.',
   'routine.reminderAt': 'تذكير في {time}',
   'routine.reminderWeb': 'على الويب لا يعمل التذكير: يحتاج تطبيق Android.',
 

@@ -89,7 +89,6 @@ export class TimerService {
     this.stopTimer$.next();
     this.timeLeft.next(0);
     this.isRunning.next(false);
-    // La vibration de fin est jouée par `SessionService` : lui seul connaît le réglage
     this.finished.next(-left);
   }
 

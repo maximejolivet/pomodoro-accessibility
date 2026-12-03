@@ -39,6 +39,8 @@ app-root {
   --neutral: #e6eaeb;
   --neutral-edge: #b9c3c6;
   --range-bg: #dfe5e7;
+  /* Anneau de focus : contraste d'au moins 3:1 sur les fonds clairs de l'app. */
+  --focus-ring: #1d2b3a;
   --backdrop: rgba(20, 35, 40, 0.35);
   --bar: #8b6fd6;
   /* Rouge des actions destructives : 4,9:1 sur --surface-hi. */

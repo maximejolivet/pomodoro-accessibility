@@ -55,11 +55,8 @@ export const pt: Dictionary = {
 
   'settings.dark': 'Modo escuro',
   'settings.sound': 'Som',
-  'settings.haptics': 'Vibração',
-  'settings.hapticsHint': 'Um padrão diferente em cada marco',
   'settings.autoExtra': '+5 min automático no final',
   'settings.autoChain': 'Encadear trabalho → pausa',
-  'settings.keepAwake': 'Tela sempre ligada',
   'settings.language': 'Idioma',
   'settings.languageAuto': 'Auto',
   'settings.duration': 'Duração',
@@ -143,6 +140,7 @@ export const pt: Dictionary = {
   'routine.reminderHint': 'Uma notificação à hora marcada: abre a rotina, pronta a começar',
   'routine.reminderTime': 'Hora',
   'routine.reminderDays': 'Dias',
+  'routine.reminderInvalid': 'Para manter o lembrete, indique uma hora e pelo menos um dia. Caso contrário, desative-o.',
   'routine.reminderAt': 'lembrete às {time}',
   'routine.reminderWeb': 'Na web o lembrete não toca: precisa da app Android.',
 

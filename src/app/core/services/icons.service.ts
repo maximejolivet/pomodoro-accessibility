@@ -10,7 +10,7 @@ export type IconName =
   | 'art' | 'music' | 'tools' | 'wrench' | 'computer' | 'email' | 'phone' | 'folder' | 'files' | 'moon'
   | 'bookshelf' | 'yoga' | 'clock' | 'run'
   // Accessibility icons
-  | 'blind' | 'keyboard' | 'search' | 'hearing' | 'vibration' | 'brain' | 'font' | 'image' | 'accessibility' | 'opendyslexic'
+  | 'blind' | 'keyboard' | 'search' | 'hearing' | 'brain' | 'font' | 'image' | 'accessibility' | 'opendyslexic'
   // UI icons
   | 'play' | 'pause' | 'reset' | 'lock' | 'unlock' | 'edit' | 'delete' | 'add' | 'close'
   | 'settings' | 'theme-light' | 'theme-dark' | 'language' | 'help'
@@ -67,7 +67,6 @@ export const ICON_COLOR_MAP: Record<IconName, string> = {
   'keyboard': '#666666',
   'search': '#666666',
   'hearing': '#666666',
-  'vibration': '#666666',
   'font': '#666666',
   'image': '#666666',
   'accessibility': '#5b3fb0',
@@ -136,7 +135,6 @@ export const EMOJI_TO_ICON_MAP: Record<string, IconName> = {
   '⌨️': 'keyboard',
   '🔍': 'search',
   '🦻': 'hearing',
-  '📳': 'vibration',
   '🔤': 'font',
   '🖼️': 'image'
 };

@@ -87,7 +87,6 @@ la session (RG-14).
 | `visual-alert`  | Alerte visuelle            | `'off'` \| `'soft'` \| `'strong'` (défaut : soft)                    |
 | `auto-extra`    | Prolongation +5 min        | `'on'` \| `'off'` (défaut : on)                                      |
 | `auto-chain`    | Enchaînement automatique   | `'on'` \| `'off'` (défaut : off)                                     |
-| `keep-awake`    | Écran allumé               | `'on'` \| `'off'` (défaut : on dans l'app native, off dans le navigateur)                                      |
 | `speech`        | Annonce vocale             | `'off'` \| `'milestones'` \| `'minutes'` (défaut : off)              |
 | `tutorial-seen` | Tutoriel d'accueil déjà vu | `'on'` \| `'off'` (défaut : off - il se montre au premier lancement) |
 | `lang`          | Langue                     | code de langue ou `'auto'`                                           |
@@ -220,7 +219,6 @@ working and the settings only last for the session (RG-14).
 | `visual-alert`  | Visual alert                  | `'off'` \| `'soft'` \| `'strong'` (default: soft)           |
 | `auto-extra`    | +5 min extension              | `'on'` \| `'off'` (default: on)                             |
 | `auto-chain`    | Automatic chaining            | `'on'` \| `'off'` (default: off)                            |
-| `keep-awake`    | Screen on                     | `'on'` \| `'off'` (default: on in the native app, off in the browser)                             |
 | `speech`        | Voice announcement            | `'off'` \| `'milestones'` \| `'minutes'` (default: off)     |
 | `tutorial-seen` | Welcome tutorial already seen | `'on'` \| `'off'` (default: off - it shows on first launch) |
 | `lang`          | Language                      | language code or `'auto'`                                   |
