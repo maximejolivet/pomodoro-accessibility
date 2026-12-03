@@ -114,15 +114,11 @@ async function main(): Promise<void> {
   }
 
   /**
-   * Écrans de lancement : le cadran seul, sans le boîtier de l'icône - son cadre carré ferait
-   * une vignette posée au milieu de l'écran, là où le cadran se pose sur le fond de l'app.
-   * L'avant-plan porte déjà sa marge (63 unités de dessin sur 108), d'où le facteur généreux.
+   * Écrans de lancement : fond noir plein, sans logo. Le logo n'apparaît pas avant l'ouverture
+   * de l'app ; il reste dans l'icône et dans l'écran d'amorçage du web.
    */
-  const centered = (w: number, h: number) => {
-    const icon = Math.round(Math.min(w, h) * 0.55);
-    return `<div style="width:${w}px;height:${h}px;background:${SPLASH_BG};display:flex;
-      align-items:center;justify-content:center">${sized(FOREGROUND, icon)}</div>`;
-  };
+  const centered = (w: number, h: number) =>
+    `<div style="width:${w}px;height:${h}px;background:${SPLASH_BG}"></div>`;
 
   for (const { dir, w, h } of SPLASHES) {
     write(
