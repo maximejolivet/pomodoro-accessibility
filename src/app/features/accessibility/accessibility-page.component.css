@@ -56,6 +56,16 @@
   text-decoration-thickness: 2px;
 }
 
+/*
+ * L'en-tête reste collé en haut : sans marge, un lien amené en focus par la tabulation
+ * peut se retrouver entièrement caché dessous (WCAG 2.4.11). La marge laisse la place
+ * de l'en-tête, qui fait 98 px à 375 px de large et grandit sur un écran plus étroit.
+ */
+.accessibility-page a,
+.accessibility-page button {
+  scroll-margin-top: 112px;
+}
+
 .accessibility-header h1 {
   scroll-margin-top: 80px;
   font-size: 1.5em;

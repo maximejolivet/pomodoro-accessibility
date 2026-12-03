@@ -1224,3 +1224,35 @@ test.describe('écran de démarrage', () => {
     expect(await animationName()).toBe('none');
   });
 });
+
+test.describe('focus non masqué (WCAG 2.4.11)', () => {
+  // L'en-tête de la page accessibilité reste collé en haut : un élément amené en focus
+  // ne doit jamais se retrouver entièrement dessous.
+  for (const [width, height] of [[375, 812], [320, 640]] as const) {
+    test(`chaque lien et bouton du contenu est visible sous l'en-tête, ${width}×${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto('/accessibility');
+      await ready(page);
+
+      const targets = page.locator('.accessibility-container a[href], .accessibility-container button');
+      const count = await targets.count();
+      expect(count).toBeGreaterThan(0);
+
+      const hidden: string[] = [];
+      // En remontant depuis le bas, le navigateur place l'élément en haut de l'écran : c'est
+      // là que l'en-tête collant le cache. On part donc du bas de page pour chaque élément.
+      for (let i = count - 1; i >= 0; i--) {
+        const target = targets.nth(i);
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+        await target.focus();
+        const result = await page.evaluate(el => {
+          const header = document.querySelector('.accessibility-header')!.getBoundingClientRect();
+          const box = el.getBoundingClientRect();
+          return { top: box.top, bottom: box.bottom, headerBottom: header.bottom, text: (el.textContent ?? '').trim().slice(0, 40) };
+        }, await target.elementHandle());
+        if (result.top < result.headerBottom - 0.5) hidden.push(`${result.text} (haut ${Math.round(result.top)} < en-tête ${Math.round(result.headerBottom)})`);
+      }
+      expect(hidden).toEqual([]);
+    });
+  }
+});
