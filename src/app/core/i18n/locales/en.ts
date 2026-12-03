@@ -1,6 +1,15 @@
 import type { Dictionary } from '../i18n.model';
 
 export const en: Dictionary = {
+  'app.name': 'Pomodoro Accessibility',
+  'routine.details': 'Routine details',
+  'routine.todo': 'to come',
+  'routine.morning': 'Morning',
+  'routine.morning.shower': 'Shower',
+  'routine.morning.breakfast': 'Breakfast',
+  'routine.morning.teeth': 'Brush teeth',
+  'routine.morning.dress': 'Get dressed',
+  'routine.morning.bag': 'Pack my bag',
   'state.running': 'Running',
   'state.paused': 'Paused',
   'state.finished': 'Done',
@@ -182,6 +191,6 @@ export const en: Dictionary = {
   'tutorial.4.title': 'Modes and routines',
   'tutorial.4.text': 'In ⚙︎, pick a mode - work, break - or a routine: a sequence of steps in pictures that follow on their own.',
   'tutorial.5.title': 'Warned your way',
-  'tutorial.5.text': 'Three milestones announce the end: a sound, a vibration, a coloured flash or the voice. It all lives in ⚙︎.',
+  'tutorial.5.text': 'Three milestones announce the end: a sound, a vibration on phones, a coloured flash or the voice. It all lives in ⚙︎.',
   'notif.channel.end': 'Timer end'
 };

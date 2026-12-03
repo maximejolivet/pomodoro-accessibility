@@ -1,6 +1,15 @@
 import type { Dictionary } from '../i18n.model';
 
 export const ar: Dictionary = {
+  'app.name': 'بومودورو لإمكانية الوصول',
+  'routine.details': 'تفاصيل الروتين',
+  'routine.todo': 'قادمة',
+  'routine.morning': 'الصباح',
+  'routine.morning.shower': 'الاستحمام',
+  'routine.morning.breakfast': 'الإفطار',
+  'routine.morning.teeth': 'تنظيف الأسنان',
+  'routine.morning.dress': 'ارتداء الملابس',
+  'routine.morning.bag': 'تجهيز الحقيبة',
   'state.running': 'قيد التشغيل',
   'state.paused': 'متوقف مؤقتًا',
   'state.finished': 'انتهى',
@@ -182,6 +191,6 @@ export const ar: Dictionary = {
   'tutorial.4.title': 'الأوضاع والروتينات',
   'tutorial.4.text': 'من ⚙︎ اختر وضعًا - عمل أو استراحة - أو روتينًا: سلسلة خطوات بالصور تتتابع من تلقاء نفسها.',
   'tutorial.5.title': 'تنبيه على طريقتك',
-  'tutorial.5.text': 'ثلاث محطات تُعلن النهاية: صوت أو اهتزاز أو وميض ملوّن أو صوت ناطق. كل ذلك يُضبط في ⚙︎.',
+  'tutorial.5.text': 'ثلاث محطات تُعلن النهاية: صوت أو اهتزاز على الهاتف أو وميض ملوّن أو صوت ناطق. كل ذلك يُضبط في ⚙︎.',
   'notif.channel.end': 'نهاية المؤقت'
 };
