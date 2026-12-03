@@ -1,6 +1,15 @@
 import type { Dictionary } from '../i18n.model';
 
 export const pt: Dictionary = {
+  'app.name': 'Pomodoro Acessibilidade',
+  'routine.details': 'Detalhes da rotina',
+  'routine.todo': 'a seguir',
+  'routine.morning': 'Manhã',
+  'routine.morning.shower': 'Banho',
+  'routine.morning.breakfast': 'Café da manhã',
+  'routine.morning.teeth': 'Escovar os dentes',
+  'routine.morning.dress': 'Vestir-se',
+  'routine.morning.bag': 'Arrumar a mochila',
   'state.running': 'Em andamento',
   'state.paused': 'Em pausa',
   'state.finished': 'Concluído',
@@ -135,7 +144,7 @@ export const pt: Dictionary = {
   'routine.reminderTime': 'Hora',
   'routine.reminderDays': 'Dias',
   'routine.reminderAt': 'lembrete às {time}',
-  'routine.reminderWeb': 'Na web o lembrete não toca: precisa da app iOS ou Android.',
+  'routine.reminderWeb': 'Na web o lembrete não toca: precisa da app Android.',
 
   'stats.focus': 'Foco hoje',
   'stats.sessions': 'Sessões',
@@ -182,6 +191,6 @@ export const pt: Dictionary = {
   'tutorial.4.title': 'Modos e rotinas',
   'tutorial.4.text': 'Em ⚙︎, escolhe um modo - trabalho, pausa - ou uma rotina: uma série de passos em imagens que se encadeiam sozinhos.',
   'tutorial.5.title': 'Avisado à tua maneira',
-  'tutorial.5.text': 'Três marcos anunciam o fim: um som, uma vibração, um clarão colorido ou a voz. Tudo se ajusta em ⚙︎.',
+  'tutorial.5.text': 'Três marcos anunciam o fim: um som, uma vibração no telefone, um clarão colorido ou a voz. Tudo se ajusta em ⚙︎.',
   'notif.channel.end': 'Fim do timer'
 };

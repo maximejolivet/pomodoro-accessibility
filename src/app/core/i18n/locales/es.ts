@@ -1,6 +1,15 @@
 import type { Dictionary } from '../i18n.model';
 
 export const es: Dictionary = {
+  'app.name': 'Pomodoro Accesibilidad',
+  'routine.details': 'Detalle de la rutina',
+  'routine.todo': 'pendiente',
+  'routine.morning': 'Mañana',
+  'routine.morning.shower': 'Ducha',
+  'routine.morning.breakfast': 'Desayuno',
+  'routine.morning.teeth': 'Cepillarse los dientes',
+  'routine.morning.dress': 'Vestirse',
+  'routine.morning.bag': 'Preparar la mochila',
   'state.running': 'En curso',
   'state.paused': 'En pausa',
   'state.finished': 'Terminado',
@@ -135,7 +144,7 @@ export const es: Dictionary = {
   'routine.reminderTime': 'Hora',
   'routine.reminderDays': 'Días',
   'routine.reminderAt': 'recordatorio a las {time}',
-  'routine.reminderWeb': 'En la web el recordatorio no suena: necesita la app de iOS o Android.',
+  'routine.reminderWeb': 'En la web el recordatorio no suena: necesita la app de Android.',
 
   'stats.focus': 'Foco hoy',
   'stats.sessions': 'Sesiones',
@@ -182,6 +191,6 @@ export const es: Dictionary = {
   'tutorial.4.title': 'Modos y rutinas',
   'tutorial.4.text': 'En ⚙︎, elige un modo -trabajo, pausa- o una rutina: una serie de pasos con imágenes que se encadenan solos.',
   'tutorial.5.title': 'Avisado a tu manera',
-  'tutorial.5.text': 'Tres avisos anuncian el final: un sonido, una vibración, un destello de color o la voz. Todo se ajusta en ⚙︎.',
+  'tutorial.5.text': 'Tres avisos anuncian el final: un sonido, una vibración en el móvil, un destello de color o la voz. Todo se ajusta en ⚙︎.',
   'notif.channel.end': 'Fin del temporizador'
 };

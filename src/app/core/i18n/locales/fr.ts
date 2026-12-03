@@ -1,5 +1,14 @@
 /** Dictionnaire de référence : les autres langues en dérivent leur type. */
 export const fr = {
+  'app.name': 'Pomodoro Accessibilité',
+  'routine.details': 'Détail de la routine',
+  'routine.todo': 'à venir',
+  'routine.morning': 'Matin',
+  'routine.morning.shower': 'Douche',
+  'routine.morning.breakfast': 'Petit-déjeuner',
+  'routine.morning.teeth': 'Brosse à dents',
+  'routine.morning.dress': 'S’habiller',
+  'routine.morning.bag': 'Préparer son sac',
   'state.running': 'En cours',
   'state.paused': 'En pause',
   'state.finished': 'Terminé',
@@ -134,7 +143,7 @@ export const fr = {
   'routine.reminderTime': 'Heure',
   'routine.reminderDays': 'Jours',
   'routine.reminderAt': 'rappel à {time}',
-  'routine.reminderWeb': "Sur le web, le rappel ne part pas : il demande l'app iOS ou Android.",
+  'routine.reminderWeb': "Sur le web, le rappel ne part pas : il demande l'app Android.",
 
   'stats.focus': "Focus aujourd'hui",
   'stats.sessions': 'Sessions',
@@ -181,6 +190,6 @@ export const fr = {
   'tutorial.4.title': 'Modes et routines',
   'tutorial.4.text': "Dans ⚙︎, choisis un mode - travail, pause - ou une routine : une suite d'étapes en images qui s'enchaînent toutes seules.",
   'tutorial.5.title': 'Être prévenu à ta façon',
-  'tutorial.5.text': 'Trois paliers annoncent la fin : un son, une vibration, un éclat coloré ou la voix. Tout se règle dans ⚙︎.',
+  'tutorial.5.text': 'Trois paliers annoncent la fin : un son, une vibration sur téléphone, un éclat coloré ou la voix. Tout se règle dans ⚙︎.',
   'notif.channel.end': 'Fin du minuteur'
 };

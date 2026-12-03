@@ -54,20 +54,11 @@ function channelId(sound: SoundId): string {
   return `${channelBase(sound)}_v${CHANNEL_VERSION}`;
 }
 
-function toBase64(bytes: Uint8Array): string {
-  let binary = '';
-  for (let i = 0; i < bytes.length; i += 0x8000) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  }
-  return btoa(binary);
-}
-
 /**
  * Notifications locales programmées quand l'app passe en arrière-plan,
  * pour être alerté même téléphone verrouillé (le JavaScript y est suspendu).
- * Chaque alerte joue le même son que dans l'app :
- * - iOS : fichiers WAV générés au lancement dans Library/Sounds ;
- * - Android : un canal par son, fichiers dans res/raw (`make sounds`).
+ * Chaque alerte joue le même son que dans l'app : un canal par son, fichiers dans res/raw
+ * (`make sounds`).
  * Sans effet dans le navigateur.
  */
 @Injectable({ providedIn: 'root' })
@@ -87,16 +78,16 @@ export class NotificationService {
   readonly reminderTapped$ = this.reminderTapped.asObservable();
   /**
    * Programmer et annuler s'exécutent l'un après l'autre : sinon, un aller-retour rapide
-   * (Centre de contrôle iOS) laisse l'annulation passer avant la programmation.
+   * laisse l'annulation passer avant la programmation.
    */
   private queue: Promise<void> = Promise.resolve();
 
-  /** Prépare les sons (iOS) et les canaux (Android). À appeler une fois au démarrage. */
+  /** Prépare les canaux de notification (Android). À appeler une fois au démarrage. */
   setup(channelNames: ChannelNames): Promise<void> {
     if (!this.available) return Promise.resolve();
     if (this.electron) return this.setupElectron(this.electron);
     this.listenToTaps();
-    this.ready ??= (this.platform === 'ios' ? this.installIosSounds() : this.createAndroidChannels(channelNames))
+    this.ready ??= this.createAndroidChannels(channelNames)
       .catch(err => {
         // Sans son installé, la notification arrivera muette : autant le savoir ici, et le dire
         // à qui demande un test, plutôt que de lui laisser croire que l'appareil est en cause.
@@ -292,23 +283,6 @@ export class NotificationService {
     }
   }
 
-  /** iOS cherche les sons de notification dans Library/Sounds : on y écrit les WAV générés. */
-  private async installIosSounds(): Promise<void> {
-    const { Filesystem, Directory } = await import('@capacitor/filesystem');
-    const files: [string, Uint8Array][] = (Object.keys(SOUND_PATTERNS) as SoundId[])
-      .map(id => [SOUND_FILES[id], renderWav(SOUND_PATTERNS[id])]);
-    files.push([SILENT_FILE, renderWav({ notes: [{ freq: 440, at: 0, dur: 0.2, gain: 0, wave: 'sine' }] })]);
-
-    for (const [name, bytes] of files) {
-      await Filesystem.writeFile({
-        path: `Sounds/${name}`,
-        data: toBase64(bytes),
-        directory: Directory.Library,
-        recursive: true
-      });
-    }
-  }
-
   /** Android 8+ : le son est porté par le canal, un canal par son. */
   private async createAndroidChannels(names: ChannelNames): Promise<void> {
     await this.deleteLegacyChannels();
@@ -322,7 +296,7 @@ export class NotificationService {
       });
     }
     // Son coupé dans l'app : notification visible mais silencieuse
-    await LocalNotifications.createChannel({ id: QUIET_CHANNEL, name: 'Pomodoro Accessibilité', importance: 2 });
+    await LocalNotifications.createChannel({ id: QUIET_CHANNEL, name: names.quiet, importance: 2 });
   }
 
   /**
