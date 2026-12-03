@@ -11,6 +11,20 @@ import { SettingsTabComponent } from './settings-tab.component';
 
 const TABS: SheetTab[] = ['modes', 'settings'];
 
+/** Glisser au-delà de cette distance (px) ferme la feuille ; en deçà, elle revient. */
+const CLOSE_DISTANCE = 96;
+/** Un coup de doigt vif (px/ms) ferme aussi, dès une petite distance. */
+const FLICK_DISTANCE = 24;
+const FLICK_SPEED = 0.6;
+
+interface HandleDrag {
+  startY: number;
+  lastY: number;
+  lastTime: number;
+  dy: number;
+  speed: number;
+}
+
 /** Panneau coulissant modal : onglets Modes / Stats / Réglages. */
 @Component({
   selector: 'app-settings-sheet',
@@ -57,6 +71,60 @@ export class SettingsSheetComponent {
 
   close(): void {
     this.closed.emit();
+  }
+
+  private drag: HandleDrag | null = null;
+
+  /** Le doigt (ou la souris) attrape la poignée : la feuille suit, sans transition. */
+  onHandleDown(event: PointerEvent): void {
+    if (!this.open()) return;
+    (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+    this.drag = { startY: event.clientY, lastY: event.clientY, lastTime: event.timeStamp, dy: 0, speed: 0 };
+    this.dialog()?.nativeElement.style.setProperty('transition', 'none');
+  }
+
+  onHandleMove(event: PointerEvent): void {
+    const sheet = this.dialog()?.nativeElement;
+    if (!this.drag || !sheet) return;
+    const d = this.drag;
+    const elapsed = event.timeStamp - d.lastTime;
+    if (elapsed > 0) d.speed = (event.clientY - d.lastY) / elapsed;
+    d.lastY = event.clientY;
+    d.lastTime = event.timeStamp;
+    // Vers le haut, la feuille ne bouge pas : on ne tire que vers le bas.
+    d.dy = Math.max(0, event.clientY - d.startY);
+    // `translateY` et non `translate(-50%, …)` : la règle `.sheet[role="dialog"]` pose son propre
+    // positionnement, sans le décalage de moitié. Un `-50%` ici jetait la feuille à gauche.
+    sheet.style.setProperty('transform', `translateY(${d.dy}px)`);
+  }
+
+  /** Lâcher : ferme si le geste est assez long ou assez vif, sinon la feuille revient. */
+  onHandleUp(): void {
+    const drag = this.drag;
+    if (!drag) return;
+    const sheet = this.dialog()?.nativeElement;
+    const closes = drag.dy > CLOSE_DISTANCE || (drag.dy > FLICK_DISTANCE && drag.speed > FLICK_SPEED);
+    this.drag = null;
+    if (!sheet) return;
+    if (closes) {
+      // La feuille part vers le bas avec la transition, puis le style posé ici est rendu
+      // à la classe : sinon la feuille resterait en position fermée à la réouverture.
+      sheet.style.removeProperty('transition');
+      sheet.style.setProperty('transform', 'translateY(100%)');
+      this.close();
+      setTimeout(() => sheet.style.removeProperty('transform'));
+    } else {
+      sheet.style.removeProperty('transform');
+      sheet.style.removeProperty('transition');
+    }
+  }
+
+  /** Geste interrompu (appel, défilement natif) : la feuille revient, sans se fermer. */
+  onHandleCancel(): void {
+    this.drag = null;
+    const sheet = this.dialog()?.nativeElement;
+    sheet?.style.removeProperty('transform');
+    sheet?.style.removeProperty('transition');
   }
 
   /** Échap ferme la modale, où que soit le focus. */

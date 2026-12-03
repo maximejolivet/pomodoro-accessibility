@@ -11,7 +11,14 @@
   [attr.aria-labelledby]="open() ? 'sheet-title' : null"
   [style.--c]="selectedPreset.color"
 >
-  <div class="sheet-handle"></div>
+  <div
+    class="sheet-handle"
+    aria-hidden="true"
+    (pointerdown)="onHandleDown($event)"
+    (pointermove)="onHandleMove($event)"
+    (pointerup)="onHandleUp()"
+    (pointercancel)="onHandleCancel()"
+  ></div>
   <header class="sheet-header" id="sheet-title">
     <div class="tabs" role="tablist">
       <button

@@ -67,6 +67,8 @@ export class SessionService {
   readonly routineDone = signal(false);
   /** Tour en cours d'une routine répétée, à partir de 1. */
   readonly routineRound = signal(1);
+  /** Panneau de détail de la routine (à gauche), ouvert depuis la barre de progression. */
+  readonly routineDetailsOpen = signal(false);
   readonly currentStep = computed<RoutineStep | null>(() => {
     const routine = this.activeRoutine();
     return routine?.steps[this.routineIndex()] ?? null;
@@ -225,7 +227,8 @@ export class SessionService {
       milestone45: this.i18n.t('notif.channel.milestone', { n: 1 }),
       milestone30: this.i18n.t('notif.channel.milestone', { n: 2 }),
       milestone15: this.i18n.t('notif.channel.milestone', { n: 3 }),
-      end: this.i18n.t('notif.channel.end')
+      end: this.i18n.t('notif.channel.end'),
+      quiet: this.i18n.t('app.name')
     });
 
     this.timer.timeLeft$.subscribe(t => {

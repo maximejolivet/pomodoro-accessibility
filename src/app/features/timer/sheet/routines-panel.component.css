@@ -27,6 +27,18 @@
   gap: 12px;
 }
 
+/* Sur mobile, une routine occupe toute la largeur : la carte garde son texte entier. */
+/* Sur mobile, la routine « Matin » passe en tête de liste, quel que soit l'ordre enregistré. */
+@media (max-width: 640px) {
+  .routines {
+    grid-template-columns: 1fr;
+  }
+
+  .routine-cell-morning {
+    order: -1;
+  }
+}
+
 .routines-empty {
   margin: 0 0 12px;
   font-size: 13px;
