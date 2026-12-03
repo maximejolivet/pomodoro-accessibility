@@ -5,8 +5,8 @@ description: Audit UX, UI et accessibilité de Pomodoro Accessibilité - ce qui 
 
 # Audit UX / UI / accessibilité
 
-Dernier passage mesuré : 2026-12-03, Chromium (Playwright), `develop` au commit `0dd3983`
-(correctif des cibles tactiles, après `473ccb6`).
+Dernier passage mesuré : 2026-12-03, Chromium (Playwright), `develop` au commit `d3b20ca`
+(vibration retirée, après le correctif des cibles tactiles `0dd3983`).
 
 ## Ce qui est mesuré
 
@@ -21,7 +21,7 @@ Méthode : un spec Playwright temporaire (supprimé après usage), axe-core avec
 | Accueil, clair et sombre | 320×640 | 0 violation | 0 px | 0 |
 | Réglages, clair | 375×812 | 0 violation | 0 px | 0 |
 
-Suite de non-régression (`npm run test:a11y --workers=1`) : 62 tests, tous passent.
+Suite de non-régression (`npm run test:a11y --workers=1`) : 59 tests, tous passent (3 tests de vibration retirés avec la fonctionnalité).
 
 ### Avant / après le correctif `0dd3983`
 
@@ -31,6 +31,12 @@ Suite de non-régression (`npm run test:a11y --workers=1`) : 62 tests, tous pass
   zone de toucher de 44 px, piste de 14 px peinte dans la zone de contenu (`src/theme/controls.css`).
   L'ombre intérieure est retirée : elle suivait le bord de la zone de 44 px.
   Le rendu visuel des curseurs n'a pas été vérifié à l'œil : à regarder sur l'écran de routine.
+
+### Changements depuis `0dd3983`
+
+- **Vibration supprimée** (`d3b20ca`) : plus de réglage ni de motif tactile. La carte « Sourds-aveugles »
+  de la page accessibilité est retirée. Le seul canal d'alerte tactile n'existe plus.
+- **Bandeau de fin** (`.end-banner`) : passé en position absolue, en haut. Non mesuré à l'écran dans ce passage.
 
 ## Ce qui n'est pas mesuré
 
