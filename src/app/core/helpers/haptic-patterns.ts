@@ -7,9 +7,8 @@
  * faire entendre : en réunion, en cours, en open space.
  *
  * Ce qui distingue un palier d'un autre est d'abord le **nombre d'impulsions et leur
- * rythme**, et non leur seule durée : celle-ci est respectée sur Android et sur les iPhone
- * à Taptic Engine (CoreHaptics), mais les appareils iOS plus anciens retombent sur une
- * vibration système de longueur fixe. Le rythme, lui, passe partout.
+ * rythme**, et non leur seule durée : celle-ci n'est pas respectée partout (certains appareils
+ * retombent sur une vibration système de longueur fixe). Le rythme, lui, passe partout.
  */
 
 export type HapticId = 'milestone45' | 'milestone30' | 'milestone15' | 'end' | 'tick';

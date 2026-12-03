@@ -50,12 +50,29 @@
   transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/*
+ * Poignée : on la tire vers le bas pour fermer la feuille, comme le bouton ×. La barre
+ * fait 5 px ; la zone qui réagit au doigt, elle, en fait une cible de 44 px de haut.
+ */
 .sheet-handle {
+  position: relative;
   width: 44px;
   height: 5px;
   margin: 0 auto 10px;
   border-radius: 999px;
   background: var(--surface-edge);
+  touch-action: none;
+  cursor: grab;
+}
+
+.sheet-handle::before {
+  content: '';
+  position: absolute;
+  inset: -20px -60px;
+}
+
+.sheet-handle:active {
+  cursor: grabbing;
 }
 
 .sheet-header {

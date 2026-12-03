@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Browser, type Locator, type Page } from '@playwright/test';
 
-const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'];
+const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 /** Attend que l'app soit rendue : les routes sont chargées à la demande. */
 async function ready(page: Page) {
@@ -448,6 +448,9 @@ test.describe('annonce vocale', () => {
 });
 
 test.describe('vibration', () => {
+  // Le réglage n'existe que sur un appareil tactile : on émule un téléphone pour le tester.
+  test.use({ hasTouch: true });
+
   /** Enregistre ce que l'app demande au vibreur : le navigateur de test ne vibre pas. */
   async function captureVibration(page: Page) {
     await page.addInitScript(() => {
@@ -606,7 +609,26 @@ test.describe('routines', () => {
     );
   }
 
-  const chips = (page: Page) => page.locator('.step-chip');
+  /** La barre et son onglet n'existent que sur tablette et bureau : ces tests-là passent en 820 px. */
+  const WIDE = { width: 820, height: 1180 };
+
+  test('sur téléphone, pas de barre ; sur tablette, un onglet à l’icône et au nom de la routine', async ({ page }) => {
+    await seed(page);
+    await page.goto('/');
+    await ready(page);
+    await expect(page.locator('.routine-rail')).toBeHidden();
+    await page.setViewportSize(WIDE);
+    await expect(page.locator('.routine-rail')).toBeVisible();
+    await expect(page.locator('.rail-tab-name')).toHaveText('Matin');
+    expect(await violations(page)).toEqual([]);
+  });
+
+  const chips = (page: Page) => page.locator('.detail-row');
+  /** Ouvre le panneau depuis la barre, puis choisit une étape : le panneau se referme. */
+  const pick = async (page: Page, n: number) => {
+    await page.locator('.routine-rail').click();
+    await chips(page).nth(n).click();
+  };
   const said = (page: Page) => page.evaluate(() => (window as any).__spoken as string[]);
 
   test('la bande situe chaque étape, et axe-core n’y trouve rien', async ({ page }) => {
@@ -614,31 +636,33 @@ test.describe('routines', () => {
     await page.goto('/');
     await ready(page);
 
-    await expect(page.locator('.routine-title')).toContainText('Matin');
+    await expect(page.locator('.details-title')).toContainText('Matin');
     await expect(chips(page)).toHaveCount(3);
     // L'état est dit, pas seulement montré par la couleur et la coche (WCAG 1.4.1)
-    await expect(chips(page).first()).toHaveAccessibleName('Étape 1 sur 3 : Habillage, 1 minute, en cours');
+    await expect(chips(page).first()).toContainText('Habillage');
+    await expect(chips(page).first()).toContainText('en cours');
     await expect(chips(page).first()).toHaveAttribute('aria-current', 'step');
-    await expect(chips(page).nth(1)).toHaveAccessibleName('Étape 2 sur 3 : Repas, 1 minute');
+    await expect(chips(page).nth(1)).toContainText('Repas');
     expect(await violations(page)).toEqual([]);
   });
 
   test('une étape est un bouton : on y va directement, dans les deux sens', async ({ page }) => {
+    await page.setViewportSize(WIDE);
     await seed(page);
     await page.goto('/');
     await ready(page);
 
-    await chips(page).nth(2).click();
+    await pick(page, 2);
     await expect(page.locator('.readout-mode')).toHaveText('Dents');
     await expect(chips(page).nth(2)).toHaveAttribute('aria-current', 'step');
     // Les deux premières sont alors marquées faites, la coche doublant le gris
-    await expect(page.locator('.step-chip.done')).toHaveCount(2);
-    await expect(page.locator('.step-check')).toHaveCount(2);
+    await expect(page.locator('.details-steps li.done')).toHaveCount(2);
+    await expect(page.locator('.detail-check')).toHaveCount(2);
 
     // Et l'on peut revenir en arrière pour refaire une étape
-    await chips(page).first().click();
+    await pick(page, 0);
     await expect(page.locator('.readout-mode')).toHaveText('Habillage');
-    await expect(page.locator('.step-chip.done')).toHaveCount(0);
+    await expect(page.locator('.details-steps li.done')).toHaveCount(0);
   });
 
   test('une étape finie enchaîne sur la suivante, qui est annoncée', async ({ page }) => {
@@ -660,35 +684,40 @@ test.describe('routines', () => {
   });
 
   test('la dernière étape terminée coche toute la routine et le dit', async ({ page }) => {
+    await page.setViewportSize(WIDE);
     await seed(page, true);
     await page.clock.install();
     await page.goto('/');
     await ready(page);
 
-    await chips(page).nth(2).click();
+    await pick(page, 2);
     await page.getByRole('button', { name: /démarrer/i }).click();
     await page.clock.runFor(61_000);
 
-    await expect(page.locator('.step-chip.done')).toHaveCount(3);
-    await expect(page.locator('.step-chip[aria-current="step"]')).toHaveCount(0);
+    await expect(page.locator('.details-steps li.done')).toHaveCount(3);
+    await expect(page.locator('.detail-row[aria-current="step"]')).toHaveCount(0);
     expect(await said(page)).toEqual(['Temps écoulé. Routine terminée : Matin']);
     await expect(page.locator('#a11y-announcements')).toHaveText('Routine terminée : Matin');
   });
 
   test('quitter la routine rend le cadran au mode choisi', async ({ page }) => {
+    await page.setViewportSize(WIDE);
     await seed(page);
     await page.goto('/');
     await ready(page);
 
+    await page.locator('.routine-rail').click();
     await page.getByRole('button', { name: /quitter la routine/i }).click();
-    await expect(page.locator('.routine-title')).toHaveCount(0);
+    await expect(page.locator('.details-title')).toHaveCount(0);
     await expect(page.locator('.readout-time')).toHaveText('25:00');
   });
 
   test('ses cibles font au moins 44 px (WCAG 2.5.8)', async ({ page }) => {
+    await page.setViewportSize(WIDE);
     await seed(page);
     await page.goto('/');
     await ready(page);
+    await page.locator('.routine-rail').click();
     for (const target of [chips(page).first(), page.getByRole('button', { name: /quitter la routine/i })]) {
       const box = await target.boundingBox();
       expect(box!.height).toBeGreaterThanOrEqual(44);
@@ -769,6 +798,7 @@ test.describe('routines', () => {
   });
 
   test('l’éditeur de routine se tient, étape dépliée comprise', async ({ page }) => {
+    await page.setViewportSize(WIDE);
     await seed(page);
     await page.goto('/');
     await ready(page);
@@ -789,10 +819,14 @@ test.describe('routines', () => {
     await expect(page.getByRole('group', { name: 'Jours' })).toBeVisible();
     expect(await violations(page), 'rappel allumé').toEqual([]);
 
-    // Réordonner, puis enregistrer : la bande suit aussitôt
+    // Réordonner, puis enregistrer : le détail suit aussitôt
     await page.getByRole('button', { name: 'Descendre Habillage' }).click();
     await page.getByRole('button', { name: 'Enregistrer' }).click();
-    await expect(chips(page).first()).toHaveAccessibleName(/Repas/);
+    // Le panneau de réglages reste ouvert : on le ferme avant d'atteindre la barre, rendue inerte par lui
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.sheet.open')).toHaveCount(0);
+    await page.locator('.routine-rail').click();
+    await expect(chips(page).first()).toContainText(/Repas/);
   });
 });
 
@@ -955,7 +989,12 @@ test.describe('secondes et tours', () => {
     }, JSON.stringify([TABATA]));
   }
 
-  const chips = (page: Page) => page.locator('.step-chip');
+  const chips = (page: Page) => page.locator('.detail-row');
+  /** Ouvre le panneau depuis la barre, puis choisit une étape : le panneau se referme. */
+  const pick = async (page: Page, n: number) => {
+    await page.locator('.routine-rail').click();
+    await chips(page).nth(n).click();
+  };
 
   test('une étape peut durer quelques secondes, et le dire', async ({ page }) => {
     await seedTabata(page);
@@ -964,8 +1003,9 @@ test.describe('secondes et tours', () => {
 
     // Le cadran et la bande comptent en secondes, sans arrondir à la minute
     await expect(page.locator('.readout-time')).toHaveText('00:05');
-    await expect(chips(page).first()).toHaveAccessibleName('Étape 1 sur 2 : Effort, 5 secondes, en cours');
-    await expect(chips(page).first().locator('.step-time')).toHaveText('5 s');
+    await expect(chips(page).first()).toContainText('Effort');
+    await expect(chips(page).first()).toContainText('en cours');
+    await expect(chips(page).first().locator('.detail-meta')).toHaveText('5 secondes');
   });
 
   test('la durée se règle au clavier, d’une seconde à une heure', async ({ page }) => {
@@ -1051,7 +1091,7 @@ test.describe('secondes et tours', () => {
 
     // Le dernier tour fini, la routine est terminée : elle ne repart pas à l'infini
     await page.clock.runFor(10_200);
-    await expect(page.locator('.step-chip.done')).toHaveCount(2);
+    await expect(page.locator('.details-steps li.done')).toHaveCount(2);
     await expect(page.locator('#a11y-announcements')).toHaveText('Routine terminée : Tabata');
   });
 });

@@ -9,7 +9,7 @@ Ce dossier contient les documents de conception de Pomodoro Accessibilité. Chaq
 | 01 | [Brief projet](01_PROJECT_BRIEF.md) | Le contexte : problème, utilisateurs, objectif, périmètre, contraintes, risques et questions ouvertes. |
 | 02 | [PRD](02_PRD.md) | Les exigences produit : utilisateurs, fonctionnalités avec leurs identifiants `EF-…`, règles métier, exigences non fonctionnelles et décisions. |
 | 03 | [Architecture](03_ARCHITECTURE.md) | Comment les parties s'assemblent : découpage de `src/`, services, réactivité et points clés. |
-| 04 | [TRD](04_TRD.md) | Les choix techniques : technologies, intégration native iOS et Android, build, intégration continue, sécurité et compromis. |
+| 04 | [TRD](04_TRD.md) | Les choix techniques : technologies, intégration native Android, build, intégration continue, sécurité et compromis. |
 | 05 | [Schéma des données](05_DATA_SCHEMA.md) | Les types du domaine, les constantes et les clés de `localStorage` : l'application n'a pas de back end. |
 | 06 | [Parcours de l'appli](06_APP_FLOW.md) | Les points d'entrée, les écrans et les parcours utilisateur. |
 | 07 | [Design UI/UX](07_UI_UX_DESIGN.md) | Le public, le ton, le cadran, les thèmes, les sons, les langues, l'accessibilité et les icônes. |
@@ -33,7 +33,7 @@ flowchart TD
     D08["08 Epics"]
     D09["09 Plan"]
     D10["10 Kanban"]
-    CODE[("Code : src/, android/, ios/")]
+    CODE[("Code : src/, android/")]
 
     D01 --> D02
     D02 --> D03 & D04 & D06 & D08
@@ -96,7 +96,7 @@ This folder holds the Pomodoro Accessibilité design documents. Each document co
 | 01 | [Project brief](01_PROJECT_BRIEF.md) | The context: problem, users, goal, scope, constraints, risks and open questions. |
 | 02 | [PRD](02_PRD.md) | The product requirements: users, features with their `EF-…` identifiers, business rules, non-functional requirements and decisions. |
 | 03 | [Architecture](03_ARCHITECTURE.md) | How the parts fit together: breakdown of `src/`, services, reactivity and key points. |
-| 04 | [TRD](04_TRD.md) | The technical choices: technologies, iOS and Android native integration, build, continuous integration, security and trade-offs. |
+| 04 | [TRD](04_TRD.md) | The technical choices: technologies, Android native integration, build, continuous integration, security and trade-offs. |
 | 05 | [Data schema](05_DATA_SCHEMA.md) | The domain types, the constants and the `localStorage` keys: the application has no back end. |
 | 06 | [App flow](06_APP_FLOW.md) | The entry points, the screens and the user flows. |
 | 07 | [UI/UX design](07_UI_UX_DESIGN.md) | The audience, tone, dial, themes, sounds, languages, accessibility and icons. |
@@ -120,7 +120,7 @@ flowchart TD
     D08["08 Epics"]
     D09["09 Plan"]
     D10["10 Kanban"]
-    CODE[("Code: src/, android/, ios/")]
+    CODE[("Code: src/, android/")]
 
     D01 --> D02
     D02 --> D03 & D04 & D06 & D08

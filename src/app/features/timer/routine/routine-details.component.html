@@ -1,0 +1,56 @@
+<ng-container *ngIf="routine() as r">
+  <div class="details-backdrop" *ngIf="open()" (click)="close()"></div>
+  <aside
+    #panel
+    class="details"
+    [class.open]="open()"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="details-title"
+    [attr.inert]="open() ? null : ''"
+    [attr.aria-hidden]="!open()"
+  >
+    <header class="details-head">
+      <h2 id="details-title" class="details-title">
+        <app-icon class="details-icon" [name]="iconsService.resolveIcon(r.icon)" aria-hidden="true"></app-icon>
+        {{ session.routineName(r) }}
+      </h2>
+      <button type="button" class="close" [attr.aria-label]="i18n.t('action.close')" (click)="close()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </header>
+
+    <p class="details-summary">{{ summary(r) }}</p>
+
+    <ol class="details-steps">
+      <li
+        *ngFor="let step of r.steps; let i = index"
+        [class.done]="isDone(i)"
+        [class.current]="isCurrent(i)"
+        [style.--c]="step.color"
+      >
+        <button
+          type="button"
+          class="detail-row"
+          [attr.aria-current]="isCurrent(i) ? 'step' : null"
+          (click)="goTo(i)"
+        >
+          <span class="detail-index" aria-hidden="true">{{ i + 1 }}</span>
+          <app-icon class="detail-icon" [name]="iconsService.resolveIcon(step.icon)" aria-hidden="true"></app-icon>
+          <span class="detail-body">
+            <span class="detail-name">{{ stepName(step) }}</span>
+            <span class="detail-meta">{{ longDuration(step.seconds) }}</span>
+          </span>
+          <span class="detail-status">
+            <svg *ngIf="isDone(i)" class="detail-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg>
+            {{ status(i) }}
+          </span>
+        </button>
+      </li>
+    </ol>
+
+    <footer class="details-foot">
+      <button type="button" class="quit" (click)="quit()">{{ i18n.t('routine.quit') }}</button>
+    </footer>
+  </aside>
+</ng-container>

@@ -44,7 +44,7 @@ Un seul lot publié : l'application est livrée en continu depuis `main`, sans v
 - État du cadran transmis aux widgets et à l'écran verrouillé ; widget Android et décompte permanent.
 - Test de notification et réparation des canaux muets ; déclaration publiée dans l'ordre du décret.
 - Icônes et écrans de lancement générés pour les deux plateformes.
-- Mode table, widget iOS et Live Activity (retirés depuis, voir E12).
+- Mode table (retiré depuis, voir E12).
 
 **Point de contrôle** : la notification de test est programmée et le widget se met à jour (à vérifier sur un appareil Android).
 
@@ -68,22 +68,22 @@ Un seul lot publié : l'application est livrée en continu depuis `main`, sans v
 
 **Point de contrôle** : le cadran reste lisible en clair et en sombre (contrastes vérifiés par axe-core).
 
-## Étape 7 : Finitions iOS et retraits
+## Étape 7 : Finitions et retraits
 
 - **Période** : 12 et 13 novembre 2026
 - **Epics** : E9-S3, E12
 - Boîtier du cadran élargi sur téléphone, cadran rond sur WebKit, feuille de réglages qui défile jusqu'au bord, en-tête de la page d'accessibilité sous la barre d'état.
 - Écran de démarrage beige avec logo et version, au lieu d'une page blanche.
-- Retrait du verrou du cadran, du mode table, du widget iOS et de la Live Activity.
+- Retrait du verrou du cadran et du mode table.
 - Documentation refaite en onze documents numérotés.
 
-**Point de contrôle** : l'app se lance sans page blanche sur iPhone, et la PR passe le build et les tests d'accessibilité.
+**Point de contrôle** : l'app se lance sans page blanche, et la PR passe le build et les tests d'accessibilité.
 
 ## Étape suivante
 
 Ce qui reste ouvert, par ordre de priorité approximatif. Rien ici n'est une promesse ni une date : c'est la liste des bouts connus, pour qu'ils ne soient pas oubliés. La liste vivante est dans [`ROADMAP.md`](../ROADMAP.md).
 
-- **À vérifier à la main** : `cap open ios` et `cap open android` ; le cadran sur un vrai téléphone et une vraie tablette ; la pastille du nom de mode dans tous les thèmes.
+- **À vérifier à la main** : `cap open android` ; le cadran sur un vrai téléphone et une vraie tablette ; la pastille du nom de mode dans tous les thèmes.
 - **Dépendances** : `@axe-core/playwright` 4.14 (noms accessibles à corriger avant de lever l'épinglage à 4.13) ; les avis `minimatch` venus d'`electron-builder` ; les mises à jour majeures (Electron, TypeScript, Gradle, Node), une à la fois.
 - **Tests** : aucun test unitaire ; commencer par le service de session, où vivent les règles de temps.
 - **Cadran et mise en page** : un cadran plus grand sur téléphone ; écrans courts (360 × 640 et moins) où le bouton d'accessibilité chevauche le boîtier ; paysage et bureau, où la hauteur de la fenêtre limite le cadran.
@@ -144,7 +144,7 @@ A single published stream: the application ships continuously from `main`, with 
 - Dial state carried to widgets and the lock screen; Android widget and persistent countdown.
 - Notification test and repair of muted channels; statement published in the decree's own order.
 - Icons and launch screens generated for both platforms.
-- Table mode, iOS widget and Live Activity (since removed, see E12).
+- Table mode (since removed, see E12).
 
 **Checkpoint** : the test notification is scheduled and the widget updates (to be checked on an Android device).
 
@@ -168,22 +168,22 @@ A single published stream: the application ships continuously from `main`, with 
 
 **Checkpoint** : the dial stays readable in light and dark (contrast checked by axe-core).
 
-## Step 7 : iOS polish and removals
+## Step 7 : Polish and removals
 
 - **Period** : 12 and 13 November 2026
 - **Epics** : E9-S3, E12
 - Dial case widened on phones, round dial on WebKit, settings sheet that scrolls to the edge, accessibility page header below the status bar.
 - Beige boot screen with logo and version, instead of a white page.
-- Removal of the dial lock, table mode, the iOS widget and the Live Activity.
+- Removal of the dial lock and table mode.
 - Documentation redone as eleven numbered documents.
 
-**Checkpoint** : the app launches without a white page on iPhone, and the PR passes the build and the accessibility tests.
+**Checkpoint** : the app launches without a white page, and the PR passes the build and the accessibility tests.
 
 ## Next step
 
 What is still open, in rough priority order. Nothing here is a promise or a date: it is the list of known loose ends, so they are not forgotten. The live list is in [`ROADMAP.md`](../ROADMAP.md).
 
-- **To verify by hand**: `cap open ios` and `cap open android`; the dial on a real phone and a real tablet; the mode name chip in every theme.
+- **To verify by hand**: `cap open android`; the dial on a real phone and a real tablet; the mode name chip in every theme.
 - **Dependencies**: `@axe-core/playwright` 4.14 (accessible names to fix before lifting the pin to 4.13); the `minimatch` advisories coming from `electron-builder`; major upgrades (Electron, TypeScript, Gradle, Node), one at a time.
 - **Tests**: no unit tests; start with the session service, where the timing rules live.
 - **Dial and layout**: a larger dial on phones; short screens (360 × 640 and below) where the accessibility button overlaps the case; landscape and desktop, where the window height limits the dial.

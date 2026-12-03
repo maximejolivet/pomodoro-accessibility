@@ -6,7 +6,8 @@ import { PreferencesService } from '../../core/services/preferences.service';
 import { SessionService } from '../../core/services/session.service';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { TimerDialComponent } from './dial/timer-dial.component';
-import { RoutineStripComponent } from './routine/routine-strip.component';
+import { RoutineRailComponent } from './routine/routine-rail.component';
+import { RoutineDetailsComponent } from './routine/routine-details.component';
 import { SettingsSheetComponent } from './sheet/settings-sheet.component';
 import { TutorialComponent } from './tutorial/tutorial.component';
 
@@ -23,7 +24,8 @@ import { TutorialComponent } from './tutorial/tutorial.component';
     RouterModule,
     IconComponent,
     TimerDialComponent,
-    RoutineStripComponent,
+    RoutineRailComponent,
+    RoutineDetailsComponent,
     SettingsSheetComponent,
     TutorialComponent
   ],

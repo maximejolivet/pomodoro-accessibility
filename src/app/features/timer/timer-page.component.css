@@ -15,6 +15,8 @@
 }
 
 .stage {
+  /* Repère du lien Accessibilité, en absolu : il défile avec la page, en haut à droite */
+  position: relative;
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
@@ -22,9 +24,10 @@
   align-items: center;
   justify-content: center;
   gap: 28px;
-  /* Encoche et barre d'état : le boîtier ne se pose jamais dessous */
+  /* Encoche et barre d'état : le boîtier ne se pose jamais dessous. Le haut réserve la bande
+     du lien Accessibilité, en coin, à 48 px de cible + 12 px de retrait + 12 px d'air. */
   padding:
-    max(16px, env(safe-area-inset-top))
+    max(72px, calc(env(safe-area-inset-top) + 56px))
     max(16px, env(safe-area-inset-right))
     max(16px, env(safe-area-inset-bottom))
     max(16px, env(safe-area-inset-left));
@@ -70,7 +73,7 @@
 }
 
 .accessibility-link {
-  position: fixed;
+  position: absolute;
   /*
    * `inset-inline-end` bascule à gauche en arabe (dir="rtl") alors que les
    * `env(safe-area-inset-*)` restent physiques : on prend le plus grand des
@@ -81,7 +84,7 @@
     env(safe-area-inset-right),
     env(safe-area-inset-left)
   );
-  bottom: max(12px, env(safe-area-inset-bottom));
+  top: max(12px, env(safe-area-inset-top));
   z-index: 100;
   display: inline-flex;
   align-items: center;
@@ -118,15 +121,9 @@
 /*
  * Sur mobile, la pastille texte (jusqu'à ~190 px en allemand) recouvrait le
  * bouton Réglages. On la réduit à une cible ronde de 48 px (libellé conservé
- * pour les lecteurs d'écran) et on réserve une bande en bas de la scène.
+ * pour les lecteurs d'écran), en haut à droite : la bande réservée est dans `.stage`.
  */
 @media (max-width: 640px) {
-  .stage {
-    /* Bande réservée : 48 px de cible + 12 px de retrait (ou l'encoche) + 8 px d'air. */
-    --pill-band: max(68px, calc(env(safe-area-inset-bottom) + 56px));
-    padding-bottom: var(--pill-band);
-  }
-
   .accessibility-link {
     justify-content: center;
     width: 48px;

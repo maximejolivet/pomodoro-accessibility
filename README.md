@@ -1,12 +1,6 @@
 <div align="center">
-
-<img src="https://www.maxime.bzh/maxime-black.svg" alt="Maxime" height="80" align="middle">
-&nbsp;&nbsp;&nbsp;&nbsp;
-<a href="https://github.com/maximejolivet"><img src="https://wsrv.nl/?url=github.com/maximejolivet.png&w=160&h=160&fit=cover&mask=circle" alt="maximejolivet" width="80" height="80" align="middle"></a>
-
-<br>
-
 <img src="public/apple-touch-icon.png" alt="Icône Pomodoro Accessibilité" width="96" height="96">
+</div>
 
 # Pomodoro Accessibilité
 
@@ -19,14 +13,13 @@ On voit le temps qui reste au lieu de le lire.
 ![Minuteur visuel](https://img.shields.io/badge/minuteur-visuel-f3a52b)
 ![Pomodoro](https://img.shields.io/badge/pomodoro-🍅-d63f4f)
 
-![iOS](https://img.shields.io/badge/iOS-000000?logo=apple&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white)
 ![Web](https://img.shields.io/badge/Web-4285F4?logo=googlechrome&logoColor=white)
 ![Mode sombre](https://img.shields.io/badge/mode_sombre-✓-1d282d)
-![Langues](https://img.shields.io/badge/langues-FR_·_EN_·_ES_·_DE_·_IT_·_PT_·_AR-0055A4)
+![Langues](https://img.shields.io/badge/langues-FR_·_EN_·_ES_·_DE_·_IT_·_PT_·_AR_·_JA-0055A4)
 
-![RGAA](https://img.shields.io/badge/RGAA-4.1_conforme-56b27b)
-![WCAG](https://img.shields.io/badge/WCAG-2.1_AA_conforme-56b27b)
+![RGAA](https://img.shields.io/badge/RGAA-4.1_partiellement_conforme-b45309)
+![WCAG](https://img.shields.io/badge/WCAG-2.1_AA_partiellement_conforme-b45309)
 
 <img src="docs/screenshot.png" alt="Pomodoro Accessibilité en mode clair" width="300">
 &nbsp;&nbsp;
@@ -178,8 +171,8 @@ d'obstacles inutiles. Un minuteur visuel est un outil simple, discret et sans co
 
 - 👋 **Tutoriel d'accueil** - cinq vues au premier lancement : voir le temps, le régler, le
   lancer, les routines, les alertes
-- 🌍 **7 langues** - français, anglais, espagnol, allemand, italien, portugais, arabe (lu de
-  droite à gauche)
+- 🌍 **8 langues** - français, anglais, espagnol, allemand, italien, portugais, arabe (lu de
+  droite à gauche), japonais
 - 🌗 **Mode sombre** - suit le réglage de l'appareil, puis modifiable dans ⚙︎
 - 🔇 **Son on/off** - coupure complète des sons, choix mémorisé
 
@@ -192,7 +185,6 @@ verrouille : au retour, tout est à jour.
 <a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.0/Pomodoro-TDAH-1.0.0-arm64.dmg"><img src="docs/badges/macos.svg" alt="Télécharger pour macOS" height="54"></a>
 <a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.0/Pomodoro-TDAH-Setup-1.0.0.exe"><img src="docs/badges/windows.svg" alt="Télécharger pour Windows" height="54"></a>
 <a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.0/Pomodoro-TDAH-1.0.0.apk"><img src="docs/badges/android.svg" alt="Télécharger pour Android (APK)" height="54"></a>
-<a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.0/Pomodoro-TDAH-1.0.0.ipa"><img src="docs/badges/ios.svg" alt="iOS via Sideloadly" height="54"></a>
 </p>
 
 Récupère la dernière version sur la [page des releases](https://github.com/maximejolivet/pomodoro-accessibility/releases/latest) :
@@ -200,8 +192,6 @@ Récupère la dernière version sur la [page des releases](https://github.com/ma
 - **macOS (Apple Silicon)** : `Pomodoro-TDAH-1.0.0-arm64.dmg`
 - **Windows (64 bits)** : `Pomodoro-TDAH-Setup-1.0.0.exe`
 - **Android** : `Pomodoro-TDAH-1.0.0.apk`
-
-**iOS (Sideloadly)** : l'app n'est pas sur l'App Store, elle s'installe depuis un Mac ou un PC. Télécharge l'IPA, installe [Sideloadly](https://sideloadly.io/), branche l'iPhone en USB, glisse l'IPA dans Sideloadly, entre ton Apple ID et clique *Start*. Sur l'iPhone, active *Réglages, Confidentialité et sécurité, Mode développeur*, puis fais confiance au profil dans *Réglages, Général, VPN et gestion de l'appareil*. Avec un Apple ID gratuit, l'app expire au bout de 7 jours : il faut la réinstaller. AltStore classique marche aussi (il demande AltServer sur ton ordinateur, [source](altstore://source?url=https://raw.githubusercontent.com/maximejolivet/pomodoro-accessibility/main/altstore/source.json)). AltStore PAL (Union européenne) n'accepte que des apps notarisées par Apple et ne convient pas.
 
 Les installeurs macOS et Windows ne sont pas encore signés par un certificat. macOS demande une
 confirmation au premier lancement (clic droit sur l'app, puis Ouvrir). Windows SmartScreen affiche
@@ -255,8 +245,7 @@ multimédia qu'il faut monter - le système choisit lui-même le curseur, l'app 
 
 La vibration suit le même rythme que le son : elle prévient sans rien montrer ni faire
 entendre - en réunion, en cours, en open space - et reste le seul canal d'alerte pour une
-personne sourde-aveugle. Elle demande un téléphone ou une tablette (iOS et Android ; sur le
-web, seul Android vibre).
+personne sourde-aveugle. Elle demande un téléphone ou une tablette Android.
 
 ## Accessibilité
 
@@ -283,10 +272,11 @@ L'application est pensée pour être utilisable par tout le monde :
 Une page dédiée détaille tout cela, avec la déclaration d'accessibilité RGAA 4.1 au plan du
 décret n° 2019-768 (engagement, état de conformité, résultats des tests, contenus non
 accessibles, établissement de la déclaration, contact et voies de recours) : lien
-**♿ Accessibilité** en bas à droite de l'application. L'application est **conforme** aux normes
-**WCAG 2.1 Niveau AA** et **RGAA 4.1**, vérifiées par audit automatisé (axe-core) et tests
-fonctionnels complets. La déclaration est publiée volontairement - l'application n'entre pas
-dans le champ de l'article 47 de la loi n° 2005-102.
+**♿ Accessibilité** en bas à droite de l'application. L'application est **partiellement conforme**
+aux normes **WCAG 2.1 Niveau AA** et **RGAA 4.1**. Ce statut vient d'une auto-évaluation par audit
+automatisé (axe-core) et revue du code, sans audit manuel complet ni test avec lecteur d'écran.
+La déclaration est publiée volontairement - l'application n'entre pas dans le champ de l'article 47
+de la loi n° 2005-102.
 
 Ces acquis sont vérifiés à chaque modification : `npm run test:a11y` rejoue soixante-douze
 contrôles (axe-core sur toutes les vues, en clair, en sombre et en arabe ; réglage du cadran au
@@ -310,7 +300,6 @@ et la CI les relance à chaque push.
 ![Node.js](https://img.shields.io/badge/Node.js-24-5FA04E?logo=nodedotjs&logoColor=white)
 ![Jasmine](https://img.shields.io/badge/Jasmine-7-8A4182?logo=jasmine&logoColor=white)
 
-![Xcode](https://img.shields.io/badge/Xcode-iOS-147EFB?logo=xcode&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-Android-ED8B00?logo=openjdk&logoColor=white)
 ![Gradle](https://img.shields.io/badge/Gradle-Android-02303A?logo=gradle&logoColor=white)
 ![Make](https://img.shields.io/badge/Make-scripts-6D6D6D)
@@ -318,7 +307,7 @@ et la CI les relance à chaque push.
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6)
 ![Web Audio API](https://img.shields.io/badge/Web_Audio_API-sons-f3a52b)
-![Capacitor plugins](https://img.shields.io/badge/Capacitor_plugins-Haptics_·_Notifications_·_Keep_Awake_·_Filesystem-119EFF?logo=capacitor&logoColor=white)
+![Capacitor plugins](https://img.shields.io/badge/Capacitor_plugins-Haptics_·_Notifications_·_Keep_Awake-119EFF?logo=capacitor&logoColor=white)
 ![OpenDyslexic](https://img.shields.io/badge/police-OpenDyslexic-8b6fd6)
 
 </div>
@@ -361,14 +350,13 @@ You see the time that's left instead of reading it.
 ![Visual timer](https://img.shields.io/badge/visual-timer-f3a52b)
 ![Pomodoro](https://img.shields.io/badge/pomodoro-🍅-d63f4f)
 
-![iOS](https://img.shields.io/badge/iOS-000000?logo=apple&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white)
 ![Web](https://img.shields.io/badge/Web-4285F4?logo=googlechrome&logoColor=white)
 ![Dark mode](https://img.shields.io/badge/dark_mode-✓-1d282d)
-![Languages](https://img.shields.io/badge/languages-FR_·_EN_·_ES_·_DE_·_IT_·_PT_·_AR-0055A4)
+![Languages](https://img.shields.io/badge/languages-FR_·_EN_·_ES_·_DE_·_IT_·_PT_·_AR_·_JA-0055A4)
 
-![RGAA](https://img.shields.io/badge/RGAA-4.1_compliant-56b27b)
-![WCAG](https://img.shields.io/badge/WCAG-2.1_AA_compliant-56b27b)
+![RGAA](https://img.shields.io/badge/RGAA-4.1_partially_compliant-b45309)
+![WCAG](https://img.shields.io/badge/WCAG-2.1_AA_partially_compliant-b45309)
 
 <img src="docs/screenshot.png" alt="Pomodoro Accessibilité in light mode" width="300">
 &nbsp;&nbsp;
@@ -520,8 +508,8 @@ visual timer is a simple, discreet and free tool at that level.
 
 - 👋 **Welcome tutorial** - five views on first launch: seeing time, setting it, starting it,
   routines, alerts
-- 🌍 **7 languages** - French, English, Spanish, German, Italian, Portuguese, Arabic (read right
-  to left)
+- 🌍 **8 languages** - French, English, Spanish, German, Italian, Portuguese, Arabic (read right
+  to left), Japanese
 - 🌗 **Dark mode** - follows your device setting, then adjustable in ⚙︎
 - 🔇 **Sound on/off** - mute everything, and the choice is remembered
 
@@ -534,7 +522,6 @@ when you come back, everything is up to date.
 <a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.0/Pomodoro-TDAH-1.0.0-arm64.dmg"><img src="docs/badges/macos.svg" alt="Download for macOS" height="54"></a>
 <a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.0/Pomodoro-TDAH-Setup-1.0.0.exe"><img src="docs/badges/windows.svg" alt="Download for Windows" height="54"></a>
 <a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.0/Pomodoro-TDAH-1.0.0.apk"><img src="docs/badges/android.svg" alt="Download for Android (APK)" height="54"></a>
-<a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.0/Pomodoro-TDAH-1.0.0.ipa"><img src="docs/badges/ios.svg" alt="iOS via Sideloadly" height="54"></a>
 </p>
 
 Get the latest version from the [Releases page](https://github.com/maximejolivet/pomodoro-accessibility/releases/latest):
@@ -542,8 +529,6 @@ Get the latest version from the [Releases page](https://github.com/maximejolivet
 - **macOS (Apple Silicon)**: `Pomodoro-TDAH-1.0.0-arm64.dmg`
 - **Windows (64-bit)**: `Pomodoro-TDAH-Setup-1.0.0.exe`
 - **Android**: `Pomodoro-TDAH-1.0.0.apk`
-
-**iOS (Sideloadly)**: the app is not on the App Store, it installs from a Mac or a PC. Download the IPA, install [Sideloadly](https://sideloadly.io/), plug the iPhone in over USB, drag the IPA into Sideloadly, enter your Apple ID and click *Start*. On the iPhone, turn on *Settings, Privacy & Security, Developer Mode*, then trust the profile in *Settings, General, VPN & Device Management*. With a free Apple ID the app expires after 7 days and has to be reinstalled. Classic AltStore works too (it needs AltServer on your computer, [source](altstore://source?url=https://raw.githubusercontent.com/maximejolivet/pomodoro-accessibility/main/altstore/source.json)). AltStore PAL (European Union) only accepts apps notarized by Apple and is not suitable.
 
 The macOS and Windows installers are not signed by a certificate yet. macOS asks you to confirm
 the first opening (Control-click the app, then Open). Windows SmartScreen shows a warning: click
@@ -596,8 +581,7 @@ the system picks the slider, not the app.
 
 The vibration follows the same rhythm as the sound: it warns you without showing or playing
 anything - in a meeting, in class, in an open space - and it is the only alert channel left for
-a deafblind person. It needs a phone or a tablet (iOS and Android; on the web, only Android
-vibrates).
+a deafblind person. It needs an Android phone or tablet.
 
 ## Accessibility
 
@@ -624,10 +608,10 @@ The app is designed to be usable by everyone:
 A dedicated page covers all of this, including the RGAA 4.1 accessibility statement laid out as
 French decree no. 2019-768 requires (commitment, conformance status, test results, non-accessible
 content, how the statement was drawn up, contact and remedies): see the **♿ Accessibility** link
-at the bottom right of the app. The app is **compliant** with **WCAG 2.1 Level AA** and **RGAA 4.1**
-standards, verified by automated audit (axe-core) and comprehensive functional testing. The
-statement is published voluntarily - the app falls outside the scope of article 47 of French law
-no. 2005-102.
+at the bottom right of the app. The app is **partially compliant** with **WCAG 2.1 Level AA** and
+**RGAA 4.1** standards. This status comes from a self-assessment using an automated audit (axe-core)
+and a code review, without a full manual audit or screen reader testing. The statement is published
+voluntarily - the app falls outside the scope of article 47 of French law no. 2005-102.
 
 These guarantees are checked on every change: `npm run test:a11y` replays seventy-two checks
 (axe-core on every view, in light, dark and Arabic; control of the dial by keyboard and by the
@@ -650,7 +634,6 @@ sizes; the modal focus trap; no horizontal scrolling at 320 px), and CI runs the
 ![Node.js](https://img.shields.io/badge/Node.js-24-5FA04E?logo=nodedotjs&logoColor=white)
 ![Jasmine](https://img.shields.io/badge/Jasmine-7-8A4182?logo=jasmine&logoColor=white)
 
-![Xcode](https://img.shields.io/badge/Xcode-iOS-147EFB?logo=xcode&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-Android-ED8B00?logo=openjdk&logoColor=white)
 ![Gradle](https://img.shields.io/badge/Gradle-Android-02303A?logo=gradle&logoColor=white)
 ![Make](https://img.shields.io/badge/Make-scripts-6D6D6D)
@@ -658,7 +641,7 @@ sizes; the modal focus trap; no horizontal scrolling at 320 px), and CI runs the
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6)
 ![Web Audio API](https://img.shields.io/badge/Web_Audio_API-sounds-f3a52b)
-![Capacitor plugins](https://img.shields.io/badge/Capacitor_plugins-Haptics_·_Notifications_·_Keep_Awake_·_Filesystem-119EFF?logo=capacitor&logoColor=white)
+![Capacitor plugins](https://img.shields.io/badge/Capacitor_plugins-Haptics_·_Notifications_·_Keep_Awake-119EFF?logo=capacitor&logoColor=white)
 ![OpenDyslexic](https://img.shields.io/badge/font-OpenDyslexic-8b6fd6)
 
 </div>
@@ -677,3 +660,11 @@ The documentation is in the [`docs/`](docs/00_INDEX.md) folder. Each document is
 - [Implementation plan](docs/09_IMPLEMENTATION_PLAN.md)
 - [Kanban](docs/10_KANBAN.md)
 - [Roadmap](ROADMAP.md)
+
+<div align="center">
+
+<img src="https://www.maxime.bzh/maxime-black.svg" alt="Maxime" height="80" align="middle">
+&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="https://github.com/maximejolivet"><img src="https://wsrv.nl/?url=github.com/maximejolivet.png&w=160&h=160&fit=cover&mask=circle" alt="maximejolivet" width="80" height="80" align="middle"></a>
+
+</div>

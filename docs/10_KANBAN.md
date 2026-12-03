@@ -47,7 +47,7 @@ Une carte passe en **Terminé** quand :
 - les changements sont fusionnés dans `main` par une pull request issue de `develop`, avec l'identifiant de la story dans le message de commit (par exemple `feat(timer): E1-S5 boutons − / +`) ;
 - le job « Build de production » et le job « Non-régression d'accessibilité » passent ;
 - aucune couleur n'est écrite en dur et aucune clé de traduction ne manque ;
-- les critères d'acceptation sont vérifiés, sur un appareil réel quand la carte touche le natif (iOS ou Android) ;
+- les critères d'acceptation sont vérifiés, sur un appareil réel quand la carte touche le natif (Android) ;
 - le README et les documents concernés sont à jour (les [epics](08_EPICS.md), le [PRD](02_PRD.md) si une exigence change).
 
 ## Règles de circulation
@@ -130,7 +130,7 @@ A card moves to **Done** when:
 - the changes are merged into `main` through a pull request from `develop`, with the story identifier in the commit message (for example `feat(timer): E1-S5 − / + buttons`);
 - the "Production build" job and the "Accessibility regression" job pass;
 - no colour is hard-coded and no translation key is missing;
-- the acceptance criteria are checked, on a real device when the card touches the native side (iOS or Android);
+- the acceptance criteria are checked, on a real device when the card touches the native side (Android);
 - the README and the relevant documents are up to date (the [epics](08_EPICS.md), the [PRD](02_PRD.md) if a requirement changes).
 
 ## Flow rules

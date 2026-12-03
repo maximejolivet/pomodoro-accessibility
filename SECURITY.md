@@ -16,7 +16,7 @@ Pour nous aider à reproduire le problème, indique si possible :
 
 - une description de la faille et de son impact ;
 - les étapes pour la reproduire ;
-- la plateforme (web, iOS, Android), le navigateur ou l'appareil, et le commit ou la date de la version testée ;
+- la plateforme (web, Android), le navigateur ou l'appareil, et le commit ou la date de la version testée ;
 - une preuve de concept, si tu en as une.
 
 ## Ce que tu peux attendre
@@ -27,7 +27,7 @@ citer dans les notes du correctif si tu le souhaites.
 
 ## Périmètre
 
-**Concerné :** le code de l'application (Angular), la configuration Capacitor (iOS, Android,
+**Concerné :** le code de l'application (Angular), la configuration Capacitor (Android,
 widget) et les scripts de build de ce dépôt.
 
 **Hors périmètre :**
@@ -69,7 +69,7 @@ To help reproduce the problem, please include, if possible:
 
 - a description of the vulnerability and its impact;
 - the steps to reproduce it;
-- the platform (web, iOS, Android), the browser or device, and the commit or date of the version tested;
+- the platform (web, Android), the browser or device, and the commit or date of the version tested;
 - a proof of concept, if you have one.
 
 ## What to expect
@@ -80,7 +80,7 @@ credit you in the fix notes if you wish.
 
 ## Scope
 
-**In scope:** the application code (Angular), the Capacitor configuration (iOS, Android,
+**In scope:** the application code (Angular), the Capacitor configuration (Android,
 widget) and the build scripts in this repository.
 
 **Out of scope:**

@@ -56,3 +56,7 @@ Thumbs.db
 # Signature de release : les clés ne se versionnent jamais
 *.jks
 *.keystore
+
+# Fichiers générés par Capacitor (cap sync)
+android/app/capacitor.build.gradle
+android/capacitor.settings.gradle

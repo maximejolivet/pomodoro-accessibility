@@ -1,76 +1,77 @@
+@if (texts(); as s) {
 <main class="accessibility-page">
   <header class="accessibility-header">
-    <a routerLink="/" class="back-link"><svg class="back-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="back-label">{{ s().back }}</span></a>
-    <h1 #pageTitle tabindex="-1">{{ s().h1 }}</h1>
+    <a routerLink="/" class="back-link"><svg class="back-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="back-label">{{ s.back }}</span></a>
+    <h1 #pageTitle tabindex="-1">{{ s.h1 }}</h1>
   </header>
 
   <div class="accessibility-container">
     <section class="hero" aria-labelledby="hero-title">
-      <h2 id="hero-title">{{ s().heroTitle }}</h2>
-      <p [innerHTML]="s().heroText"></p>
+      <h2 id="hero-title">{{ s.heroTitle }}</h2>
+      <p [innerHTML]="s.heroText"></p>
     </section>
 
     <section class="modes" aria-labelledby="modes-title">
-      <h2 id="modes-title" class="modes-title">{{ s().modesTitle }}</h2>
+      <h2 id="modes-title" class="modes-title">{{ s.modesTitle }}</h2>
 
       <article class="mode mode-keyboard" aria-labelledby="mode-keyboard-title">
         <app-icon class="mode-icon" name="computer" aria-hidden="true"></app-icon>
-        <h3 id="mode-keyboard-title">{{ s().kbdTitle }}</h3>
-        <p>{{ s().kbdIntro }}</p>
+        <h3 id="mode-keyboard-title">{{ s.kbdTitle }}</h3>
+        <p>{{ s.kbdIntro }}</p>
         <ul class="mode-list">
-          <li><kbd>Tab</kbd> {{ s().kbdTab }}</li>
+          <li><kbd>Tab</kbd> {{ s.kbdTab }}</li>
           <li>
-            <kbd><span class="sr-only">{{ s().kbdArrowLeft }}</span><svg viewBox="0 0 24 24" aria-hidden="true" class="kbd-arrow"><path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></kbd>
-            <kbd><span class="sr-only">{{ s().kbdArrowRight }}</span><svg viewBox="0 0 24 24" aria-hidden="true" class="kbd-arrow"><path d="M5 12h14M12 19l7-7-7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></kbd>
-            {{ s().kbdArrows }}
+            <kbd><span class="sr-only">{{ s.kbdArrowLeft }}</span><svg viewBox="0 0 24 24" aria-hidden="true" class="kbd-arrow"><path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></kbd>
+            <kbd><span class="sr-only">{{ s.kbdArrowRight }}</span><svg viewBox="0 0 24 24" aria-hidden="true" class="kbd-arrow"><path d="M5 12h14M12 19l7-7-7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></kbd>
+            {{ s.kbdArrows }}
           </li>
-          <li><kbd>PageUp</kbd> <kbd>PageDown</kbd> {{ s().kbdPages }}</li>
-          <li><kbd>Esc</kbd> {{ s().kbdEsc }}</li>
-          <li>{{ s().kbdFocus }}</li>
+          <li><kbd>PageUp</kbd> <kbd>PageDown</kbd> {{ s.kbdPages }}</li>
+          <li><kbd>Esc</kbd> {{ s.kbdEsc }}</li>
+          <li>{{ s.kbdFocus }}</li>
         </ul>
       </article>
 
       <article class="mode mode-screen-reader" aria-labelledby="mode-sr-title">
         <app-icon class="mode-icon" name="help" aria-hidden="true"></app-icon>
-        <h3 id="mode-sr-title">{{ s().srTitle }}</h3>
-        <p>{{ s().srIntro }}</p>
+        <h3 id="mode-sr-title">{{ s.srTitle }}</h3>
+        <p>{{ s.srIntro }}</p>
         <ul class="mode-list">
-          <li *ngFor="let item of s().srItems">{{ item }}</li>
+          <li *ngFor="let item of s.srItems">{{ item }}</li>
         </ul>
       </article>
 
       <article class="mode mode-visual" aria-labelledby="mode-visual-title">
         <app-icon class="mode-icon" name="image" aria-hidden="true"></app-icon>
-        <h3 id="mode-visual-title">{{ s().visualTitle }}</h3>
-        <p>{{ s().visualIntro }}</p>
+        <h3 id="mode-visual-title">{{ s.visualTitle }}</h3>
+        <p>{{ s.visualIntro }}</p>
         <ul class="mode-list">
-          <li *ngFor="let item of s().visualItems">{{ item }}</li>
+          <li *ngFor="let item of s.visualItems">{{ item }}</li>
         </ul>
       </article>
 
       <article class="mode mode-structure" aria-labelledby="mode-structure-title">
         <app-icon class="mode-icon" name="menu" aria-hidden="true"></app-icon>
-        <h3 id="mode-structure-title">{{ s().structureTitle }}</h3>
-        <p>{{ s().structureIntro }}</p>
+        <h3 id="mode-structure-title">{{ s.structureTitle }}</h3>
+        <p>{{ s.structureIntro }}</p>
         <ul class="mode-list">
-          <li *ngFor="let item of s().structureItems">{{ item }}</li>
+          <li *ngFor="let item of s.structureItems">{{ item }}</li>
         </ul>
       </article>
 
       <article class="mode mode-comfort" aria-labelledby="mode-comfort-title">
         <app-icon class="mode-icon" name="check" aria-hidden="true"></app-icon>
-        <h3 id="mode-comfort-title">{{ s().comfortTitle }}</h3>
-        <p>{{ s().comfortIntro }}</p>
+        <h3 id="mode-comfort-title">{{ s.comfortTitle }}</h3>
+        <p>{{ s.comfortIntro }}</p>
         <ul class="mode-list">
-          <li *ngFor="let item of s().comfortItems">{{ item }}</li>
+          <li *ngFor="let item of s.comfortItems">{{ item }}</li>
         </ul>
       </article>
     </section>
 
     <section class="profiles" aria-labelledby="profiles-title">
-      <h2 id="profiles-title">{{ s().profilesTitle }}</h2>
+      <h2 id="profiles-title">{{ s.profilesTitle }}</h2>
       <ul class="profiles-timeline">
-        <li class="profile-item" *ngFor="let p of s().profiles; let i = index">
+        <li class="profile-item" *ngFor="let p of s.profiles; let i = index">
           <app-icon class="profile-marker" [name]="profileIcons[i]" aria-hidden="true"></app-icon>
           <div class="profile-info">
             <strong>{{ p.title }}</strong>
@@ -81,52 +82,52 @@
     </section>
 
     <section class="neuro" aria-labelledby="neuro-title">
-      <h2 id="neuro-title">{{ s().neuroTitle }}</h2>
-      <p class="neuro-intro" [innerHTML]="s().neuroIntro"></p>
+      <h2 id="neuro-title">{{ s.neuroTitle }}</h2>
+      <p class="neuro-intro" [innerHTML]="s.neuroIntro"></p>
 
       <dl class="neuro-terms">
         <div>
-          <dt>{{ s().neurodivergent.title }}</dt>
-          <dd>{{ s().neurodivergent.text }}</dd>
+          <dt>{{ s.neurodivergent.title }}</dt>
+          <dd>{{ s.neurodivergent.text }}</dd>
         </div>
         <div>
-          <dt>{{ s().neurotypical.title }}</dt>
-          <dd>{{ s().neurotypical.text }}</dd>
+          <dt>{{ s.neurotypical.title }}</dt>
+          <dd>{{ s.neurotypical.text }}</dd>
         </div>
       </dl>
 
-      <h3 class="neuro-subtitle">{{ s().neuroProfilesTitle }}</h3>
+      <h3 class="neuro-subtitle">{{ s.neuroProfilesTitle }}</h3>
       <dl class="neuro-profiles">
-        <div *ngFor="let p of s().neuroProfiles">
+        <div *ngFor="let p of s.neuroProfiles">
           <dt>{{ p.title }}</dt>
           <dd>{{ p.text }}</dd>
         </div>
       </dl>
 
-      <h3 class="neuro-subtitle">{{ s().strengthsTitle }}</h3>
-      <p>{{ s().strengthsText }}</p>
+      <h3 class="neuro-subtitle">{{ s.strengthsTitle }}</h3>
+      <p>{{ s.strengthsText }}</p>
 
-      <h3 class="neuro-subtitle">{{ s().actionsTitle }}</h3>
+      <h3 class="neuro-subtitle">{{ s.actionsTitle }}</h3>
       <ul class="neuro-actions">
-        <li *ngFor="let item of s().actions">{{ item }}</li>
+        <li *ngFor="let item of s.actions">{{ item }}</li>
       </ul>
 
-      <h3 class="neuro-subtitle">{{ s().workTitle }}</h3>
-      <p>{{ s().workText }}</p>
+      <h3 class="neuro-subtitle">{{ s.workTitle }}</h3>
+      <p>{{ s.workText }}</p>
       <ul class="neuro-actions">
-        <li *ngFor="let item of s().workItems">{{ item }}</li>
+        <li *ngFor="let item of s.workItems">{{ item }}</li>
       </ul>
     </section>
 
     <section class="criteria" aria-labelledby="criteria-title">
-      <h2 id="criteria-title">{{ s().criteriaTitle }}</h2>
+      <h2 id="criteria-title">{{ s.criteriaTitle }}</h2>
       <div class="criteria-statement">
-        <p [innerHTML]="s().criteriaStatement"></p>
-        <p class="criteria-note">{{ s().criteriaNote }}</p>
+        <p [innerHTML]="s.criteriaStatement"></p>
+        <p class="criteria-note">{{ s.criteriaNote }}</p>
       </div>
       <!-- Sans la coche : elle se lisait « thème validé », ce qu'aucun audit n'établit -->
-      <ul class="criteria-badges" [attr.aria-label]="s().badgesLabel">
-        <li class="badge" *ngFor="let b of s().badges">{{ b }}</li>
+      <ul class="criteria-badges" [attr.aria-label]="s.badgesLabel">
+        <li class="badge" *ngFor="let b of s.badges">{{ b }}</li>
       </ul>
     </section>
 
@@ -136,77 +137,78 @@
       établissement de la déclaration, contact, voies de recours. Rien n'y est décoratif.
     -->
     <section class="declaration" aria-labelledby="declaration-title">
-      <h2 id="declaration-title">{{ s().declarationTitle }}</h2>
-      <p>{{ s().declCommitment }}</p>
-      <p>{{ s().declarationIntro }}</p>
-      <p class="decl-note">{{ s().declVoluntary }}</p>
+      <h2 id="declaration-title">{{ s.declarationTitle }}</h2>
+      <p>{{ s.declCommitment }}</p>
+      <p>{{ s.declarationIntro }}</p>
+      <p class="decl-note">{{ s.declVoluntary }}</p>
 
-      <h3>{{ s().conformityTitle }}</h3>
-      <p [innerHTML]="s().conformityText"></p>
+      <h3>{{ s.conformityTitle }}</h3>
+      <p [innerHTML]="s.conformityText"></p>
 
-      <h3>{{ s().testsTitle }}</h3>
-      <p>{{ s().testsText }}</p>
+      <h3>{{ s.testsTitle }}</h3>
+      <p>{{ s.testsText }}</p>
 
-      <h3>{{ s().nonAccessibleTitle }}</h3>
+      <h3>{{ s.nonAccessibleTitle }}</h3>
 
-      <h4>{{ s().nonComplianceTitle }}</h4>
+      <h4>{{ s.nonComplianceTitle }}</h4>
       <ul class="decl-list">
-        <li *ngFor="let item of s().nonAccessibleItems">{{ item }}</li>
+        <li *ngFor="let item of s.nonAccessibleItems">{{ item }}</li>
       </ul>
 
-      <h4>{{ s().derogationsTitle }}</h4>
-      <p>{{ s().derogationsText }}</p>
+      <h4>{{ s.derogationsTitle }}</h4>
+      <p>{{ s.derogationsText }}</p>
 
-      <h4>{{ s().notSubjectTitle }}</h4>
-      <p>{{ s().notSubjectText }}</p>
+      <h4>{{ s.notSubjectTitle }}</h4>
+      <p>{{ s.notSubjectText }}</p>
 
-      <h3>{{ s().establishedTitle }}</h3>
+      <h3>{{ s.establishedTitle }}</h3>
       <dl class="decl-rows">
         <div class="decl-row">
-          <dt>{{ s().declLabels.date }}</dt>
+          <dt>{{ s.declLabels.date }}</dt>
           <dd>{{ declarationDate() }}</dd>
         </div>
         <div class="decl-row">
-          <dt>{{ s().declLabels.tech }}</dt>
-          <dd>{{ s().declTech }}</dd>
+          <dt>{{ s.declLabels.tech }}</dt>
+          <dd>{{ s.declTech }}</dd>
         </div>
         <div class="decl-row">
-          <dt>{{ s().declLabels.env }}</dt>
-          <dd>{{ s().declEnv }}</dd>
+          <dt>{{ s.declLabels.env }}</dt>
+          <dd>{{ s.declEnv }}</dd>
         </div>
         <div class="decl-row">
-          <dt>{{ s().declLabels.tools }}</dt>
-          <dd>{{ s().declTools }}</dd>
+          <dt>{{ s.declLabels.tools }}</dt>
+          <dd>{{ s.declTools }}</dd>
         </div>
         <div class="decl-row">
-          <dt>{{ s().declLabels.pages }}</dt>
-          <dd>{{ s().declPages }}</dd>
+          <dt>{{ s.declLabels.pages }}</dt>
+          <dd>{{ s.declPages }}</dd>
         </div>
       </dl>
 
-      <h3>{{ s().contactTitle }}</h3>
+      <h3>{{ s.contactTitle }}</h3>
       <p>
-        {{ s().contactText }}
-        <a href="https://github.com/maximejolivet/pomodoro-accessibility/issues" target="_blank" rel="noopener noreferrer">{{ s().contactLink }}<span class="sr-only">{{ s().newTab }}</span></a>
+        {{ s.contactText }}
+        <a href="https://github.com/maximejolivet/pomodoro-accessibility/issues" target="_blank" rel="noopener noreferrer">{{ s.contactLink }}<span class="sr-only">{{ s.newTab }}</span></a>
       </p>
 
-      <h3>{{ s().remedyTitle }}</h3>
-      <p>{{ s().remedyText }}</p>
+      <h3>{{ s.remedyTitle }}</h3>
+      <p>{{ s.remedyText }}</p>
       <ul class="decl-list">
-        <li *ngFor="let item of s().remedyItems">{{ item }}</li>
+        <li *ngFor="let item of s.remedyItems">{{ item }}</li>
       </ul>
     </section>
 
     <section class="stack" aria-labelledby="stack-title">
-      <h2 id="stack-title" class="stack-title">{{ s().stackLabel }}</h2>
+      <h2 id="stack-title" class="stack-title">{{ s.stackLabel }}</h2>
       <ul class="criteria-badges">
-        <li class="badge badge-tech" *ngFor="let tech of s().stack">{{ tech }}</li>
+        <li class="badge badge-tech" *ngFor="let tech of s.stack">{{ tech }}</li>
       </ul>
     </section>
 
     <footer class="info-footer">
-      <p [innerHTML]="s().footerText"></p>
-      <p class="disclaimer">{{ s().officialRef }} <a href="https://accessibilite.numerique.gouv.fr/" target="_blank" rel="noopener noreferrer">accessibilite.numerique.gouv.fr<span class="sr-only">{{ s().newTab }}</span></a></p>
+      <p [innerHTML]="s.footerText"></p>
+      <p class="disclaimer">{{ s.officialRef }} <a href="https://accessibilite.numerique.gouv.fr/" target="_blank" rel="noopener noreferrer">accessibilite.numerique.gouv.fr<span class="sr-only">{{ s.newTab }}</span></a></p>
     </footer>
   </div>
 </main>
+}

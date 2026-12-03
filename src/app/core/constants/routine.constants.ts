@@ -46,4 +46,24 @@ export const MAX_ROUNDS = 20;
 /** Nombre maximal d'étapes : au-delà, la bande devient illisible et la routine, une corvée. */
 export const MAX_STEPS = 10;
 
-export const DEFAULT_ROUTINES: Routine[] = [];
+/**
+ * Routines livrées avec l'app, proposées au premier lancement. « Matin » enchaîne les gestes
+ * d'avant le travail, dans l'ordre où on les fait. Les étapes portent un `nameKey` : le nom
+ * suit la langue de l'app. Pas de rappel par défaut : il demande la permission de notifier.
+ * Les étapes sont des pauses, pas du focus : elles ne gonflent pas les statistiques.
+ */
+export const DEFAULT_ROUTINES: Routine[] = [
+  {
+    id: 'routine-morning',
+    name: '',
+    nameKey: 'routine.morning',
+    icon: 'sunrise',
+    steps: [
+      { id: 'morning-shower', name: '', nameKey: 'routine.morning.shower', icon: 'shower', seconds: 10 * 60, color: '#5aa9c4', kind: 'break' },
+      { id: 'morning-breakfast', name: '', nameKey: 'routine.morning.breakfast', icon: 'fork', seconds: 20 * 60, color: '#f3a52b', kind: 'break' },
+      { id: 'morning-teeth', name: '', nameKey: 'routine.morning.teeth', icon: 'toothbrush', seconds: 3 * 60, color: '#56b27b', kind: 'break' },
+      { id: 'morning-dress', name: '', nameKey: 'routine.morning.dress', icon: 'shirt', seconds: 5 * 60, color: '#8b6fd6', kind: 'break' },
+      { id: 'morning-bag', name: '', nameKey: 'routine.morning.bag', icon: 'backpack', seconds: 5 * 60, color: '#ef7d2d', kind: 'break' }
+    ]
+  }
+];
