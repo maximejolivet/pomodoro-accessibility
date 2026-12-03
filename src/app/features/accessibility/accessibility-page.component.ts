@@ -27,6 +27,16 @@ export class AccessibilityPageComponent implements OnDestroy {
   private readonly injector = inject(Injector);
   private focused = false;
 
+  /**
+   * Lien d'évitement. Le lien ordinaire change l'URL en « #contenu-principal », et le
+   * routeur, qui ne connaît pas ce fragment, renvoie sur le minuteur : on déplace le focus
+   * à la main, sans toucher à l'adresse.
+   */
+  skipToContent(event: Event): void {
+    event.preventDefault();
+    document.getElementById('contenu-principal')?.focus();
+  }
+
   /** Date d'établissement de la déclaration, écrite dans la langue affichée. */
   readonly declarationDate = computed(() =>
     new Intl.DateTimeFormat(this.i18n.lang(), { dateStyle: 'long' }).format(new Date(DECLARATION_DATE)));

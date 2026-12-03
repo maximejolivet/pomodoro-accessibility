@@ -18,6 +18,7 @@ export const text: A11yText = {
   remedyItems: ['権利擁護官（Défenseur des droits）にメッセージを送る。', '最寄りの権利擁護官の代理人に連絡する。', '郵便で無料で送る（切手不要）：Défenseur des droits, Libre réponse 71120, 75342 Paris CEDEX 07。'],
   pageTitle: 'アクセシビリティ – ポモドーロ・アクセシビリティ',
   back: 'タイマーに戻る',
+  skip: '本文へ移動',
   h1: 'アクセシビリティ',
   heroTitle: 'アクセシビリティは任意ではありません',
   heroText: 'ポモドーロ・アクセシビリティは、画面とのどのような関わり方であっても、<strong>あなた</strong>と一緒に動くように設計されています。',

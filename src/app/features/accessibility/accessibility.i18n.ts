@@ -8,6 +8,7 @@ export interface Entry {
 export interface A11yText {
   pageTitle: string;
   back: string;
+  skip: string;
   h1: string;
   heroTitle: string;
   heroText: string;

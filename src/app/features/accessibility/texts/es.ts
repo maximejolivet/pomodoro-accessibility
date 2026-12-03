@@ -18,6 +18,7 @@ export const text: A11yText = {
   remedyItems: ['escribir un mensaje al Défenseur des droits;', 'contactar con el delegado del Défenseur des droits de su zona;', 'enviar una carta por correo, gratuitamente y sin franqueo: Défenseur des droits, Libre réponse 71120, 75342 Paris CEDEX 07.'],
   pageTitle: 'Accesibilidad – Pomodoro Accesibilidad',
   back: 'Volver al temporizador',
+  skip: 'Ir al contenido',
   h1: 'Accesibilidad',
   heroTitle: 'La accesibilidad no es opcional',
   heroText: 'Pomodoro Accesibilidad está diseñado para funcionar con <strong>usted</strong>, sea cual sea su forma de interactuar con la pantalla.',

@@ -18,6 +18,7 @@ export const text: A11yText = {
   remedyItems: ['dem Défenseur des droits eine Nachricht schreiben;', 'die Vertretung des Défenseur des droits in Ihrer Nähe kontaktieren;', 'kostenlos und ohne Briefmarke schreiben an: Défenseur des droits, Libre réponse 71120, 75342 Paris CEDEX 07.'],
   pageTitle: 'Barrierefreiheit – Pomodoro Barrierefreiheit',
   back: 'Zurück zum Timer',
+  skip: 'Zum Inhalt springen',
   h1: 'Barrierefreiheit',
   heroTitle: 'Barrierefreiheit ist nicht optional',
   heroText: 'Pomodoro Barrierefreiheit ist so gestaltet, dass es mit <strong>Ihnen</strong> funktioniert, egal wie Sie mit dem Bildschirm interagieren.',

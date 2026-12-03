@@ -251,3 +251,12 @@
     transition: none;
   }
 }
+
+/*
+ * Anneau de focus pour tout élément qui n'a pas sa règle propre (bouton Fermer, etc.) :
+ * sans elle, le focus retombe sur le noir par défaut, invisible sur fond sombre.
+ */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
