@@ -609,17 +609,21 @@ test.describe('routines', () => {
     );
   }
 
-  /** La barre et son onglet n'existent que sur tablette et bureau : ces tests-là passent en 820 px. */
+  /** Tablette et bureau : l'onglet est au milieu de la barre. Le téléphone le pose en haut. */
   const WIDE = { width: 820, height: 1180 };
 
-  test('sur téléphone, pas de barre ; sur tablette, un onglet à l’icône et au nom de la routine', async ({ page }) => {
+  test('sur téléphone, l’onglet est en haut ; sur tablette, il reste au milieu, avec l’icône et le nom de la routine', async ({ page }) => {
     await seed(page);
     await page.goto('/');
     await ready(page);
-    await expect(page.locator('.routine-rail')).toBeHidden();
-    await page.setViewportSize(WIDE);
     await expect(page.locator('.routine-rail')).toBeVisible();
     await expect(page.locator('.rail-tab-name')).toHaveText('Matin');
+    const phoneTop = (await page.locator('.rail-tab').boundingBox())!.y;
+    expect(phoneTop).toBeLessThan(80);
+    await page.setViewportSize(WIDE);
+    await expect(page.locator('.routine-rail')).toBeVisible();
+    const tab = (await page.locator('.rail-tab').boundingBox())!;
+    expect(Math.abs(tab.y + tab.height / 2 - WIDE.height / 2)).toBeLessThan(40);
     expect(await violations(page)).toEqual([]);
   });
 
