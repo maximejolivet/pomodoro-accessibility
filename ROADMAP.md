@@ -13,7 +13,7 @@ Items are picked up as described in the [Kanban](docs/10_KANBAN.md); the require
 Things the automated checks cannot confirm. See the open questions of the
 [project brief](docs/01_PROJECT_BRIEF.md) and the native setup in the [TRD](docs/04_TRD.md).
 
-- [ ] `cap open ios` and `cap open android` still open the IDE now that `open` is overridden to v11
+- [ ] `cap open android` still opens the IDE now that `open` is overridden to v11
       (`package.json` → `overrides`). It works through `require(esm)`, which needs Node 24 or newer.
 - [ ] The dial on a real phone and a real tablet: the case was widened to 8 px from the screen edges, its
       height is capped by the screen, and the control buttons were shrunk to 72 / 52 px.

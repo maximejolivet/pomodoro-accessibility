@@ -70,7 +70,7 @@ introduire de pression ni de jugement.
 
 ## Versions
 
-- **Version publiée** : 1.0 (`MARKETING_VERSION` côté iOS, `1.0.0` dans `package.json`).
+- **Version publiée** : 1.0 (`1.0.0` dans `package.json`).
 
 - **Maintenance** : seule la dernière version de `main` reçoit des correctifs ; il n'y a pas de versions anciennes publiées.
 
@@ -83,7 +83,6 @@ introduire de pression ni de jugement.
 | Plateforme               | Support          | Spécificités                                              |
 | ------------------------ | ---------------- | --------------------------------------------------------- |
 | Web (navigateur moderne) | Cible principale | Sons Web Audio, Wake Lock si disponible                   |
-| iOS                      | Via Capacitor    | Notifications locales, haptique                           |
 | Android                  | Via Capacitor    | Notifications locales avec canaux sonores, haptique       |
 | macOS, Windows           | Via Electron     | Application de bureau, notifications du système, installeurs non signés |
 
@@ -270,8 +269,7 @@ JavaScript est suspendu.
 **EF-ALE-9** - le motif est calqué sur le rythme du son correspondant : une impulsion longue, deux
 impulsions, trois brèves, trois longues.
 
-**EF-ALE-10** - la durée demandée est respectée sur Android et sur un iPhone à Taptic Engine ; un
-appareil iOS plus ancien retombe sur une vibration système de longueur fixe. D'où la
+**EF-ALE-10** - la durée demandée n'est pas toujours respectée (certains appareils retombent sur une vibration système de longueur fixe). D'où la
 reconnaissance par le nombre et le rythme plutôt que par la durée.
 
 **EF-ALE-11** - un battement au palier, trois à la fin.
@@ -335,7 +333,7 @@ arrive irrémédiablement discret, et une alerte qui ne s'entend pas ne remplit 
 | EF-NAT-4 | Le widget est mis à jour à chaque changement.                                 | C    |
 | EF-NAT-5 | Le widget suit le thème de l'application, clair ou sombre.                    | C    |
 | EF-NAT-6 | Toucher le widget ouvre l'application, sans rien démarrer.                    | C    |
-| EF-NAT-7 | L'application ouvre sur un fond beige avec son logo (et sa version sur iOS), jusqu'à ce qu'elle soit prête. | S    |
+| EF-NAT-7 | L'application ouvre sur un fond beige avec son logo (et sa version), jusqu'à ce qu'elle soit prête. | S    |
 | EF-NAT-8 | Le logo de l'ouverture cesse de pulser si l'appareil demande moins d'animation. | M    |
 
 #### Précisions
@@ -351,7 +349,7 @@ l'objectif du jour.
 
 **EF-NAT-6** - il montre, il ne commande pas.
 
-**EF-NAT-7** - le fond et le logo sont posés dès la première ligne de `index.html`, en ligne, avant tout téléchargement ; sur iOS, une vue native affiche le même logo et la version par-dessus la WebView. Ils s'effacent quand l'application démarre.
+**EF-NAT-7** - le fond et le logo sont posés dès la première ligne de `index.html`, en ligne, avant tout téléchargement. Ils s'effacent quand l'application démarre.
 
 **EF-NAT-8** - le logo pulse doucement ; sous `prefers-reduced-motion`, il reste immobile.
 
@@ -494,7 +492,7 @@ bloc des rappels ne l'effacent : elle doit arriver, c'est tout son objet.
 
 #### Précisions
 
-**ENF-A11-1** - statut annoncé : conforme aux normes WCAG 2.1 niveau AA et RGAA 4.1.
+**ENF-A11-1** - statut annoncé : partiellement conforme aux normes WCAG 2.1 niveau AA et RGAA 4.1.
 
 **ENF-A11-2** - avec un indicateur de focus toujours visible.
 
@@ -549,7 +547,6 @@ Publiés dans la déclaration d'accessibilité :
 | Cible       | Exigence                                                                                           |
 | ----------- | -------------------------------------------------------------------------------------------------- |
 | Navigateurs | Navigateurs modernes supportant Web Audio et les propriétés logiques CSS                           |
-| iOS         | iOS 15 ou plus                                                                                     |
 | Android     | Notifications à canaux ; la permission d'alarme exacte peut être nécessaire à partir d'Android 12  |
 | macOS, Windows | Application Electron : DMG macOS (Apple Silicon) et installeur Windows x64 |
 | Écrans      | Conception mobile d'abord ; thème clair et sombre ; sens d'écriture gauche→droite et droite→gauche |
@@ -571,7 +568,7 @@ Publiés dans la déclaration d'accessibilité :
 
 - Score punitif, pénalité, classement : aucun objectif de performance (principe « Pas de pression »).
 
-- Retirés après essai : verrou du cadran, mode table, onglet de statistiques, écran de démarrage animé, widget iOS et Live Activity.
+- Retirés après essai : verrou du cadran, mode table, onglet de statistiques, écran de démarrage animé.
 
 ## Décisions prises
 
@@ -583,7 +580,6 @@ Publiés dans la déclaration d'accessibilité :
 
 - **Mode table retiré** (13 novembre 2026).
 
-- **Widget iOS et Live Activity retirés** (13 novembre 2026) ; le widget et le décompte permanent restent sur Android.
 
 - **Onglet de statistiques et écran de démarrage animé retirés** (octobre 2026).
 
@@ -603,7 +599,6 @@ Une contribution est acceptée quand :
 | ------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | Historique plafonné à 500 sessions                | Taille de `localStorage` ; au-delà, l'intérêt statistique est marginal                 |
 | Pas d'export de données par l'utilisateur         | Non spécifié à ce jour                                                                 |
-| Ni widget ni décompte permanent sur iOS           | Retirés ; seul Android les a                                                           |
 | Contrat `WidgetState` dupliqué TypeScript / Java  | Pas de génération de code ; toute évolution se fait des deux côtés                     |
 | Pas de tests avec lecteur d'écran réel            | Vérification automatique et revue de code seulement ; écart publié dans la déclaration |
 | Tests d'accessibilité sur Chromium seul           | Un seul moteur en CI                                                                   |
@@ -686,7 +681,7 @@ passes, so that a calculation is replaced by an image. Add to it the mechanisms 
 
 ## Versions
 
-- **Published version**: 1.0 (`MARKETING_VERSION` on iOS, `1.0.0` in `package.json`).
+- **Published version**: 1.0 (`1.0.0` in `package.json`).
 
 - **Maintenance**: only the latest version of `main` receives fixes; no older versions are published.
 
@@ -699,7 +694,6 @@ passes, so that a calculation is replaced by an image. Add to it the mechanisms 
 | Platform             | Support       | Specifics                                        |
 | -------------------- | ------------- | ------------------------------------------------ |
 | Web (modern browser) | Main target   | Web Audio sounds, Wake Lock where available      |
-| iOS                  | Via Capacitor | Local notifications, haptics                     |
 | Android              | Via Capacitor | Local notifications with sound channels, haptics |
 | macOS, Windows       | Via Electron  | Desktop app, system notifications, unsigned installers |
 
@@ -885,8 +879,7 @@ suspended.
 **EF-ALE-9** - the pattern follows the rhythm of the matching sound: one long pulse, two pulses, three
 short, three long.
 
-**EF-ALE-10** - the requested duration is honoured on Android and on an iPhone with a Taptic Engine; an
-older iOS device falls back to a system vibration of fixed length. Hence recognition by number and
+**EF-ALE-10** - the requested duration is not always honoured (some devices fall back to a system vibration of fixed length). Hence recognition by number and
 rhythm rather than by duration.
 
 **EF-ALE-11** - one beat at a milestone, three at the end.
@@ -950,7 +943,7 @@ irremediably quiet, and an alert that cannot be heard does not fulfil its role.
 | EF-NAT-4 | The widget is updated at every change.                                               | C    |
 | EF-NAT-5 | The widget follows the application's theme, light or dark.                           | C    |
 | EF-NAT-6 | Tapping the widget opens the application, without starting anything.                 | C    |
-| EF-NAT-7 | The application opens on a beige background with its logo (and its version on iOS), until ready. | S    |
+| EF-NAT-7 | The application opens on a beige background with its logo (and its version), until ready. | S    |
 | EF-NAT-8 | The opening logo stops pulsing if the device asks for less animation.                | M    |
 
 #### Details
@@ -965,7 +958,7 @@ irremediably quiet, and an alert that cannot be heard does not fulfil its role.
 
 **EF-NAT-6** - it shows, it does not command.
 
-**EF-NAT-7** - the background and the logo are laid down from the very first line of `index.html`, inline, before any download; on iOS, a native view shows the same logo and the version over the web view. They go away when the application starts.
+**EF-NAT-7** - the background and the logo are laid down from the very first line of `index.html`, inline, before any download. They go away when the application starts.
 
 **EF-NAT-8** - the logo pulses gently; under `prefers-reduced-motion`, it stays still.
 
@@ -1105,7 +1098,7 @@ reminders erases it: it has to arrive, that is its whole purpose.
 
 #### Details
 
-**ENF-A11-1** - declared status: compliant with WCAG 2.1 level AA and RGAA 4.1.
+**ENF-A11-1** - declared status: partially compliant with WCAG 2.1 level AA and RGAA 4.1.
 
 **ENF-A11-2** - with an always-visible focus indicator.
 
@@ -1157,7 +1150,6 @@ Published in the accessibility statement:
 | Target   | Requirement                                                                                   |
 | -------- | --------------------------------------------------------------------------------------------- |
 | Browsers | Modern browsers supporting Web Audio and CSS logical properties                               |
-| iOS      | iOS 15 or later                                                                               |
 | Android  | Channel-based notifications; the exact alarm permission may be required from Android 12       |
 | macOS, Windows | Electron app: macOS DMG (Apple Silicon) and Windows x64 installer |
 | Screens  | Mobile-first design; light and dark themes; left-to-right and right-to-left writing direction |
@@ -1179,7 +1171,7 @@ Published in the accessibility statement:
 
 - Punitive score, penalty, ranking: no performance goal (the "No pressure" principle).
 
-- Removed after trying them: dial lock, table mode, statistics tab, animated boot screen, iOS widget and Live Activity.
+- Removed after trying them: dial lock, table mode, statistics tab, animated boot screen.
 
 ## Decisions made
 
@@ -1191,7 +1183,6 @@ Published in the accessibility statement:
 
 - **Table mode removed** (13 November 2026).
 
-- **iOS widget and Live Activity removed** (13 November 2026); the widget and the persistent countdown stay on Android.
 
 - **Statistics tab and animated boot screen removed** (October 2026).
 
@@ -1211,7 +1202,6 @@ A contribution is accepted when:
 | ------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | History capped at 500 sessions                          | Size of `localStorage`; beyond that, the statistical value is marginal       |
 | No data export by the user                              | Not specified to date                                                        |
-| No widget or persistent countdown on iOS                | Removed; only Android has them                                               |
 | `WidgetState` contract duplicated in TypeScript / Java  | No code generation; any change is made on both sides                         |
 | No tests with a real screen reader                      | Automatic checks and code review only; the gap is published in the statement |
 | Accessibility tests on Chromium only                    | A single engine in CI                                                        |

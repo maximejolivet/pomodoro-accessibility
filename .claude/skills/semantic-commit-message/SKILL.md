@@ -40,7 +40,7 @@ Only `feat` and `fix` change what the app does for users. A refactor that also f
 
 ## Scopes used in this repo
 
-`a11y` (accessibility page, ARIA, focus, contrast), `timer` (dial, countdown), `stats` (history, goals), `settings` (settings sheet, presets), `i18n` (translations), `theme` (light/dark, fonts), `ios` (Capacitor app), `readme`, `docs` (other documentation), `deps`. Use the closest one, or `app` when a change spans several areas.
+`a11y` (accessibility page, ARIA, focus, contrast), `timer` (dial, countdown), `stats` (history, goals), `settings` (settings sheet, presets), `i18n` (translations), `theme` (light/dark, fonts), `readme`, `docs` (other documentation), `deps`. Use the closest one, or `app` when a change spans several areas.
 
 ## Writing one
 
