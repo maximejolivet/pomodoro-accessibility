@@ -7,7 +7,7 @@ import type { IconName } from '../../core/services/icons.service';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { DECLARATION_DATE, loadA11yText, type A11yText } from './accessibility.i18n';
 
-const PROFILE_ICONS: IconName[] = ['blind', 'keyboard', 'search', 'hearing', 'vibration', 'brain', 'font', 'image'];
+const PROFILE_ICONS: IconName[] = ['blind', 'keyboard', 'search', 'hearing', 'brain', 'font', 'image'];
 
 @Component({
   selector: 'app-accessibility-page',

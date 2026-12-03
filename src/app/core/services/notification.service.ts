@@ -291,8 +291,7 @@ export class NotificationService {
         id: channelId(id),
         name: names[id],
         sound: SOUND_FILES[id],
-        importance: 4,
-        vibration: true
+        importance: 4
       });
     }
     // Son coupé dans l'app : notification visible mais silencieuse

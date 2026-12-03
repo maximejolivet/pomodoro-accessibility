@@ -55,8 +55,6 @@ export const ja: Dictionary = {
 
   'settings.dark': 'ダークモード',
   'settings.sound': '音',
-  'settings.haptics': '振動',
-  'settings.hapticsHint': '段階ごとに異なるパターン',
   'settings.autoExtra': '終了時に自動で+5分',
   'settings.autoChain': '作業 → 休憩を続ける',
   'settings.language': '言語',

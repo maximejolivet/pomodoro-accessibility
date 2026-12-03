@@ -55,8 +55,6 @@ export const de: Dictionary = {
 
   'settings.dark': 'Dunkelmodus',
   'settings.sound': 'Ton',
-  'settings.haptics': 'Vibration',
-  'settings.hapticsHint': 'Ein eigenes Muster bei jeder Marke',
   'settings.autoExtra': 'Automatisch +5 min am Ende',
   'settings.autoChain': 'Arbeit → Pause verketten',
   'settings.language': 'Sprache',
@@ -190,6 +188,6 @@ export const de: Dictionary = {
   'tutorial.4.title': 'Modi und Routinen',
   'tutorial.4.text': 'Unter ⚙︎ einen Modus wählen - Arbeit, Pause - oder eine Routine: eine Folge von Schritten in Bildern, die von allein weiterlaufen.',
   'tutorial.5.title': 'So gewarnt, wie du willst',
-  'tutorial.5.text': 'Drei Marken kündigen das Ende an: ein Ton, eine Vibration auf dem Handy, ein farbiges Aufleuchten oder die Stimme. Alles unter ⚙︎.',
+  'tutorial.5.text': 'Drei Marken kündigen das Ende an: ein Ton, ein farbiges Aufleuchten oder die Stimme. Alles unter ⚙︎.',
   'notif.channel.end': 'Timer-Ende'
 };

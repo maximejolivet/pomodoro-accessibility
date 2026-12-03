@@ -55,8 +55,6 @@ export const en: Dictionary = {
 
   'settings.dark': 'Dark mode',
   'settings.sound': 'Sound',
-  'settings.haptics': 'Vibration',
-  'settings.hapticsHint': 'A different pattern at each milestone',
   'settings.autoExtra': 'Auto +5 min at the end',
   'settings.autoChain': 'Chain work → break',
   'settings.language': 'Language',
@@ -190,6 +188,6 @@ export const en: Dictionary = {
   'tutorial.4.title': 'Modes and routines',
   'tutorial.4.text': 'In ⚙︎, pick a mode - work, break - or a routine: a sequence of steps in pictures that follow on their own.',
   'tutorial.5.title': 'Warned your way',
-  'tutorial.5.text': 'Three milestones announce the end: a sound, a vibration on phones, a coloured flash or the voice. It all lives in ⚙︎.',
+  'tutorial.5.text': 'Three milestones announce the end: a sound, a coloured flash or the voice. It all lives in ⚙︎.',
   'notif.channel.end': 'Timer end'
 };

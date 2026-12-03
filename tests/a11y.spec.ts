@@ -447,96 +447,6 @@ test.describe('annonce vocale', () => {
   });
 });
 
-test.describe('vibration', () => {
-  // Le réglage n'existe que sur un appareil tactile : on émule un téléphone pour le tester.
-  test.use({ hasTouch: true });
-
-  /** Enregistre ce que l'app demande au vibreur : le navigateur de test ne vibre pas. */
-  async function captureVibration(page: Page) {
-    await page.addInitScript(() => {
-      (window as any).__vibrations = [];
-      Object.defineProperty(navigator, 'vibrate', {
-        // Capacitor passe un tableau d'une valeur au vibreur du navigateur
-        value: (pattern: number | number[]) => {
-          (window as any).__vibrations.push(Array.isArray(pattern) ? pattern[0] : pattern);
-          return true;
-        }
-      });
-      localStorage.setItem('pomodoro-tdah.lang', 'fr');
-    });
-  }
-
-  const vibrations = (page: Page) =>
-    page.evaluate(() => (window as any).__vibrations as number[]);
-
-  test('la fin joue trois longues impulsions, et le réglage les fait sentir', async ({ page }) => {
-    await captureVibration(page);
-    await page.clock.install();
-    await page.goto('/');
-    await ready(page);
-
-    await setMinutes(page, 1);
-    // Le pas de réglage se confirme par une impulsion légère, distincte des motifs.
-    // Le module natif est chargé à la demande : on attend qu'il réponde plutôt que de le supposer.
-    await expect.poll(() => vibrations(page)).toHaveLength(2);
-
-    await page.getByRole('button', { name: /démarrer/i }).click();
-    await page.clock.runFor(63_000);
-    // Trois impulsions de 500 ms : le motif du carillon, dans la main
-    expect((await vibrations(page)).slice(2)).toEqual([500, 500, 500]);
-  });
-
-  test('chaque palier a son propre motif, reconnaissable sans voir ni entendre', async ({ page }) => {
-    // Six minutes d'horloge simulée, six cents ticks : le décompte est bavard
-    test.setTimeout(90_000);
-    await captureVibration(page);
-    await page.clock.install();
-    await page.goto('/');
-    await ready(page);
-
-    // 6 min : les paliers tombent à 3, 2 et 1 minute restantes - une session courte est
-    // prévenue elle aussi, ce que des paliers fixes à 45 / 30 / 15 ne faisaient pas
-    await setMinutes(page, 6);
-    await page.getByRole('button', { name: /démarrer/i }).click();
-    await page.evaluate(() => ((window as any).__vibrations.length = 0));
-
-    // Une impulsion longue et posée pour le premier palier
-    await page.clock.runFor(3 * 60_000 + 3_000);
-    expect(await vibrations(page), 'palier 1 (3 min restantes)').toEqual([320]);
-
-    // Deux impulsions pour le deuxième
-    await page.clock.runFor(60_000);
-    expect((await vibrations(page)).slice(1), 'palier 2 (2 min restantes)').toEqual([200, 200]);
-
-    // Trois brèves pour le dernier, là où la fin en donne trois longues : le rythme fait la différence
-    await page.clock.runFor(60_000);
-    expect((await vibrations(page)).slice(3), 'palier 3 (1 min restante)').toEqual([120, 120, 180]);
-
-    await page.clock.runFor(61_000);
-    expect((await vibrations(page)).slice(6), 'fin').toEqual([500, 500, 500]);
-  });
-
-  test("l'interrupteur coupe toute vibration, et son état est annoncé", async ({ page }) => {
-    await captureVibration(page);
-    await page.goto('/');
-    await ready(page);
-    await openSheet(page);
-    await page.locator('#tab-settings').click();
-
-    const toggle = page.getByRole('switch', { name: /Vibration/ });
-    await expect(toggle).toBeChecked();
-    await toggle.click();
-    await expect(toggle).not.toBeChecked();
-
-    // Éteint, plus rien ne part : ni motif, ni impulsion de réglage
-    await page.evaluate(() => ((window as any).__vibrations.length = 0));
-    await page.keyboard.press('Escape');
-    await page.locator('.face').focus();
-    await page.keyboard.press('ArrowRight');
-    expect(await vibrations(page)).toEqual([]);
-  });
-});
-
 test.describe('alerte visuelle', () => {
   async function openSettings(page: Page) {
     await page.goto('/');
@@ -1162,43 +1072,28 @@ test.describe('mode sport', () => {
     await page.addInitScript(() => {
       localStorage.setItem('pomodoro-tdah.speech', 'milestones');
       (window as any).__spoken = [];
-      (window as any).__vibrations = [];
       SpeechSynthesis.prototype.speak = function (u: SpeechSynthesisUtterance) {
         (window as any).__spoken.push(u.text);
       };
-      Object.defineProperty(navigator, 'vibrate', {
-        value: (pattern: number | number[]) => {
-          (window as any).__vibrations.push(Array.isArray(pattern) ? pattern[0] : pattern);
-          return true;
-        }
-      });
     });
     await page.clock.install();
     await page.goto('/');
     await ready(page);
     await page.getByRole('button', { name: /démarrer/i }).click();
-    await page.evaluate(() => ((window as any).__vibrations.length = 0));
 
     // À cinq secondes de la fin, la suite est dite : on prépare le geste sans lire l'écran
     await page.clock.runFor(15_100);
     expect(await page.evaluate(() => (window as any).__spoken as string[])).toEqual(['Ensuite : Repos']);
 
-    // Puis une impulsion sèche par seconde, et le chiffre
-    // La vibration passe par un import() dynamique du plugin : il se charge en temps réel,
-    // que l'horloge simulée n'avance pas. On attend donc l'impulsion au lieu de la lire d'emblée.
-    const vibrations = () => page.evaluate(() => (window as any).__vibrations as number[]);
-    await page.clock.runFor(2_000);
-    await expect.poll(vibrations).toEqual([60]);
-    await page.clock.runFor(2_000);
-    await expect.poll(vibrations).toEqual([60, 60, 60]);
+    // Puis le chiffre, à chaque seconde
+    await page.clock.runFor(4_000);
     expect(await page.evaluate(() => (window as any).__spoken as string[])).toEqual([
       'Ensuite : Repos', '3', '2', '1'
     ]);
 
-    // La fin enchaîne sur le repos, avec son motif à elle
+    // La fin enchaîne sur le repos
     await page.clock.runFor(3_000);
     await expect(page.locator('.readout-mode')).toHaveText('Repos');
-    await expect.poll(async () => (await vibrations()).slice(3)).toEqual([500, 500, 500]);
   });
 
   for (const theme of ['light', 'dark'] as const) {
@@ -1219,24 +1114,23 @@ test.describe('mode sport', () => {
   test('une étape longue ne déclenche aucun décompte', async ({ page }) => {
     await page.addInitScript(() => {
       localStorage.setItem('pomodoro-tdah.lang', 'fr');
-      (window as any).__vibrations = [];
-      Object.defineProperty(navigator, 'vibrate', {
-        value: (pattern: number | number[]) => {
-          (window as any).__vibrations.push(Array.isArray(pattern) ? pattern[0] : pattern);
-          return true;
-        }
-      });
+      localStorage.setItem('pomodoro-tdah.speech', 'milestones');
+      (window as any).__spoken = [];
+      SpeechSynthesis.prototype.speak = function (u: SpeechSynthesisUtterance) {
+        (window as any).__spoken.push(u.text);
+      };
     });
     await page.clock.install();
     await page.goto('/');
     await ready(page);
     await setMinutes(page, 1);
     await page.getByRole('button', { name: /démarrer/i }).click();
-    await page.evaluate(() => ((window as any).__vibrations.length = 0));
 
-    // Une minute reste une minute : aucun tic, seulement le motif de fin
+    // Une minute reste une minute : aucun chiffre du décompte n'est dit, seule la fin l'est
     await page.clock.runFor(63_000);
-    expect(await page.evaluate(() => (window as any).__vibrations as number[])).toEqual([500, 500, 500]);
+    expect(await page.evaluate(() => (window as any).__spoken as string[])).toEqual([
+      'Temps écoulé. +5 min pour terminer.'
+    ]);
   });
 });
 

@@ -6,14 +6,14 @@ import {
  * Un palier : le moment où il sonne, et le timbre qu'il emprunte.
  *
  * Le timbre vient du rang, jamais du nombre de minutes : le dernier palier porte
- * toujours le son (et le motif de vibration) le plus insistant, l'avant-dernier celui
+ * toujours le son le plus insistant, l'avant-dernier celui
  * du milieu. C'est cette progression qui se reconnaît sans regarder l'écran, et elle
  * doit rester la même que la session dure dix minutes ou une heure.
  */
 export interface Milestone {
   /** Minutes restantes auxquelles le palier se déclenche. */
   minutes: number;
-  /** Timbre emprunté : son, motif de vibration et canal de notification. */
+  /** Timbre emprunté : son et canal de notification. */
   tone: MilestoneTone;
 }
 

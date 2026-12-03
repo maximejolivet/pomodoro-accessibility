@@ -54,8 +54,6 @@ export const fr = {
 
   'settings.dark': 'Mode sombre',
   'settings.sound': 'Son',
-  'settings.haptics': 'Vibration',
-  'settings.hapticsHint': 'Un motif différent à chaque palier',
   'settings.autoExtra': '+5 min auto à la fin',
   'settings.autoChain': 'Enchaîner travail → pause',
   'settings.language': 'Langue',
@@ -189,6 +187,6 @@ export const fr = {
   'tutorial.4.title': 'Modes et routines',
   'tutorial.4.text': "Dans ⚙︎, choisis un mode - travail, pause - ou une routine : une suite d'étapes en images qui s'enchaînent toutes seules.",
   'tutorial.5.title': 'Être prévenu à ta façon',
-  'tutorial.5.text': 'Trois paliers annoncent la fin : un son, une vibration sur téléphone, un éclat coloré ou la voix. Tout se règle dans ⚙︎.',
+  'tutorial.5.text': 'Trois paliers annoncent la fin : un son, un éclat coloré ou la voix. Tout se règle dans ⚙︎.',
   'notif.channel.end': 'Fin du minuteur'
 };
