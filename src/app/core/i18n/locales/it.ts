@@ -1,6 +1,15 @@
 import type { Dictionary } from '../i18n.model';
 
 export const it: Dictionary = {
+  'app.name': 'Pomodoro Accessibilità',
+  'routine.details': 'Dettaglio della routine',
+  'routine.todo': 'da fare',
+  'routine.morning': 'Mattina',
+  'routine.morning.shower': 'Doccia',
+  'routine.morning.breakfast': 'Colazione',
+  'routine.morning.teeth': 'Lavarsi i denti',
+  'routine.morning.dress': 'Vestirsi',
+  'routine.morning.bag': 'Preparare lo zaino',
   'state.running': 'In corso',
   'state.paused': 'In pausa',
   'state.finished': 'Finito',
@@ -182,6 +191,6 @@ export const it: Dictionary = {
   'tutorial.4.title': 'Modalità e routine',
   'tutorial.4.text': 'In ⚙︎ scegli una modalità - lavoro, pausa - o una routine: una serie di passi illustrati che si susseguono da soli.',
   'tutorial.5.title': 'Avvisato a modo tuo',
-  'tutorial.5.text': 'Tre traguardi annunciano la fine: un suono, una vibrazione, un lampo colorato o la voce. Tutto si regola in ⚙︎.',
+  'tutorial.5.text': 'Tre traguardi annunciano la fine: un suono, una vibrazione sul telefono, un lampo colorato o la voce. Tutto si regola in ⚙︎.',
   'notif.channel.end': 'Fine del timer'
 };

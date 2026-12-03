@@ -1,0 +1,117 @@
+/* Barre de progression de la routine, à gauche de l'écran, pleine hauteur. */
+/*
+ * Barre de progression, à gauche de l'écran, pleine hauteur. Un segment par étape, haut
+ * en bas dans l'ordre, dont la hauteur suit la durée : une étape longue se voit longue.
+ * Chaque segment se remplit de sa couleur ; l'étape en cours est remplie à sa position.
+ */
+.routine-rail {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 15;
+  width: 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.rail-track {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 8px;
+  width: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--range-bg);
+  box-shadow: inset 0 0 0 1px var(--surface-edge);
+}
+
+.rail-seg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-bottom: 2px solid var(--surface-hi);
+  background: linear-gradient(
+    to bottom,
+    var(--c) 0,
+    var(--c) var(--f),
+    transparent var(--f),
+    transparent 100%
+  );
+}
+
+.rail-seg.current {
+  box-shadow: inset 2px 0 0 var(--ink);
+}
+
+.routine-rail:focus-visible {
+  outline: 3px solid var(--bar);
+  outline-offset: -3px;
+}
+
+.routine-rail:hover .rail-track {
+  box-shadow: inset 0 0 0 1px var(--bar);
+}
+
+/*
+ * Onglet devant le panneau fermé : icône et nom de la routine, nom lu de bas en haut.
+ * Présent partout, téléphone compris : c'est le seul accès au panneau de détail.
+ */
+.rail-tab {
+  position: absolute;
+  top: 50%;
+  left: 26px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 8px;
+  border-radius: 0 14px 14px 0;
+  background: var(--surface-hi);
+  box-shadow: 4px 0 16px rgba(25, 55, 65, 0.18);
+  color: var(--ink);
+}
+
+.rail-tab-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.rail-tab-name {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.routine-rail:hover .rail-tab {
+  box-shadow: 4px 0 16px rgba(25, 55, 65, 0.18), inset 3px 0 0 var(--bar);
+}
+
+.routine-rail:focus-visible .rail-tab {
+  outline: 3px solid var(--bar);
+  outline-offset: 0;
+}
+
+/* Sur mobile, l'onglet se place en haut, à l'horizontale : le cadran reste dégagé au centre. */
+@media (max-width: 640px) {
+  .rail-tab {
+    top: max(12px, env(safe-area-inset-top));
+    transform: none;
+    flex-direction: row;
+    gap: 6px;
+    padding: 8px 12px 8px 8px;
+  }
+
+  .rail-tab-name {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: 14px;
+  }
+}

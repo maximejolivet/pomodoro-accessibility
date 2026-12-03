@@ -60,7 +60,7 @@
   },
   "build": {
     "appId": "com.maxime.pomodoro-tdah",
-    "productName": "Pomodoro TDAH",
+    "productName": "Pomodoro Accessibilité",
     "directories": {
       "output": "release"
     },
@@ -93,7 +93,7 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "perMachine": false,
-      "shortcutName": "Pomodoro TDAH",
+      "shortcutName": "Pomodoro Accessibilité",
       "deleteAppDataOnUninstall": false
     }
   },

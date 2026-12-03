@@ -1,11 +1,11 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild, computed, effect, inject } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Injector, OnDestroy, ViewChild, afterNextRender, computed, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Title } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { I18nService } from '../../core/i18n/i18n.service';
 import type { IconName } from '../../core/services/icons.service';
 import { IconComponent } from '../../shared/components/icon/icon.component';
-import { A11Y_TEXTS, DECLARATION_DATE } from './accessibility.i18n';
+import { DECLARATION_DATE, loadA11yText, type A11yText } from './accessibility.i18n';
 
 const PROFILE_ICONS: IconName[] = ['blind', 'keyboard', 'search', 'hearing', 'vibration', 'brain', 'font', 'image'];
 
@@ -16,13 +16,16 @@ const PROFILE_ICONS: IconName[] = ['blind', 'keyboard', 'search', 'hearing', 'vi
   templateUrl: './accessibility-page.component.html',
   styleUrls: ['./accessibility-page.component.css']
 })
-export class AccessibilityPageComponent implements AfterViewInit, OnDestroy {
+export class AccessibilityPageComponent implements OnDestroy {
   readonly profileIcons = PROFILE_ICONS;
   readonly i18n = inject(I18nService);
   private readonly titleService = inject(Title);
   private readonly previousTitle = this.titleService.getTitle();
 
-  readonly s = computed(() => A11Y_TEXTS[this.i18n.lang()]);
+  /** Textes de la langue affichée ; la page attend qu'ils soient chargés. */
+  readonly texts = signal<A11yText | null>(null);
+  private readonly injector = inject(Injector);
+  private focused = false;
 
   /** Date d'établissement de la déclaration, écrite dans la langue affichée. */
   readonly declarationDate = computed(() =>
@@ -31,11 +34,19 @@ export class AccessibilityPageComponent implements AfterViewInit, OnDestroy {
   @ViewChild('pageTitle') private pageTitle?: ElementRef<HTMLElement>;
 
   constructor() {
-    effect(() => this.titleService.setTitle(this.s().pageTitle));
-  }
-
-  ngAfterViewInit(): void {
-    this.pageTitle?.nativeElement.focus({ preventScroll: true });
+    effect(() => {
+      const lang = this.i18n.lang();
+      loadA11yText(lang).then(t => {
+        if (this.i18n.lang() !== lang) return;
+        this.texts.set(t);
+        this.titleService.setTitle(t.pageTitle);
+        if (!this.focused) {
+          this.focused = true;
+          // Le titre reçoit le focus une fois la page rendue, pour que les lecteurs d'écran annoncent la page.
+          afterNextRender(() => this.pageTitle?.nativeElement.focus({ preventScroll: true }), { injector: this.injector });
+        }
+      });
+    });
   }
 
   ngOnDestroy(): void {
