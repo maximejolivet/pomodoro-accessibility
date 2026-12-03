@@ -60,10 +60,8 @@ playwright.config.ts            # Démarre l'app et joue les tests sur Chromium
 scripts/
 └── generate-sounds.ts          # WAV des notifications (make sounds - les copie aussi dans res/raw)
 resources/sounds/               # WAV générés, crête à −1 dBFS
-resources/app-icon.svg          # Icônes et écrans de lancement, iOS · Android · web (make icons)
+resources/app-icon.svg          # Icônes et écrans de lancement, Android · web (make icons)
 resources/app-icon-foreground.svg  # Calque avant de l'icône adaptative Android
-ios/App/App/
-└── SceneDelegate.swift           # Voile de démarrage (logo, version) sur la WebView
 electron/                       # App de bureau : main.js, preload.js, notifications.js
 public/
 ├── favicon.svg · favicon.ico · apple-touch-icon.png
@@ -184,9 +182,9 @@ passage de minuit.
 navigateur en propose une, et se masque si la synthèse manque.
 
 `HapticsService` - impulsions enchaînées par `setTimeout`, module Capacitor chargé à la demande,
-échec ignoré là où la vibration n'existe pas (iOS sur le web, ordinateur).
+échec ignoré là où la vibration n'existe pas (navigateur, ordinateur).
 
-`NotificationService` - écrit les WAV iOS au lancement, crée un canal Android par son, et un canal
+`NotificationService` - crée un canal Android par son, et un canal
 silencieux pour les alertes muettes.
 
 `KeepAwakeService` - vérifie le support, ignore les échecs, redemande le verrou au retour au
@@ -316,8 +314,7 @@ Aucun serveur, aucune requête sortante, aucun compte. La surface d'attaque, la 
 ## Environnements
 
 Le build web est un ensemble de fichiers statiques : n'importe quel hébergement statique convient,
-sans variable d'environnement ni service annexe. Les versions mobiles sont produites depuis Xcode
-et Android Studio. Il n'existe pas de versions publiées : seule la dernière version de `main` est
+sans variable d'environnement ni service annexe. Les versions mobiles sont produites depuis Android Studio. Il n'existe pas de versions publiées : seule la dernière version de `main` est
 maintenue.
 
 ## Contrôles qualité
@@ -336,7 +333,7 @@ serveur de développement démarré automatiquement sur `http://localhost:4200`,
 parallèle, une reprise en CI, trace à la première reprise, `forbidOnly` en CI.
 
 La suite `tests/a11y.spec.ts` (61 tests) analyse avec les jeux de règles `wcag2a`, `wcag2aa`,
-`wcag21a`, `wcag21aa` et `best-practice`, en **thème clair et en thème sombre**, sur l'accueil,
+`wcag21a`, `wcag21aa`, `wcag22aa` et `best-practice`, en **thème clair et en thème sombre**, sur l'accueil,
 sur le panneau de réglages ouvert et sur les éditeurs de mode et de routine. Les comportements
 qui dépendent du temps (annonce vocale, vibration, alerte visuelle, enchaînement des étapes
 d'une routine) sont joués à l'horloge simulée de Playwright. Toute violation fait échouer la CI.
@@ -416,10 +413,8 @@ playwright.config.ts            # Starts the app and runs the tests on Chromium
 scripts/
 └── generate-sounds.ts          # Notification WAV files (make sounds - also copies them into res/raw)
 resources/sounds/               # Generated WAV files, peak at −1 dBFS
-resources/app-icon.svg          # Icons and launch screens, iOS · Android · web (make icons)
+resources/app-icon.svg          # Icons and launch screens, Android · web (make icons)
 resources/app-icon-foreground.svg  # Foreground layer of the Android adaptive icon
-ios/App/App/
-└── SceneDelegate.swift           # Boot overlay (logo, version) over the web view
 electron/                       # Desktop app: main.js, preload.js, notifications.js
 public/
 ├── favicon.svg · favicon.ico · apple-touch-icon.png
@@ -532,9 +527,9 @@ remaining notifications; on return it cancels them, catches up on the state and 
 one, and hides itself if speech synthesis is missing.
 
 `HapticsService` - pulses chained with `setTimeout`, Capacitor module loaded on demand, failure ignored where
-vibration does not exist (iOS on the web, computer).
+vibration does not exist (browser, computer).
 
-`NotificationService` - writes the iOS WAV files at launch, creates one Android channel per sound, and a silent
+`NotificationService` - creates one Android channel per sound, and a silent
 channel for the silent alerts.
 
 `KeepAwakeService` - checks support, ignores failures, requests the lock again on return to the foreground.
@@ -660,7 +655,7 @@ No server, no outgoing request, no account. The attack surface, privacy and vuln
 ## Environments
 
 The web build is a set of static files: any static host will do, with no environment variable and no add-on service. The mobile
-versions are produced from Xcode and Android Studio. There are no published versions: only the latest version of `main` is maintained.
+versions are produced from Android Studio. There are no published versions: only the latest version of `main` is maintained.
 
 ## Quality checks
 
@@ -675,7 +670,7 @@ services - is covered only end to end, by the accessibility suite.
 Playwright configuration: `tests/` folder, Chromium project at **420 × 900** (mobile framing), development server started
 automatically on `http://localhost:4200`, parallel execution, one retry in CI, trace on the first retry, `forbidOnly` in CI.
 
-The suite `tests/a11y.spec.ts` (61 tests) analyses with the rule sets `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa` and
+The suite `tests/a11y.spec.ts` (61 tests) analyses with the rule sets `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa` and
 `best-practice`, in **light and dark themes**, on the home page, on the open settings panel and on the mode and routine editors.
 The behaviours that depend on time (voice announcement, vibration, visual alert, chaining of the steps of a routine) are played
 with Playwright's simulated clock. Any violation fails the CI.

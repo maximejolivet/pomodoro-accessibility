@@ -3,7 +3,7 @@
 ## Points d'entrée
 
 - **Web** : `/` (le minuteur) et `/accessibility` (la page d'accessibilité), chargées à la demande.
-- **Application iOS et Android** : l'icône de l'app ouvre le minuteur ; une notification de rappel de routine ouvre l'app ; le widget Android ouvre l'app sans rien démarrer.
+- **Application Android** : l'icône de l'app ouvre le minuteur ; une notification de rappel de routine ouvre l'app ; le widget Android ouvre l'app sans rien démarrer.
 - **Première ouverture** : le tutoriel de bienvenue s'affiche avant le minuteur.
 
 ## Liste des écrans
@@ -145,7 +145,7 @@ obligation serait faux.
 ## Entry points
 
 - **Web**: `/` (the timer) and `/accessibility` (the accessibility page), loaded on demand.
-- **iOS and Android app**: the app icon opens the timer; a routine reminder notification opens the app; the Android widget opens the app without starting anything.
+- **Android app**: the app icon opens the timer; a routine reminder notification opens the app; the Android widget opens the app without starting anything.
 - **First launch**: the welcome tutorial shows before the timer.
 
 ## Screen list

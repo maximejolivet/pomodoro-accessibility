@@ -1,4 +1,5 @@
 import { Injectable, signal } from '@angular/core';
+import { Capacitor } from '@capacitor/core';
 import { readFlag, readOption, readPref, writeFlag, writePref } from '../helpers/storage';
 import { SPEECH_MODES, VISUAL_ALERTS, type SpeechMode, type VisualAlert } from '../models/preferences.model';
 
@@ -18,7 +19,8 @@ export class PreferencesService {
   readonly autoExtra = signal(readFlag('auto-extra'));
   /** Enchaîne automatiquement travail → pause → travail. */
   readonly autoChain = signal(readFlag('auto-chain', false));
-  readonly keepAwake = signal(readFlag('keep-awake'));
+  /** Écran allumé : activé par défaut sur l'app native seulement, pas dans un navigateur. */
+  readonly keepAwake = signal(readFlag('keep-awake', Capacitor.isNativePlatform()));
   /** Signal visuel aux paliers et à la fin : la seule alerte qui reste sans le son. */
   readonly visualAlert = signal<VisualAlert>(readOption('visual-alert', VISUAL_ALERTS, 'soft'));
   /**

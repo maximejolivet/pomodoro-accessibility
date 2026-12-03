@@ -141,7 +141,6 @@ Fonctions livrées puis supprimées. Elles restent listées pour qu'on ne les re
 | --- | --- | --- | --- |
 | E12-S1 | Verrouiller le cadran contre les touchers accidentels | 25 sept. 2026 | 12 nov. 2026 |
 | E12-S2 | Mode table : le cadran en grand pour un téléphone posé sur un bureau | 29 sept. 2026 | 13 nov. 2026 |
-| E12-S3 | Widget iOS et Live Activity | 29 sept. 2026 | 13 nov. 2026 |
 | E12-S4 | Écran de démarrage animé (le cadran qui tourne) | 29 sept. 2026 | 2 oct. 2026 |
 | E12-S5 | Onglet de statistiques dans les réglages | - | oct. 2026 |
 
@@ -296,6 +295,5 @@ Features shipped and then removed. They stay listed so they are not brought back
 | --- | --- | --- | --- |
 | E12-S1 | Lock the dial against accidental touches | 25 Sep 2026 | 12 Nov 2026 |
 | E12-S2 | Table mode: the dial writ large for a phone stood on a desk | 29 Sep 2026 | 13 Nov 2026 |
-| E12-S3 | iOS widget and Live Activity | 29 Sep 2026 | 13 Nov 2026 |
 | E12-S4 | Animated boot screen (the turning dial) | 29 Sep 2026 | 2 Oct 2026 |
 | E12-S5 | Statistics tab in the settings | - | Oct 2026 |

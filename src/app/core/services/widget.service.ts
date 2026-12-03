@@ -11,8 +11,8 @@ const WidgetBridge = registerPlugin<WidgetBridgePlugin>('WidgetBridge');
 
 /**
  * Widget d'écran d'accueil (Android) : l'app lui transmet son état, le widget décompte seul
- * ensuite. Le plugin est local à l'app - `WidgetBridgePlugin.java` - et il n'existe pas sur
- * iOS : on n'y appelle rien, plutôt que d'échouer et de réessayer à chaque changement.
+ * ensuite. Le plugin est local à l'app - `WidgetBridgePlugin.java` - et il n'existe que sur
+ * Android : ailleurs, on n'appelle rien, plutôt que d'échouer et de réessayer à chaque changement.
  */
 @Injectable({ providedIn: 'root' })
 export class WidgetService {

@@ -317,13 +317,13 @@
  * Téléphone couché : le cadran se cale sur la hauteur, sinon les commandes sortent de
  * l'écran. Le minimum de 280 px ne s'applique pas ici, il ne tient pas en paysage.
  */
-/* Sur téléphone, le cadran n'a aucun padding autour. */
+/* Sur téléphone, la zone garde le padding du bureau ; seule la largeur change. */
 @media (max-width: 640px) {
-  /* Le boîtier déborde de 8 px de chaque côté sur les 16 px de la scène : un cadran plus grand. */
+  /* La zone prend 90 % de la largeur de l'écran, centrée. */
   .tilt-zone {
-    width: calc(100% + 16px);
-    margin: 0 -8px;
-    padding: 0;
+    width: 90%;
+    margin: 0 auto;
+    padding: 12px 0 36px;
   }
 
   .tilt-zone .case-shadow {

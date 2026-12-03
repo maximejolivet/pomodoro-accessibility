@@ -1,6 +1,6 @@
 /**
  * Icônes du bureau (Electron) : `build/icon.icns` (macOS) et `build/icon.ico` (Windows), depuis
- * `resources/app-icon.svg`. Le SVG est plein cadre, avec un fond sombre que seul iOS recadre ;
+ * `resources/app-icon.svg`. Le SVG est plein cadre, avec un fond sombre ;
  * sur le bureau, on garde la tuile arrondie seule, sur fond transparent.
  *   - macOS : tuile à ~80 % du canevas, la marge transparente que Big Sur attend.
  *   - Windows : tuile presque plein cadre, pour rester lisible à 16 et 32 px.

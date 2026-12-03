@@ -1,5 +1,5 @@
 /**
- * Icônes et écrans de lancement, pour iOS et pour Android, depuis les deux SVG de
+ * Icônes et écrans de lancement, pour Android et pour le web, depuis les deux SVG de
  * `resources/`. Le rendu passe par Chromium (déjà installé pour les tests) : c'est le même
  * moteur que celui qui affiche l'app, donc les dégradés et le `mix-blend-mode` du cadran
  * sortent identiques à ce qu'on voit à l'écran.
@@ -13,6 +13,7 @@ import { dirname, join } from 'node:path';
 const ROOT = join(import.meta.dirname, '..');
 const ICON = readFileSync(join(ROOT, 'resources/app-icon.svg'), 'utf8');
 const FOREGROUND = readFileSync(join(ROOT, 'resources/app-icon-foreground.svg'), 'utf8');
+const FAVICON = readFileSync(join(ROOT, 'public/favicon.svg'), 'utf8');
 
 /**
  * Fond de l'écran de lancement : noir. Il vaut pour les deux thèmes, il ne fait aucun éclair
@@ -50,6 +51,27 @@ function write(path: string, data: Buffer): void {
   console.log(`✓ ${path.replace(ROOT + '/', '')} (${data.length >= 1024 ? Math.round(data.length / 1024) + ' Ko' : data.length + ' o'})`);
 }
 
+/**
+ * Un .ico : un en-tête, puis un PNG par taille (Windows et les navigateurs acceptent les PNG bruts).
+ */
+function ico(images: { size: number; png: Buffer }[]): Buffer {
+  const head = Buffer.alloc(6 + 16 * images.length);
+  head.writeUInt16LE(1, 2);
+  head.writeUInt16LE(images.length, 4);
+  let offset = head.length;
+  images.forEach(({ size, png }, i) => {
+    const o = 6 + i * 16;
+    head.writeUInt8(size === 256 ? 0 : size, o);
+    head.writeUInt8(size === 256 ? 0 : size, o + 1);
+    head.writeUInt16LE(1, o + 4);
+    head.writeUInt16LE(32, o + 6);
+    head.writeUInt32LE(png.length, o + 8);
+    head.writeUInt32LE(offset, o + 12);
+    offset += png.length;
+  });
+  return Buffer.concat([head, ...images.map(i => i.png)]);
+}
+
 /** Une page qui ne montre que ce qu'on lui donne : ni marge, ni fond, ni barre de défilement. */
 async function shoot(
   browser: Browser, html: string, width: number, height: number, transparent: boolean
@@ -73,12 +95,6 @@ function sized(svg: string, size: number): string {
 
 async function main(): Promise<void> {
   const browser = await chromium.launch();
-
-  // --- iOS : une seule icône, le catalogue d'assets décline les tailles lui-même.
-  write(
-    join(ROOT, 'ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png'),
-    await shoot(browser, sized(ICON, 1024), 1024, 1024, false)
-  );
 
   // --- Android : icône pleine, icône ronde, et l'avant-plan de l'icône adaptative.
   for (const { dir, scale } of DENSITIES) {
@@ -121,10 +137,14 @@ async function main(): Promise<void> {
     await shoot(browser, centered(720, 1280), 720, 1280, false)
   );
 
-  // iOS : pas d'image de lancement générée ici. `LaunchScreen.storyboard` pose le logo
-  // `BootLogo.imageset` (tiré de `public/favicon.svg`) sur un fond beige.
+  // --- Web : favicon.ico (16, 32, 48 px) depuis le favicon SVG, le même dessin que l'onglet.
+  const favicons: { size: number; png: Buffer }[] = [];
+  for (const size of [16, 32, 48]) {
+    favicons.push({ size, png: await shoot(browser, FAVICON, size, size, true) });
+  }
+  write(join(ROOT, 'public/favicon.ico'), ico(favicons));
 
-  // --- Web : l'icône de l'écran d'accueil iOS quand l'app est ajoutée depuis Safari.
+  // --- Web : l'icône de l'écran d'accueil, quand le site est ajouté depuis Safari.
   write(join(ROOT, 'public/apple-touch-icon.png'), await shoot(browser, sized(ICON, 180), 180, 180, false));
 
   await browser.close();
