@@ -5,7 +5,7 @@ ANDROID_RAW := android/app/src/main/res/raw
 NODE_TS := node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON
 
 .DEFAULT_GOAL := help
-.PHONY: help install update dev build watch test test-a11y sync sounds icons desktop-icons ui-icons clean ios android open-ios open-android electron-dev electron-dmg electron-win
+.PHONY: help install update dev build watch test test-a11y sync sounds icons desktop-icons ui-icons clean android open-android electron-dev electron-dmg electron-win
 
 help: ## Affiche cette aide
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -44,7 +44,7 @@ sounds: ## Génère les sons de notification (WAV) et les copie dans Android
 	$(NODE_TS) scripts/generate-sounds.ts $(SOUNDS)
 	@if [ -d android ]; then mkdir -p $(ANDROID_RAW) && cp $(SOUNDS)/*.wav $(ANDROID_RAW)/ && echo "✓ sons copiés dans $(ANDROID_RAW)"; fi
 
-icons: ## Génère icônes et écrans de lancement (iOS, Android, web) depuis resources/*.svg
+icons: ## Génère icônes et écrans de lancement (Android, web) depuis resources/*.svg
 	$(NODE_TS) scripts/generate-icons.ts
 
 desktop-icons: ## Génère build/icon.icns et build/icon.ico (Electron) depuis resources/app-icon.svg
@@ -53,14 +53,8 @@ desktop-icons: ## Génère build/icon.icns et build/icon.ico (Electron) depuis r
 ui-icons: ## Régénère les icônes de l'interface depuis Lucide (lucide-static)
 	node scripts/generate-lucide-icons.mjs
 
-ios: ## Ajoute la plateforme iOS (une seule fois)
-	npx cap add ios
-
 android: ## Ajoute la plateforme Android (une seule fois)
 	npx cap add android
-
-open-ios: sync ## Build, sync et ouvre Xcode
-	npx cap open ios
 
 open-android: sync ## Build, sync et ouvre Android Studio
 	npx cap open android

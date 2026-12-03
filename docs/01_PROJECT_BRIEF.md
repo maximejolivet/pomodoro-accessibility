@@ -4,7 +4,7 @@
 
 **Pomodoro Accessibilité** : un minuteur visuel pour l'autisme, le TDAH, les troubles DYS et les autres profils neurodivergents. On voit le temps qui reste au lieu de le lire.
 
-Application web (Angular) empaquetée pour iOS et Android avec Capacitor. Dépôt : `maximejolivet/pomodoro-accessibility`.
+Application web (Angular) empaquetée pour Android avec Capacitor. Dépôt : `maximejolivet/pomodoro-accessibility`.
 
 ## Problème
 
@@ -71,7 +71,6 @@ introduire de pression ni de jugement.
 | Plateforme               | Support          | Spécificités                                              |
 | ------------------------ | ---------------- | --------------------------------------------------------- |
 | Web (navigateur moderne) | Cible principale | Sons Web Audio, Wake Lock si disponible                   |
-| iOS                      | Via Capacitor    | Notifications locales, haptique                           |
 | Android                  | Via Capacitor    | Notifications locales avec canaux sonores, haptique       |
 | macOS, Windows           | Via Electron     | Application de bureau, notifications du système, installeurs non signés |
 
@@ -82,7 +81,7 @@ introduire de pression ni de jugement.
 | Minuteur      | `/`              | Cadran, affichage du temps, bande de routine, commandes, panneau (Modes / Réglages) |
 | Accessibilité | `/accessibility` | Déclaration d'accessibilité RGAA, repères sur la neurodiversité, standards visés    |
 
-**Retirés après essai** : le verrou du cadran, le mode table, l'onglet de statistiques, l'écran de démarrage animé, le widget iOS et la Live Activity. Chacun a été supprimé volontairement (voir « Décisions prises » dans le PRD).
+**Retirés après essai** : le verrou du cadran, le mode table, l'onglet de statistiques, l'écran de démarrage animé. Chacun a été supprimé volontairement (voir « Décisions prises » dans le PRD).
 
 ## Contraintes
 
@@ -100,7 +99,6 @@ introduire de pression ni de jugement.
 | ------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | Historique plafonné à 500 sessions                | Taille de `localStorage` ; au-delà, l'intérêt statistique est marginal                 |
 | Pas d'export de données par l'utilisateur         | Non spécifié à ce jour                                                                 |
-| Ni widget ni décompte permanent sur iOS           | Retirés ; seul Android les a                                                           |
 | Contrat `WidgetState` dupliqué TypeScript / Java  | Pas de génération de code ; toute évolution se fait des deux côtés                     |
 | Pas de tests avec lecteur d'écran réel            | Vérification automatique et revue de code seulement ; écart publié dans la déclaration |
 | Tests d'accessibilité sur Chromium seul           | Un seul moteur en CI                                                                   |
@@ -112,7 +110,7 @@ introduire de pression ni de jugement.
 3. Aucun test unitaire : `ng test` n'a rien à exécuter, la logique du temps n'est couverte que par la suite Playwright.
 4. `@axe-core/playwright` 4.14 : des noms accessibles sont à corriger avant de lever l'épinglage à 4.13.
 
-Décidé : pas de compte, pas de serveur, pas de collecte ; le widget iOS, la Live Activity, le mode table et le verrou du cadran sont abandonnés.
+Décidé : pas de compte, pas de serveur, pas de collecte ; le mode table et le verrou du cadran sont abandonnés.
 
 <br>
 
@@ -128,7 +126,7 @@ Décidé : pas de compte, pas de serveur, pas de collecte ; le widget iOS, la Li
 
 **Pomodoro Accessibilité**: a visual timer for autism, ADHD, DYS disorders and other neurodivergent minds. You see the time that's left instead of reading it.
 
-A web application (Angular) packaged for iOS and Android with Capacitor. Repository: `maximejolivet/pomodoro-accessibility`.
+A web application (Angular) packaged for Android with Capacitor. Repository: `maximejolivet/pomodoro-accessibility`.
 
 ## Problem
 
@@ -193,7 +191,6 @@ passes, so that a calculation is replaced by an image. Add to it the mechanisms 
 | Platform             | Support       | Specifics                                        |
 | -------------------- | ------------- | ------------------------------------------------ |
 | Web (modern browser) | Main target   | Web Audio sounds, Wake Lock where available      |
-| iOS                  | Via Capacitor | Local notifications, haptics                     |
 | Android              | Via Capacitor | Local notifications with sound channels, haptics |
 | macOS, Windows       | Via Electron  | Desktop app, system notifications, unsigned installers |
 
@@ -204,7 +201,7 @@ passes, so that a calculation is replaced by an image. Add to it the mechanisms 
 | Timer         | `/`              | Dial, time display, routine strip, controls, panel (Modes / Settings)     |
 | Accessibility | `/accessibility` | RGAA accessibility statement, notes on neurodiversity, targeted standards |
 
-**Removed after trying them**: the dial lock, table mode, the statistics tab, the animated boot screen, the iOS widget and the Live Activity. Each one was removed on purpose (see "Decisions made" in the PRD).
+**Removed after trying them**: the dial lock, table mode, the statistics tab, the animated boot screen. Each one was removed on purpose (see "Decisions made" in the PRD).
 
 ## Constraints
 
@@ -222,7 +219,6 @@ passes, so that a calculation is replaced by an image. Add to it the mechanisms 
 | ------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | History capped at 500 sessions                          | Size of `localStorage`; beyond that, the statistical value is marginal       |
 | No data export by the user                              | Not specified to date                                                        |
-| No widget or persistent countdown on iOS                | Removed; only Android has them                                               |
 | `WidgetState` contract duplicated in TypeScript / Java  | No code generation; any change is made on both sides                         |
 | No tests with a real screen reader                      | Automatic checks and code review only; the gap is published in the statement |
 | Accessibility tests on Chromium only                    | A single engine in CI                                                        |
@@ -234,4 +230,4 @@ passes, so that a calculation is replaced by an image. Add to it the mechanisms 
 3. No unit tests: `ng test` has nothing to run, the timing logic is covered only by the Playwright suite.
 4. `@axe-core/playwright` 4.14: accessible names need fixing before the pin to 4.13 can be lifted.
 
-Decided: no account, no server, no collection; the iOS widget, the Live Activity, table mode and the dial lock are dropped.
+Decided: no account, no server, no collection; table mode and the dial lock are dropped.

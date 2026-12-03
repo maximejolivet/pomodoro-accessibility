@@ -25,4 +25,5 @@ export interface Reminder {
 }
 
 /** Noms des canaux Android, fournis par l'appelant (traduits). */
-export type ChannelNames = Record<SoundId, string>;
+/** Nom des canaux Android : un par son, plus le canal silencieux (`quiet`). */
+export type ChannelNames = Record<SoundId, string> & { quiet: string };
