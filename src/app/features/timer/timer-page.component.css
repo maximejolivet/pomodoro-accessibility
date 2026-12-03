@@ -75,11 +75,10 @@
 .accessibility-link {
   position: absolute;
   /*
-   * `inset-inline-end` bascule à gauche en arabe (dir="rtl") alors que les
-   * `env(safe-area-inset-*)` restent physiques : on prend le plus grand des
-   * deux côtés pour que l'encoche soit évitée dans les deux sens de lecture.
+   * Toujours à droite, dans toutes les langues, arabe compris : `right` physique et non
+   * `inset-inline-end`, qui basculerait à gauche en `dir="rtl"`.
    */
-  inset-inline-end: max(
+  right: max(
     12px,
     env(safe-area-inset-right),
     env(safe-area-inset-left)
@@ -237,4 +236,91 @@
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/*
+ * Sélecteur de langue : un bouton rond avec le drapeau, sous le bouton d'accessibilité.
+ * Il ouvre une liste de boutons (une langue par bouton), au clavier comme à la souris.
+ */
+.lang-picker {
+  position: absolute;
+  right: max(
+    12px,
+    env(safe-area-inset-right),
+    env(safe-area-inset-left)
+  );
+  top: calc(max(12px, env(safe-area-inset-top)) + 48px + 8px);
+  z-index: 100;
+  direction: ltr;
+}
+
+.lang-toggle {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--surface-hi);
+  border: 1px solid var(--surface-edge);
+  box-shadow: 0 2px 8px var(--band-shadow);
+  cursor: pointer;
+}
+
+.lang-toggle:hover {
+  border-color: var(--bar);
+}
+
+.lang-toggle:focus-visible {
+  outline: 3px solid var(--bar);
+  outline-offset: 2px;
+}
+
+.lang-menu {
+  position: absolute;
+  top: 56px;
+  right: 0;
+  z-index: 101;
+  min-width: 200px;
+  max-height: 60vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--surface-hi);
+  border: 1px solid var(--surface-edge);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px var(--band-shadow);
+}
+
+.lang-option {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.lang-option:hover {
+  background: var(--surface-edge);
+}
+
+.lang-option:focus-visible {
+  outline: 3px solid var(--bar);
+  outline-offset: -3px;
+}
+
+.lang-option[aria-pressed='true'] {
+  font-weight: 700;
+  background: var(--surface-edge);
 }

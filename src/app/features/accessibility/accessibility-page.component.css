@@ -663,10 +663,6 @@
   }
 }
 
-:host-context([dir='rtl']) .mode-list li:before {
-  content: "←";
-}
-
 .back-arrow {
   width: 1.2em;
   height: 1.2em;
@@ -681,10 +677,6 @@
   display: inline-block;
   stroke: var(--primary);
   color: var(--primary);
-}
-
-:host-context([dir='rtl']) .back-arrow {
-  transform: scaleX(-1);
 }
 
 /* STACK TECHNIQUE (fin de page) */

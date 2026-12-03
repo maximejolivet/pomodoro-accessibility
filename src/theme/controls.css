@@ -49,9 +49,10 @@
 }
 
 /*
- * Zone de toucher de 44 px (WCAG 2.5.8 et notre seuil) : la piste reste une barre de
- * 14 px, peinte dans la zone de contenu ; le remplissage transparent autour la rend
- * cliquable. L'ombre intérieure est retirée : elle suivrait le bord de la zone de 44 px.
+ * Zone de toucher de 44 px (WCAG 2.5.8 et notre seuil) : le curseur reste dans une zone
+ * transparente de 44 px, et sa piste, une barre de 14 px aux bouts arrondis, est peinte par
+ * le pseudo-élément de piste. Peindre le fond de l'input lui-même le couperait en carré
+ * aux extrémités : la zone de 44 px n'a pas le même rayon que la barre.
  */
 .duration input {
   --c: #8b6fd6;
@@ -60,21 +61,29 @@
   height: 44px;
   margin: 0;
   padding: 15px 0;
-  border-radius: 999px;
+  background: transparent;
   appearance: none;
   -webkit-appearance: none;
-  background: linear-gradient(90deg, var(--c) var(--pct), var(--range-bg) var(--pct)) content-box;
-  background-clip: content-box;
   cursor: pointer;
 }
 
-[dir='rtl'] .duration input {
-  background: linear-gradient(270deg, var(--c) var(--pct), var(--range-bg) var(--pct)) content-box;
-  background-clip: content-box;
+.duration input::-webkit-slider-runnable-track {
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, var(--c) var(--pct), var(--range-bg) var(--pct));
+}
+
+.duration input::-moz-range-track {
+  height: 14px;
+  border: 0;
+  border-radius: 7px;
+  background: linear-gradient(90deg, var(--c) var(--pct), var(--range-bg) var(--pct));
 }
 
 .duration input::-webkit-slider-thumb {
   -webkit-appearance: none;
+  /* Centré sur la piste de 14 px : (14 − 30) / 2 */
+  margin-top: -8px;
   width: 30px;
   height: 30px;
   border-radius: 50%;
@@ -214,10 +223,6 @@
 
 .switch:checked::after {
   transform: translateX(22px);
-}
-
-[dir='rtl'] .switch:checked::after {
-  transform: translateX(-22px);
 }
 
 .switch:focus-visible {

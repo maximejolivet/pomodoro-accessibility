@@ -42,27 +42,4 @@
 </div>
 
 
-<div class="field">
-  <span>{{ i18n.t('settings.language') }}</span>
-  <div class="segmented wrap lang-five">
-    <button
-      type="button"
-      [class.active]="i18n.choice() === 'auto'"
-      [attr.aria-pressed]="i18n.choice() === 'auto'"
-      (click)="setLanguage('auto')"
-    >{{ i18n.t('settings.languageAuto') }}</button>
-    <button
-      *ngFor="let l of languages"
-      type="button"
-      class="with-flag"
-      [class.active]="i18n.choice() === l.code"
-      [attr.aria-pressed]="i18n.choice() === l.code"
-      [attr.lang]="l.code"
-      (click)="setLanguage(l.code)"
-    >
-      <app-flag [code]="l.code" />
-      <span>{{ l.label }}</span>
-    </button>
-  </div>
-</div>
 

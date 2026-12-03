@@ -2,7 +2,7 @@
   *ngIf="rail() as rl"
   type="button"
   class="routine-rail"
-  [attr.aria-label]="i18n.t('routine.details') + ' : ' + rl.name"
+  [attr.aria-label]="i18n.t('routine.details') + ' : ' + rl.name + (rl.task ? ' · ' + rl.task.name : '')"
   (click)="openDetails()"
 >
   <span class="rail-track" aria-hidden="true">
@@ -16,9 +16,16 @@
       [style.--f]="s.filled + '%'"
     ></span>
   </span>
-  <!-- Onglet devant le panneau fermé : icône et nom, pour savoir ce qu'on ouvre -->
-  <span class="rail-tab" aria-hidden="true">
-    <app-icon class="rail-tab-icon" [name]="rl.icon"></app-icon>
-    <span class="rail-tab-name">{{ rl.name }}</span>
+  <!-- Onglet devant le panneau fermé, et à côté : l'étape en cours. Le nom accessible du
+       bouton les donne déjà, d'où aria-hidden. -->
+  <span class="rail-head" aria-hidden="true">
+    <span class="rail-tab">
+      <app-icon class="rail-tab-icon" [name]="rl.icon"></app-icon>
+      <span class="rail-tab-name">{{ rl.name }}</span>
+    </span>
+    <span class="rail-task" *ngIf="rl.task as t" [style.--c]="t.color">
+      <span class="rail-task-dot"></span>
+      <span class="rail-task-name">{{ t.name }}</span>
+    </span>
   </span>
 </button>

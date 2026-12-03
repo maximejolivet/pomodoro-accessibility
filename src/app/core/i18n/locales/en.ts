@@ -132,7 +132,7 @@ export const en: Dictionary = {
   'routine.workout': 'Workout',
   'routine.workoutHint': 'The page takes the colour of the step, and the clock grows',
   'routine.rounds': 'Rounds',
-  'routine.roundsHint': 'Play the steps again: eight rounds for a Tabata',
+  'routine.roundsHint': 'Play the steps again, up to six rounds',
   'routine.roundsOnce': 'Once only',
   'routine.roundsTimes': '{n} times',
   'routine.round': 'Round {n} of {total}',

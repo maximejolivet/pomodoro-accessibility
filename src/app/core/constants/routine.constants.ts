@@ -37,11 +37,8 @@ export const STEP_DURATIONS: readonly number[] = [
 export const MIN_STEP_SECONDS = STEP_DURATIONS[0];
 export const MAX_STEP_SECONDS = STEP_DURATIONS[STEP_DURATIONS.length - 1];
 
-/**
- * Nombre maximal de tours. Vingt couvre le Tabata (8) et les séries de gainage, sans
- * permettre une routine qui ne finirait jamais.
- */
-export const MAX_ROUNDS = 20;
+/** Nombre maximal de tours d'une routine. */
+export const MAX_ROUNDS = 6;
 
 /** Nombre maximal d'étapes : au-delà, la bande devient illisible et la routine, une corvée. */
 export const MAX_STEPS = 10;

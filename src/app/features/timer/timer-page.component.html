@@ -62,6 +62,40 @@
         i18n.t("action.accessibilityShort")
       }}</span>
     </a>
+
+    <div class="lang-picker" (keydown.escape)="closeLang()">
+      <button
+        id="lang-toggle"
+        type="button"
+        class="lang-toggle"
+        aria-controls="lang-menu"
+        [attr.aria-expanded]="langOpen()"
+        [attr.aria-label]="pickerTitle()"
+        [attr.title]="pickerTitle()"
+        (click)="toggleLang()"
+      >
+        <app-flag [code]="i18n.lang()" />
+      </button>
+      <ul id="lang-menu" class="lang-menu" *ngIf="langOpen()">
+        <li>
+          <button type="button" class="lang-option" [attr.aria-pressed]="i18n.choice() === 'auto'" (click)="chooseLang('auto')">
+            <span>{{ i18n.t("settings.languageAuto") }}</span>
+          </button>
+        </li>
+        <li *ngFor="let l of languages">
+          <button
+            type="button"
+            class="lang-option"
+            [attr.lang]="l.code"
+            [attr.aria-pressed]="i18n.choice() === l.code"
+            (click)="chooseLang(l.code)"
+          >
+            <app-flag [code]="l.code" />
+            <span>{{ l.label }}</span>
+          </button>
+        </li>
+      </ul>
+    </div>
   </div>
 
   <app-settings-sheet [open]="showSheet" (closed)="onSheetClosed()" />

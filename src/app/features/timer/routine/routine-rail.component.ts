@@ -44,10 +44,13 @@ export class RoutineRailComponent {
       offset += height;
       return segment;
     });
+    // L'étape en cours, à côté de l'onglet : rien une fois la routine terminée
+    const current = finished ? null : routine.steps[index] ?? null;
     return {
       segments,
       name: this.session.routineName(routine),
-      icon: this.iconsService.resolveIcon(routine.icon)
+      icon: this.iconsService.resolveIcon(routine.icon),
+      task: current ? { name: this.session.presetName(current), color: current.color } : null
     };
   });
 

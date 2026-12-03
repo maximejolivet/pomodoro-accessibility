@@ -25,7 +25,7 @@ async function setMinutes(page: Page, minutes: number) {
 
 /**
  * Charge l'entraînement d'origine de l'app, recréé ici : l'app n'en livre plus. 20 s
- * d'effort, 10 s de repos, huit tours. `workout` le fait passer la page en sport.
+ * d'effort, 10 s de repos, six tours. `workout` le fait passer la page en sport.
  */
 async function armTabata(page: Page, workout = true) {
   await page.addInitScript(on => {
@@ -34,7 +34,7 @@ async function armTabata(page: Page, workout = true) {
       id: 'tabata',
       name: 'Tabata',
       icon: '💪',
-      rounds: 8,
+      rounds: 6,
       workout: on,
       steps: [
         { id: 'tabata-work', name: 'Effort', icon: '🏃', seconds: 20, color: '#d63f4f', kind: 'focus' },
@@ -108,13 +108,13 @@ test.describe('axe-core', () => {
     expect(await violations(page)).toEqual([]);
   });
 
-  test('page accessibilité, et en arabe (RTL)', async ({ page }) => {
+  test('page accessibilité, et en arabe (même sens de lecture)', async ({ page }) => {
     await page.goto('/accessibility');
     await ready(page);
     expect(await violations(page)).toEqual([]);
     await page.evaluate(() => localStorage.setItem('pomodoro-tdah.lang', 'ar'));
     await page.reload();
-    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
     await ready(page);
     expect(await violations(page)).toEqual([]);
   });
@@ -968,17 +968,17 @@ test.describe('secondes et tours', () => {
     // « Une seule fois » plutôt que « 1 fois » : le nombre nu ne dirait pas de quoi il parle
     await page.keyboard.press('Home');
     await expect(rounds).toHaveAttribute('aria-valuetext', 'Une seule fois');
-    for (let i = 0; i < 7; i++) await page.keyboard.press('ArrowRight');
-    await expect(rounds).toHaveAttribute('aria-valuetext', '8 fois');
+    for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight');
+    await expect(rounds).toHaveAttribute('aria-valuetext', '6 fois');
     expect(await violations(page)).toEqual([]);
 
     await page.getByRole('button', { name: 'Enregistrer' }).click();
     const saved = await page.evaluate(() =>
       JSON.parse(localStorage.getItem('pomodoro-tdah.routines') ?? '[]')
     );
-    expect(saved[0].rounds).toBe(8);
+    expect(saved[0].rounds).toBe(6);
     // La carte annonce le temps total, tours compris, et le nombre de tours
-    await expect(page.getByRole('button', { name: /Lancer Tabata/ })).toContainText('×8');
+    await expect(page.getByRole('button', { name: /Lancer Tabata/ })).toContainText('×6');
   });
 
   test('la routine rejoue ses étapes, et dit à quel tour elle en est', async ({ page }) => {

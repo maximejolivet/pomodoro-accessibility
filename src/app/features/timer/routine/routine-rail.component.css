@@ -60,11 +60,47 @@
  * Onglet devant le panneau fermé : icône et nom de la routine, nom lu de bas en haut.
  * Présent partout, téléphone compris : c'est le seul accès au panneau de détail.
  */
-.rail-tab {
+/* L'onglet et la tâche forment une rangée, collée à la barre, centrée sur la hauteur. */
+.rail-head {
   position: absolute;
   top: 50%;
   left: 26px;
   transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rail-task {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 200px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 0 12px 12px 0;
+  background: var(--surface-hi);
+  box-shadow: 4px 0 16px rgba(25, 55, 65, 0.18);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.rail-task-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.rail-task-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rail-tab {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -101,12 +137,29 @@
 
 /* Sur mobile, l'onglet se place en haut, à l'horizontale : le cadran reste dégagé au centre. */
 @media (max-width: 640px) {
-  .rail-tab {
+  .rail-head {
     top: max(12px, env(safe-area-inset-top));
     transform: none;
+  }
+
+  .rail-tab {
     flex-direction: row;
     gap: 6px;
     padding: 8px 12px 8px 8px;
+  }
+
+  /* Sur les écrans très étroits, la tâche passe sous l'onglet pour ne pas toucher le bouton d'accessibilité */
+  @media (max-width: 400px) {
+    .rail-head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  .rail-task {
+    max-width: 118px;
+    padding: 8px 10px 8px 8px;
+    font-size: 14px;
   }
 
   .rail-tab-name {

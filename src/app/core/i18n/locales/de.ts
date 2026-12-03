@@ -132,7 +132,7 @@ export const de: Dictionary = {
   'routine.workout': 'Training',
   'routine.workoutHint': 'Die Seite nimmt die Farbe des Schritts an, und die Uhr wird größer',
   'routine.rounds': 'Runden',
-  'routine.roundsHint': 'Die Schritte erneut abspielen: acht Runden für ein Tabata',
+  'routine.roundsHint': 'Die Schritte erneut abspielen, bis zu sechs Runden',
   'routine.roundsOnce': 'Nur einmal',
   'routine.roundsTimes': '{n}-mal',
   'routine.round': 'Runde {n} von {total}',

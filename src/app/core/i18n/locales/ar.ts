@@ -132,7 +132,7 @@ export const ar: Dictionary = {
   'routine.workout': 'تدريب',
   'routine.workoutHint': 'تأخذ الصفحة لون الخطوة، ويكبر المؤقّت',
   'routine.rounds': 'الجولات',
-  'routine.roundsHint': 'إعادة تشغيل سلسلة الخطوات: ثماني جولات لتاباتا',
+  'routine.roundsHint': 'إعادة تشغيل سلسلة الخطوات، حتى ست جولات',
   'routine.roundsOnce': 'مرة واحدة فقط',
   'routine.roundsTimes': '{n} مرات',
   'routine.round': 'الجولة {n} من {total}',

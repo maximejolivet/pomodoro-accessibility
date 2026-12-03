@@ -132,7 +132,7 @@ export const pt: Dictionary = {
   'routine.workout': 'Treino',
   'routine.workoutHint': 'A página toma a cor do passo, e o cronómetro aumenta',
   'routine.rounds': 'Voltas',
-  'routine.roundsHint': 'Repetir a série de passos: oito voltas para um Tabata',
+  'routine.roundsHint': 'Repetir a série de passos, até seis voltas',
   'routine.roundsOnce': 'Uma só vez',
   'routine.roundsTimes': '{n} vezes',
   'routine.round': 'Volta {n} de {total}',

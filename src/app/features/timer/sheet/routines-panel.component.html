@@ -15,6 +15,7 @@
         type="button"
         class="btn3d routine"
         [class.active]="activeRoutineId() === r.id"
+        [style.--c]="r.steps[0].color"
         [attr.aria-label]="startLabel(r)"
         (click)="start(r)"
       >

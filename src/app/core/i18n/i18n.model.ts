@@ -24,5 +24,8 @@ export const LANGUAGES: { code: Lang; label: string }[] = [
   { code: 'ja', label: '日本語' }
 ];
 
-/** Langues écrites de droite à gauche. */
-export const RTL_LANGS: ReadonlySet<Lang> = new Set<Lang>(['ar']);
+/**
+ * Langues écrites de droite à gauche. Aucune : l'arabe garde la même mise en page que les autres
+ * langues (rien n'est mis en miroir), seul le texte est en arabe.
+ */
+export const RTL_LANGS: ReadonlySet<Lang> = new Set<Lang>();

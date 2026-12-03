@@ -107,8 +107,7 @@ export class TutorialComponent {
     if (!from || from.id !== event.pointerId) return;
     const moved = event.clientX - from.x;
     if (Math.abs(moved) < SWIPE_PX) return;
-    // En arabe, les vues défilent dans l'autre sens : le geste suit ce qu'on voit
-    const forward = this.i18n.dir() === 'rtl' ? moved > 0 : moved < 0;
+    const forward = moved < 0;
     if (forward) this.onArrowRight();
     else this.previous();
   }
