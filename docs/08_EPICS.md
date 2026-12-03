@@ -16,7 +16,6 @@ Toutes les stories ci-dessous sont **livrées**, sauf celles de l'epic E12, reti
 | E1-S4 | En tant qu'utilisateur, je veux régler la durée au clavier, afin d'utiliser le minuteur sans souris ni écran tactile. | EF-TIM-8 | 1 | P0 |
 | E1-S5 | En tant qu'utilisateur, je veux des boutons − / + d'une minute, afin de régler sans glisser (main qui tremble, un seul doigt, commande à contacteur). | EF-TIM-11 | 2 | P0 |
 | E1-S6 | En tant qu'utilisateur, je veux que le décompte reste exact en arrière-plan ou écran verrouillé, afin de ne pas perdre le fil. | EF-TIM-9 | 1 | P0 |
-| E1-S7 | En tant qu'utilisateur, je veux sentir une vibration quand je règle le cadran et à la fin, afin de percevoir le temps sans regarder. | EF-TIM-10 | 1 | P1 |
 
 **Critères d'acceptation** (issus du PRD) :
 
@@ -77,7 +76,6 @@ Toutes les stories ci-dessous sont **livrées**, sauf celles de l'epic E12, reti
 | --- | --- | --- | --- | --- |
 | E6-S1 | En tant qu'utilisateur, je veux trois paliers sonores de plus en plus insistants avant la fin, puis une sonnerie à zéro, tous au même niveau et coupables en un geste, afin d'être prévenu sans surprise. | EF-ALE-1, 2, 4, 20 | 1 | P0 |
 | E6-S2 | En tant qu'utilisateur, je veux que les notifications locales prennent le relais sur mobile, avec les mêmes sons, afin d'être prévenu application fermée. | EF-ALE-5, 6, 7, 8 | 1 | P0 |
-| E6-S3 | En tant qu'utilisateur, je veux un motif de vibration distinct pour chaque palier et pour la fin, afin de les reconnaître sans son. | EF-ALE-9, 10 | 2 | P1 |
 | E6-S4 | En tant qu'utilisateur, je veux un signal visuel (aucun, doux ou fort) qui ne bat pas plus vite que 0,6 Hz, et un bandeau de fin qui reste, afin de voir l'alerte sans être agressé. | EF-ALE-11, 12, 13 | 2 | P1 |
 | E6-S5 | En tant qu'utilisateur, je veux que le temps restant soit dit à voix haute, aux paliers ou chaque minute, afin de le suivre sans regarder l'écran. | EF-PRE-10, ENF-A11-12 | 2 | P1 |
 | E6-S6 | En tant qu'utilisateur, je veux tester une notification et atteindre l'écran des alarmes exactes, afin de vérifier que les alertes arriveront. | EF-ALE-14, 15, 16 | 4 | P1 |
@@ -93,7 +91,7 @@ Toutes les stories ci-dessous sont **livrées**, sauf celles de l'epic E12, reti
 | ID | Story | Exigences | Étape | Priorité |
 | --- | --- | --- | --- | --- |
 | E7-S1 | En tant qu'utilisateur, je veux choisir le thème clair ou sombre et la police OpenDyslexic, afin d'adapter la lecture. | EF-PRE-1, 2 | 1 | P0 |
-| E7-S2 | En tant qu'utilisateur, je veux régler les sons, la vibration, l'alerte visuelle, la voix, la prolongation, l'enchaînement et l'écran allumé, afin de n'avoir que les alertes que je supporte. | EF-PRE-3, 4, 5, 6, 10, 11, 12 | 2 | P0 |
+| E7-S2 | En tant qu'utilisateur, je veux régler les sons, l'alerte visuelle, la voix, la prolongation, l'enchaînement et l'écran allumé, afin de n'avoir que les alertes que je supporte. | EF-PRE-3, 4, 5, 6, 10, 12 | 2 | P0 |
 | E7-S3 | En tant qu'utilisateur, je veux que mes préférences soient retenues d'une ouverture à l'autre, afin de ne rien régler deux fois. | EF-PRE-9 | 1 | P0 |
 
 ## E8 : Langues (P0, P1)
@@ -143,6 +141,8 @@ Fonctions livrées puis supprimées. Elles restent listées pour qu'on ne les re
 | E12-S2 | Mode table : le cadran en grand pour un téléphone posé sur un bureau | 29 sept. 2026 | 13 nov. 2026 |
 | E12-S4 | Écran de démarrage animé (le cadran qui tourne) | 29 sept. 2026 | 2 oct. 2026 |
 | E12-S5 | Onglet de statistiques dans les réglages | - | oct. 2026 |
+| E12-S6 | Vibration au réglage du cadran et à la fin (EF-TIM-10) | - | 3 déc. 2026 |
+| E12-S7 | Motif de vibration par palier et pour la fin (EF-ALE-9, 10) | - | 3 déc. 2026 |
 
 <br>
 
@@ -170,7 +170,6 @@ Every story below is **delivered**, except those of epic E12, which was removed.
 | E1-S4 | As a user, I want to set the duration with the keyboard, so that I can use the timer without a mouse or a touch screen. | EF-TIM-8 | 1 | P0 |
 | E1-S5 | As a user, I want − / + buttons worth one minute, so that I can set the time without dragging (shaky hands, a single finger, a switch device). | EF-TIM-11 | 2 | P0 |
 | E1-S6 | As a user, I want the countdown to stay accurate in the background or on a locked screen, so that I do not lose track. | EF-TIM-9 | 1 | P0 |
-| E1-S7 | As a user, I want to feel a vibration when I adjust the dial and at the end, so that I can sense the time without looking. | EF-TIM-10 | 1 | P1 |
 
 **Acceptance criteria** (from the PRD):
 
@@ -231,7 +230,6 @@ Every story below is **delivered**, except those of epic E12, which was removed.
 | --- | --- | --- | --- | --- |
 | E6-S1 | As a user, I want three increasingly insistent sound milestones before the end, then a chime at zero, all at the same level and switchable off in one gesture, so that I am warned without surprise. | EF-ALE-1, 2, 4, 20 | 1 | P0 |
 | E6-S2 | As a user, I want local notifications to take over on mobile, with the same sounds, so that I am warned when the app is closed. | EF-ALE-5, 6, 7, 8 | 1 | P0 |
-| E6-S3 | As a user, I want a distinct vibration pattern for each milestone and for the end, so that I can recognise them without sound. | EF-ALE-9, 10 | 2 | P1 |
 | E6-S4 | As a user, I want a visual signal (none, soft or strong) that beats no faster than 0.6 Hz, and an end banner that stays, so that I can see the alert without being startled. | EF-ALE-11, 12, 13 | 2 | P1 |
 | E6-S5 | As a user, I want the remaining time to be spoken aloud, at the milestones or every minute, so that I can follow it without looking at the screen. | EF-PRE-10, ENF-A11-12 | 2 | P1 |
 | E6-S6 | As a user, I want to test a notification and reach the exact alarms screen, so that I can check the alerts will arrive. | EF-ALE-14, 15, 16 | 4 | P1 |
@@ -247,7 +245,7 @@ Every story below is **delivered**, except those of epic E12, which was removed.
 | ID | Story | Requirements | Step | Priority |
 | --- | --- | --- | --- | --- |
 | E7-S1 | As a user, I want to choose the light or dark theme and the OpenDyslexic font, so that I can adapt the reading. | EF-PRE-1, 2 | 1 | P0 |
-| E7-S2 | As a user, I want to set sounds, vibration, the visual alert, voice, the extension, chaining and screen-on, so that I only get the alerts I can bear. | EF-PRE-3, 4, 5, 6, 10, 11, 12 | 2 | P0 |
+| E7-S2 | As a user, I want to set sounds, the visual alert, voice, the extension, chaining and screen-on, so that I only get the alerts I can bear. | EF-PRE-3, 4, 5, 6, 10, 12 | 2 | P0 |
 | E7-S3 | As a user, I want my preferences to be kept from one opening to the next, so that I never set anything twice. | EF-PRE-9 | 1 | P0 |
 
 ## E8 : Languages (P0, P1)
@@ -297,3 +295,5 @@ Features shipped and then removed. They stay listed so they are not brought back
 | E12-S2 | Table mode: the dial writ large for a phone stood on a desk | 29 Sep 2026 | 13 Nov 2026 |
 | E12-S4 | Animated boot screen (the turning dial) | 29 Sep 2026 | 2 Oct 2026 |
 | E12-S5 | Statistics tab in the settings | - | Oct 2026 |
+| E12-S6 | Vibration when adjusting the dial and at the end (EF-TIM-10) | - | 3 Dec 2026 |
+| E12-S7 | A vibration pattern per milestone and for the end (EF-ALE-9, 10) | - | 3 Dec 2026 |

@@ -93,7 +93,7 @@ Une étape d'entraînement de quelques secondes ne reçoit donc aucun palier : l
 après le carillon. C'est voulu - un décompte « 3, 2, 1 » à la seconde est un autre signal, qui
 reste à écrire.
 
-Le timbre (son, motif de vibration, canal de notification) vient du **rang** et jamais du nombre
+Le timbre (son, canal de notification) vient du **rang** et jamais du nombre
 de minutes : le dernier palier porte toujours le plus insistant. Un palier arrondi au même nombre
 de minutes qu'un autre est fusionné, et aucun ne tombe sur la durée totale elle-même.
 
@@ -164,7 +164,6 @@ protéger.
 | Cadran utilisable au clavier et annoncé | Conteneur focalisable portant `role="slider"`                        |
 | Annonces temps réel                     | Région live alimentée par `SessionService.announcement`              |
 | Temps restant sans la vue               | Annonce vocale optionnelle (`SpeechService`)                         |
-| Alerte sans la vue ni l'ouïe            | Motif de vibration propre à chaque palier (`HapticsService`)         |
 | Alerte sans le son                      | Pulsation colorée à 0,6 Hz et bandeau de fin persistant              |
 | Panneau de réglages                     | Focus piégé, fermeture par Échap, focus rendu au déclencheur         |
 | Onglets                                 | Rôles `tablist` / `tab` / `tabpanel`, navigation par flèches         |
@@ -182,9 +181,6 @@ protéger.
 qu'un lecteur d'écran puisse utiliser.
 
 **Annonce vocale** - aux paliers ou à chaque minute, dans la langue de l'interface.
-
-**Vibration** - les motifs se distinguent par le nombre d'impulsions et leur rythme, pas par leur
-durée (voir `ENF-A11-13`).
 
 **Alerte sans le son** - `aria-hidden` et `pointer-events: none`, figée sous
 `prefers-reduced-motion` : elle double une information déjà dite ailleurs.
@@ -238,7 +234,7 @@ type IconName =
   | 'calculator' | 'art' | 'music' | 'tools' | 'computer'
   | 'email' | 'phone' | 'files' | 'moon'
   // Accessibility icons
-  | 'blind' | 'keyboard' | 'search' | 'hearing' | 'vibration'
+  | 'blind' | 'keyboard' | 'search' | 'hearing'
   | 'brain' | 'font' | 'image'
   // UI icons
   | 'play' | 'pause' | 'reset' | 'lock' | 'unlock' | 'edit'
@@ -303,7 +299,6 @@ concernés par cette génération.
 - ⌨️ → `keyboard`
 - 🔍 → `search`
 - 🦻 → `hearing`
-- 📳 → `vibration`
 - 🧠 → `brain`
 - 🔤 → `font`
 - 🖼️ → `image`
@@ -496,7 +491,7 @@ are; below it, they are derived from the duration: **the half, the last quarter,
 A training step lasting a few seconds therefore receives no milestone: the first would fall after the chime. This is
 intended - a "3, 2, 1" countdown every second is a different signal, which remains to be written.
 
-The timbre (sound, vibration pattern, notification channel) comes from the **rank** and never from the number of
+The timbre (sound, notification channel) comes from the **rank** and never from the number of
 minutes: the last milestone always carries the most insistence. A milestone rounded to the same number of minutes as
 another is merged, and none falls on the total duration itself.
 
@@ -560,7 +555,6 @@ for no protection at all.
 | Dial usable by keyboard and announced | Focusable container carrying `role="slider"`                         |
 | Real-time announcements               | Live region fed by `SessionService.announcement`                     |
 | Remaining time without sight          | Optional voice announcement (`SpeechService`)                        |
-| Alert without sight or hearing        | A vibration pattern specific to each milestone (`HapticsService`)    |
 | Alert without sound                   | Coloured pulse at 0.6 Hz and a persistent end banner                 |
 | Settings panel                        | Trapped focus, closed with Escape, focus returned to the trigger     |
 | Tabs                                  | `tablist` / `tab` / `tabpanel` roles, arrow-key navigation           |
@@ -577,8 +571,6 @@ for no protection at all.
 The SVG itself is `aria-hidden`: it says nothing a screen reader could use.
 
 **Voice announcement** - at the milestones or every minute, in the language of the interface.
-
-**Vibration** - the patterns are distinguished by the number of pulses and their rhythm, not by their duration (see `ENF-A11-13`).
 
 **Alert without sound** - `aria-hidden` and `pointer-events: none`, frozen under `prefers-reduced-motion`: it duplicates information
 already given elsewhere.
@@ -630,7 +622,7 @@ type IconName =
   | 'calculator' | 'art' | 'music' | 'tools' | 'computer'
   | 'email' | 'phone' | 'files' | 'moon'
   // Accessibility icons
-  | 'blind' | 'keyboard' | 'search' | 'hearing' | 'vibration'
+  | 'blind' | 'keyboard' | 'search' | 'hearing'
   | 'brain' | 'font' | 'image'
   // UI icons
   | 'play' | 'pause' | 'reset' | 'lock' | 'unlock' | 'edit'
@@ -695,7 +687,6 @@ this generation.
 - ⌨️ → `keyboard`
 - 🔍 → `search`
 - 🦻 → `hearing`
-- 📳 → `vibration`
 - 🧠 → `brain`
 - 🔤 → `font`
 - 🖼️ → `image`

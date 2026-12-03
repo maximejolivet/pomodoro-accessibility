@@ -54,7 +54,6 @@ const MAP = {
   keyboard: 'keyboard',
   search: 'search',
   hearing: 'ear',
-  vibration: 'vibrate',
   brain: 'brain',
   font: 'type',
   image: 'image',

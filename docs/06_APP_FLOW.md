@@ -31,7 +31,7 @@ suivant. Au lancement d'après, le minuteur est là tout de suite.
 3. Appui sur le cadran ou sur ▶ : le décompte démarre, l'écran reste allumé si l'option est active.
 4. Paliers - 45 / 30 / 15 min restantes au-delà de 40 min, sinon la moitié, le dernier quart et
    1 min : un son, et une notification si l'application est en arrière-plan.
-5. À 0 : carillon, motif de vibration de fin ; prolongation de 5 min si l'option est active, sinon fin.
+5. À 0 : carillon ; prolongation de 5 min si l'option est active, sinon fin.
 6. La session est enregistrée si elle a duré au moins 60 s .
 
 ### Enchaînement automatique
@@ -172,7 +172,7 @@ there straight away.
 3. Tap the dial or ▶: the countdown starts, the screen stays on if the option is active.
 4. Milestones - 45 / 30 / 15 min remaining above 40 min, otherwise the half, the last quarter and 1 min:
    a sound, and a notification if the application is in the background.
-5. At 0: chime, end vibration pattern; 5-min extension if the option is active, otherwise the end.
+5. At 0: chime; 5-min extension if the option is active, otherwise the end.
 6. The session is recorded if it lasted at least 60 s.
 
 ### Automatic chaining

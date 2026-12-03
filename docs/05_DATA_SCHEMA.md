@@ -83,7 +83,6 @@ la session (RG-14).
 | `theme`         | Thème                      | `'dark'` \| `'light'` (absent ⇒ préférence système)                  |
 | `opendyslexic`  | Police OpenDyslexic        | `'on'` \| `'off'` (défaut : off)                                     |
 | `sound`         | Sons                       | `'on'` \| `'off'` (défaut : on)                                      |
-| `haptics`       | Vibration                  | `'on'` \| `'off'` (défaut : on)                                      |
 | `visual-alert`  | Alerte visuelle            | `'off'` \| `'soft'` \| `'strong'` (défaut : soft)                    |
 | `auto-extra`    | Prolongation +5 min        | `'on'` \| `'off'` (défaut : on)                                      |
 | `auto-chain`    | Enchaînement automatique   | `'on'` \| `'off'` (défaut : off)                                     |
@@ -215,7 +214,6 @@ working and the settings only last for the session (RG-14).
 | `theme`         | Theme                         | `'dark'` \| `'light'` (absent ⇒ system preference)          |
 | `opendyslexic`  | OpenDyslexic font             | `'on'` \| `'off'` (default: off)                            |
 | `sound`         | Sounds                        | `'on'` \| `'off'` (default: on)                             |
-| `haptics`       | Vibration                     | `'on'` \| `'off'` (default: on)                             |
 | `visual-alert`  | Visual alert                  | `'off'` \| `'soft'` \| `'strong'` (default: soft)           |
 | `auto-extra`    | +5 min extension              | `'on'` \| `'off'` (default: on)                             |
 | `auto-chain`    | Automatic chaining            | `'on'` \| `'off'` (default: off)                            |

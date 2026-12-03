@@ -20,7 +20,6 @@ src/
     │   ├── helpers/            # storage.ts · time.ts
     │   │                     #   milestones.ts     paliers d'une session
     │   │                     #   sound-patterns.ts motifs, mise à niveau, WAV
-    │   │                     #   haptic-patterns.ts motifs de vibration
     │   ├── i18n/
     │   │   ├── i18n.service.ts # Langue courante, sens d'écriture, traduction
     │   │   ├── i18n.model.ts   # Clés typées, liste des langues, langues RTL
@@ -34,7 +33,6 @@ src/
     │       ├── history.service.ts      # Historique des sessions et statistiques
     │       ├── sound.service.ts        # Lecture des sons (Web Audio), au niveau mesuré dans les motifs
     │       ├── speech.service.ts       # Temps restant dit à voix haute (Web Speech)
-    │       ├── haptics.service.ts      # Motifs de vibration par palier (Capacitor Haptics)
     │       ├── notification.service.ts # Notifications locales Capacitor + sons natifs + rappels hebdomadaires
     │       └── widget.service.ts       # État transmis au widget Android
     └── features/               # Une page par dossier
@@ -126,7 +124,6 @@ ENF-PER-3). Ticks toutes les 100 ms via `interval(100)`, arrêtés par un `takeU
 | `start` / `pause` / `resume` / `reset`  | Contrôle                                                                          |
 | `setTimeLeft`                           | Réglage au doigt sans interrompre le décompte : recale `endAt`                    |
 
-L'haptique de fin est chargée dynamiquement (`import('@capacitor/haptics')`) et son échec est ignoré.
 
 ### `SessionService` - orchestration
 
@@ -156,7 +153,6 @@ redemande le maintien d'écran.
 | `HistoryService`      | Historique, statistiques, objectif |
 | `SoundService`        | Lecture Web Audio                  |
 | `SpeechService`       | Annonce vocale (Web Speech)        |
-| `HapticsService`      | Motifs de vibration                |
 | `NotificationService` | Notifications locales              |
 | `WidgetService`       | Widget Android                     |
 | `I18nService`         | Langue et traduction               |
@@ -179,8 +175,6 @@ passage de minuit.
 `SpeechService` - coupe l'annonce précédente, choisit une voix de la langue courante si le
 navigateur en propose une, et se masque si la synthèse manque.
 
-`HapticsService` - impulsions enchaînées par `setTimeout`, module Capacitor chargé à la demande,
-échec ignoré là où la vibration n'existe pas (navigateur, ordinateur).
 
 `NotificationService` - crée un canal Android par son, et un canal
 silencieux pour les alertes muettes.
@@ -330,7 +324,7 @@ parallèle, une reprise en CI, trace à la première reprise, `forbidOnly` en CI
 La suite `tests/a11y.spec.ts` (61 tests) analyse avec les jeux de règles `wcag2a`, `wcag2aa`,
 `wcag21a`, `wcag21aa`, `wcag22aa` et `best-practice`, en **thème clair et en thème sombre**, sur l'accueil,
 sur le panneau de réglages ouvert et sur les éditeurs de mode et de routine. Les comportements
-qui dépendent du temps (annonce vocale, vibration, alerte visuelle, enchaînement des étapes
+qui dépendent du temps (annonce vocale, alerte visuelle, enchaînement des étapes
 d'une routine) sont joués à l'horloge simulée de Playwright. Toute violation fait échouer la CI.
 
 **Critères d'acceptation d'une contribution** : le build de production passe, la suite
@@ -368,7 +362,6 @@ src/
     │   ├── helpers/            # storage.ts · time.ts
     │   │                     #   milestones.ts     session milestones
     │   │                     #   sound-patterns.ts sound patterns, levelling, WAV
-    │   │                     #   haptic-patterns.ts vibration patterns
     │   ├── i18n/
     │   │   ├── i18n.service.ts # Current language, writing direction, translation
     │   │   ├── i18n.model.ts   # Typed keys, language list, RTL languages
@@ -382,7 +375,6 @@ src/
     │       ├── history.service.ts      # Session history and statistics
     │       ├── sound.service.ts        # Sound playback (Web Audio), at the level measured in the patterns
     │       ├── speech.service.ts       # Remaining time read aloud (Web Speech)
-    │       ├── haptics.service.ts      # Vibration patterns per milestone (Capacitor Haptics)
     │       ├── notification.service.ts # Capacitor local notifications + native sounds + weekly reminders
     │       └── widget.service.ts       # State sent to the Android widget
     └── features/               # One page per folder
@@ -471,7 +463,6 @@ introduces no drift (EF-TIM-9, ENF-PER-3). Ticks every 100 ms via `interval(100)
 | `start` / `pause` / `resume` / `reset`  | Control                                                                              |
 | `setTimeLeft`                           | Finger adjustment without interrupting the countdown: resets `endAt`                 |
 
-The end haptic is loaded dynamically (`import('@capacitor/haptics')`) and its failure is ignored.
 
 ### `SessionService` - orchestration
 
@@ -499,7 +490,6 @@ remaining notifications; on return it cancels them, catches up on the state and 
 | `HistoryService`      | History, statistics, goal       |
 | `SoundService`        | Web Audio playback              |
 | `SpeechService`       | Voice announcement (Web Speech) |
-| `HapticsService`      | Vibration patterns              |
 | `NotificationService` | Local notifications             |
 | `WidgetService`       | Android widget                  |
 | `I18nService`         | Language and translation        |
@@ -518,9 +508,6 @@ remaining notifications; on return it cancels them, catches up on the state and 
 
 `SpeechService` - cancels the previous announcement, picks a voice in the current language if the browser offers
 one, and hides itself if speech synthesis is missing.
-
-`HapticsService` - pulses chained with `setTimeout`, Capacitor module loaded on demand, failure ignored where
-vibration does not exist (browser, computer).
 
 `NotificationService` - creates one Android channel per sound, and a silent
 channel for the silent alerts.
@@ -663,7 +650,7 @@ automatically on `http://localhost:4200`, parallel execution, one retry in CI, t
 
 The suite `tests/a11y.spec.ts` (61 tests) analyses with the rule sets `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa` and
 `best-practice`, in **light and dark themes**, on the home page, on the open settings panel and on the mode and routine editors.
-The behaviours that depend on time (voice announcement, vibration, visual alert, chaining of the steps of a routine) are played
+The behaviours that depend on time (voice announcement, visual alert, chaining of the steps of a routine) are played
 with Playwright's simulated clock. Any violation fails the CI.
 
 **Acceptance criteria for a contribution**: the production build passes, the accessibility suite reports no violation, no colour

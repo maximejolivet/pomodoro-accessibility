@@ -6,7 +6,7 @@
 | ----------- | -------------------------------------------------------------------------------------------------- |
 | Navigateurs | Navigateurs modernes supportant Web Audio et les propriétés logiques CSS                           |
 | Android     | Notifications à canaux ; la permission d'alarme exacte peut être nécessaire à partir d'Android 12  |
-| macOS, Windows | Application Electron : DMG macOS (Apple Silicon) et installeur Windows x64 |
+| macOS, Windows | Application Electron (lancement local, non distribuée) |
 | Écrans      | Conception mobile d'abord ; thème clair et sombre ; sens d'écriture gauche→droite et droite→gauche |
 
 ## Technologies
@@ -18,13 +18,13 @@
 | Flux asynchrones      | RxJS                          | 7.8                            | Ticks du décompte                                             |
 | Styles                | Tailwind CSS + PostCSS        | 4 / 8                          | Utilitaires, jetons de thème                                  |
 | Natif                 | Capacitor                     | 8                              | Pont web ↔ Android                                      |
-| Bureau                | Electron, electron-builder    | 44 / 26                        | Application macOS et Windows |
+| Bureau                | Electron                      | 44 / 26                        | Application macOS et Windows |
 | Widget Android        | Java, `AppWidgetProvider`     | Android 7+ (API 24)            | Widget d'écran d'accueil                                      |
 | Tests unitaires       | Karma + Jasmine               | 6 / 7                          | Outillage en place, **aucune spécification écrite à ce jour** |
 | Tests d'accessibilité | Playwright + axe-core         | 1.63 / 4.13                    | Non-régression RGAA / WCAG                                    |
 | Exécution             | Node.js                       | ^24.15.0 (`engines`, `.nvmrc`) | Outillage et scripts                                          |
 
-Plugins Capacitor : `@capacitor/app`, `@capacitor/local-notifications`, `@capacitor/haptics`, plus les plugins locaux Android `WidgetBridge` et `LiveStatus`.
+Plugins Capacitor : `@capacitor/app`, `@capacitor/local-notifications`, plus les plugins locaux Android `WidgetBridge` et `LiveStatus`.
 
 ## Intégration native
 
@@ -49,7 +49,7 @@ par nom résolu à la lecture.
 | ----------------------------------------------------- | ------------------------------------------------------------------------ |
 | Le **contenu** d'un WAV (niveau, timbre, motif)       | Non - réinstaller l'APK suffit, l'URI désigne toujours la même ressource |
 | Le **nom** d'un fichier, ou le son associé à un canal | Oui                                                                      |
-| L'**importance** ou la vibration d'un canal           | Oui                                                                      |
+| L'**importance** d'un canal           | Oui                                                                      |
 | Un canal créé alors que la ressource `raw` manquait   | Oui - il est muet à vie                                                  |
 
 **Deux flux audio, deux volumes.** Le canal est créé avec `USAGE_NOTIFICATION` et
@@ -118,7 +118,7 @@ même moment. Elle n'agit que sur Android.
 | Forme           | Notification permanente (`LiveStatusPlugin.java`, id 3000)  |
 | Secondes        | `setUsesChronometer` + `setChronometerCountDown` (API 24)   |
 | Cadran          | absent : une notification n'a pas d'image vivante           |
-| Canal / réglage | canal `ongoing_v1`, importance basse, sans son ni vibration |
+| Canal / réglage | canal `ongoing_v1`, importance basse, sans son |
 
 **Elle informe, elle n'alerte pas** : sans cela, le décompte permanent couvrirait les paliers,
 qui eux doivent s'entendre. D'où un canal muet et `setOnlyAlertOnce(true)`, qui empêche chaque
@@ -175,7 +175,6 @@ L'application tourne aussi sur macOS et Windows, dans une fenêtre Electron (`el
 - **Passerelle** : `electron/preload.js` n'expose à la page que `window.electronAPI` : la plateforme et les fonctions de notification (programmer, tout annuler, rappels, test, clic en attente, changement d'état).
 - **État de l'application** : la fenêtre est « en arrière-plan » quand elle perd le focus, est réduite ou cachée. Les alertes de session prennent alors le relais, comme avec Capacitor.
 - **Notifications** (`electron/notifications.js`) : échéances vérifiées une fois par seconde ; sons système macOS `Glass` (fin de session) et `Ping` (paliers) ; rappels hebdomadaires de routine ; notification de test au bout de cinq secondes ; un clic sur un rappel ramène la fenêtre au premier plan et prévient la page.
-- **Livraison** : `electron-builder` produit un DMG macOS (Apple Silicon) et un installeur Windows NSIS x64 dans `release/`. Les installeurs ne sont pas signés : macOS demande une confirmation au premier lancement, Windows SmartScreen avertit.
 
 ## Guide du build mobile
 
@@ -309,7 +308,6 @@ Lancer `make` seul affiche l'aide.
 | `make android`           | Ajoute la plateforme native (une seule fois)                                       |
 | `make open-android` | Sync puis ouvre Android Studio                                             |
 | `make electron-dev`                   | Build puis lance l'app Electron (macOS)                                            |
-| `make electron-dmg` / `electron-win`  | Génère le DMG macOS / l'installeur Windows x64 dans `release/`                     |
 | `make clean`                          | Supprime `dist/`, `www/`, `release/` et le cache Angular                                       |
 
 La première exécution de `make test-a11y` demande le navigateur de test :
@@ -364,7 +362,7 @@ maintenue.
 - Signalement d'une vulnérabilité : **pas d'issue publique** ; utiliser le signalement privé
   GitHub (onglet *Security* → *Report a vulnerability*). Voir `SECURITY.md`.
 - Seule la dernière version de `main` reçoit des correctifs.
-- Côté natif : permissions limitées aux notifications locales, à l'haptique, au maintien d'écran
+- Côté natif : permissions limitées aux notifications locales, au maintien d'écran
   et à l'écriture des sons dans le conteneur de l'application.
 
 ## Performance et robustesse
@@ -377,7 +375,7 @@ maintenue.
 | ENF-PER-4 | Une session en cours survit à la navigation entre les deux pages.                                 |
 | ENF-PER-5 | Un service indisponible ne bloque jamais l'application.                                           |
 
-**ENF-PER-5** - stockage, notifications, haptique ou maintien d'écran.
+**ENF-PER-5** - stockage, notifications ou maintien d'écran.
 
 ## Décisions techniques clés et compromis
 
@@ -423,7 +421,7 @@ alternative et améliorée) où les symboles sont déjà ceux de la personne.
 | -------- | --------------------------------------------------------------------------------------------- |
 | Browsers | Modern browsers supporting Web Audio and CSS logical properties                               |
 | Android  | Channel-based notifications; the exact alarm permission may be required from Android 12       |
-| macOS, Windows | Electron app: macOS DMG (Apple Silicon) and Windows x64 installer |
+| macOS, Windows | Electron app (local run, not distributed) |
 | Screens  | Mobile-first design; light and dark themes; left-to-right and right-to-left writing direction |
 
 ## Technologies
@@ -435,13 +433,13 @@ alternative et améliorée) où les symboles sont déjà ceux de la personne.
 | Asynchronous streams | RxJS                          | 7.8                            | Countdown ticks                                        |
 | Styles               | Tailwind CSS + PostCSS        | 4 / 8                          | Utilities, theme tokens                                |
 | Native               | Capacitor                     | 8                              | Web ↔ Android bridge                             |
-| Desktop              | Electron, electron-builder    | 44 / 26                        | macOS and Windows app |
+| Desktop              | Electron                      | 44 / 26                        | macOS and Windows app |
 | Android widget       | Java, `AppWidgetProvider`     | Android 7+ (API 24)            | Home screen widget                                     |
 | Unit tests           | Karma + Jasmine               | 6 / 7                          | Tooling in place, **no specification written to date** |
 | Accessibility tests  | Playwright + axe-core         | 1.63 / 4.13                    | RGAA / WCAG regression testing                         |
 | Runtime              | Node.js                       | ^24.15.0 (`engines`, `.nvmrc`) | Tooling and scripts                                    |
 
-Capacitor plugins: `@capacitor/app`, `@capacitor/local-notifications`, `@capacitor/haptics`, plus the local Android plugins `WidgetBridge` and `LiveStatus`.
+Capacitor plugins: `@capacitor/app`, `@capacitor/local-notifications`, plus the local Android plugins `WidgetBridge` and `LiveStatus`.
 
 ## Native integration
 
@@ -465,7 +463,7 @@ playback.
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | The **content** of a WAV file (level, timbre, pattern)     | No - reinstalling the APK is enough, the URI still designates the same resource |
 | The **name** of a file, or the sound attached to a channel | Yes                                                                             |
-| The **importance** or the vibration of a channel           | Yes                                                                             |
+| The **importance** of a channel           | Yes                                                                             |
 | A channel created while the `raw` resource was missing     | Yes - it is silent for ever                                                     |
 
 **Two audio streams, two volumes.** The channel is created with `USAGE_NOTIFICATION` and
@@ -526,7 +524,7 @@ The widget waits for you to look at it; this one sits on the locked screen. A si
 | Form              | Permanent notification (`LiveStatusPlugin.java`, id 3000)   |
 | Seconds           | `setUsesChronometer` + `setChronometerCountDown` (API 24)   |
 | Dial              | absent: a notification has no live image                    |
-| Channel / setting | channel `ongoing_v1`, low importance, no sound or vibration |
+| Channel / setting | channel `ongoing_v1`, low importance, no sound |
 
 **It informs, it does not alert**: otherwise the persistent countdown would cover the milestones, which must be heard.
 Hence a silent channel and `setOnlyAlertOnce(true)`, which prevents each rewrite from replaying the arrival of the
@@ -578,7 +576,6 @@ The application also runs on macOS and Windows, in an Electron window (`electron
 - **Bridge**: `electron/preload.js` exposes only `window.electronAPI` to the page: the platform and the notification functions (schedule, cancel all, reminders, test, pending tap, state change).
 - **Application state**: the window is "in the background" when it loses focus, is minimised or hidden. Session alerts then take over, as with Capacitor.
 - **Notifications** (`electron/notifications.js`): deadlines checked once per second; macOS system sounds `Glass` (end of session) and `Ping` (milestones); weekly routine reminders; a test notification after five seconds; a click on a reminder brings the window to the front and tells the page.
-- **Delivery**: `electron-builder` produces a macOS DMG (Apple Silicon) and a Windows NSIS x64 installer in `release/`. The installers are not signed: macOS asks for a confirmation on first launch, Windows SmartScreen warns.
 
 ## Mobile build guide
 
@@ -707,7 +704,6 @@ Running `make` on its own shows the help.
 | `make android`           | Adds the native platform (once only)                                                    |
 | `make open-android` | Syncs, then opens Android Studio                                                |
 | `make electron-dev`                   | Builds then runs the Electron app (macOS)                                 |
-| `make electron-dmg` / `electron-win`  | Builds the macOS DMG / the Windows x64 installer into `release/`          |
 | `make clean`                          | Removes `dist/`, `www/`, `release/` and the Angular cache                                           |
 
 The first run of `make test-a11y` requires the test browser:
@@ -759,7 +755,7 @@ versions are produced from Android Studio. There are no published versions: only
 - Reporting a vulnerability: **no public issue**; use GitHub's private reporting (*Security* tab → *Report a vulnerability*).
   See `SECURITY.md`.
 - Only the latest version of `main` receives fixes.
-- On the native side: permissions limited to local notifications, haptics, keeping the screen on, and writing the sounds into
+- On the native side: permissions limited to local notifications, keeping the screen on, and writing the sounds into
   the application's container.
 
 ## Performance and robustness
@@ -772,7 +768,7 @@ versions are produced from Android Studio. There are no published versions: only
 | ENF-PER-4 | A session in progress survives navigation between the two pages.                        |
 | ENF-PER-5 | An unavailable service never blocks the application.                                    |
 
-**ENF-PER-5** - storage, notifications, haptics or keeping the screen on.
+**ENF-PER-5** - storage, notifications or keeping the screen on.
 
 ## Key technical decisions and trade-offs
 
