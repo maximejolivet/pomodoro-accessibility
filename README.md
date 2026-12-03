@@ -53,8 +53,6 @@ Ce repère concret aide particulièrement les personnes **TDAH, autistes ou neur
   choisie, puis le carillon : on sait qu'un changement d'activité approche.
 - 🌱 **Favoriser l'autonomie** : on gère soi-même son temps de travail ou de pause, sans
   qu'un adulte ou un collègue ait à le rappeler.
-- ⏰ **Ne pas dépendre d'y penser** : une routine peut se rappeler d'elle-même, à l'heure et
-  les jours choisis - ne pas remarquer qu'il est l'heure est justement la difficulté.
 - 🏠 **Au quotidien** : devoirs, routines du matin, temps d'écran, séances de travail en
   Pomodoro, à la maison comme en classe ou au bureau.
 
@@ -135,8 +133,6 @@ d'obstacles inutiles. Un minuteur visuel est un outil simple, discret et sans co
   20 fois : « effort 20 s, repos 10 s » × 8, c'est un Tabata
 - 🎨 **Mode sport** - une routine marquée *entraînement* teinte toute la page de la couleur de
   l'étape : rouge à l'effort, vert au repos
-- ⏰ **Rappel de routine** - une heure, des jours : la notification arrive à l'heure dite et ouvre
-  la routine, prête à démarrer
 - 🔁 **Enchaînement automatique** - travail → pause → travail, avec une pause longue tous les
   4 cycles (désactivable)
 
@@ -198,7 +194,6 @@ Récupère la dernière version sur la [page des releases](https://github.com/ma
 | ⚙︎ → **Modes**                | Choisir, créer, modifier ou supprimer un mode                                                             |
 | ⚙︎ → **Modes** → *Routines*   | Lancer une routine, en créer une, réordonner ses étapes                                                   |
 | ⚙︎ → **Modes** → ✎ → *Tours*  | Rejouer la suite d'étapes : huit tours pour un Tabata                                                     |
-| ⚙︎ → **Modes** → ✎ → *Rappel* | Régler l'heure et les jours où la routine vient se rappeler à toi                                         |
 | **Toucher** une étape        | Aller directement à cette étape de la routine ; ✕ pour quitter la routine                                 |
 | ⚙︎ → **Réglages**             | Mode sombre, sons, alerte visuelle, annonce vocale, +5 min, enchaînement, écran allumé, langue |
 
@@ -374,8 +369,6 @@ This concrete cue is especially helpful for people who are **ADHD, autistic or n
   duration, then a closing chime: you know a change of activity is coming.
 - 🌱 **Encourage autonomy**: you manage your own work or break time, with no adult or
   colleague needing to remind you.
-- ⏰ **No need to remember**: a routine can remind you of itself, at the time and on the days
-  you choose - not noticing that it is time is precisely the difficulty.
 - 🏠 **Every day**: homework, morning routines, screen time, Pomodoro work sessions, at home,
   in class or at the office.
 
@@ -456,8 +449,6 @@ visual timer is a simple, discreet and free tool at that level.
   "work 20 s, rest 10 s" × 8 is a Tabata
 - 🎨 **Workout mode** - a routine marked *workout* tints the whole page with the step's colour:
   red for work, green for rest
-- ⏰ **Routine reminder** - a time, some days: the notification arrives when it should and opens
-  the routine, ready to start
 - 🔁 **Automatic chaining** - work → break → work, with a long break every 4 cycles (can be
   turned off)
 
@@ -519,7 +510,6 @@ Get the latest version from the [Releases page](https://github.com/maximejolivet
 | ⚙︎ → **Modes**                  | Choose, create, edit or delete a mode                                                          |
 | ⚙︎ → **Modes** → *Routines*     | Start a routine, create one, reorder its steps                                                 |
 | ⚙︎ → **Modes** → ✎ → *Rounds*   | Replay the steps: eight rounds for a Tabata                                                    |
-| ⚙︎ → **Modes** → ✎ → *Reminder* | Set the time and the days when the routine comes to remind you                                 |
 | **Tap** a step                 | Jump straight to that step of the routine; ✕ leaves the routine                                |
 | ⚙︎ → **Settings**               | Dark mode, sounds, visual alert, spoken time, +5 min, chaining, screen on, language |
 

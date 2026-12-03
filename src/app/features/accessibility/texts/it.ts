@@ -102,7 +102,6 @@ export const text: A11yText = {
     'Suoni opzionali, per evitare il sovraccarico sensoriale.',
     'Il carattere OpenDyslexic e un testo ben spaziato.',
     'Riscontri chiari a ogni azione, per non dover mai indovinare cosa è successo.',
-    "Un promemoria all'ora indicata: la routine non dipende più dal ricordarsi di aprirla.",
   ],
   workTitle: 'Anche nel mondo del lavoro',
   workText: 'La neurodiversità riguarda anche i team. Un timer visivo è un accorgimento semplice e discreto, utile a tutti senza mettere in evidenza nessuno.',

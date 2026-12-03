@@ -3,7 +3,7 @@
 ## Points d'entrée
 
 - **Web** : `/` (le minuteur) et `/accessibility` (la page d'accessibilité), chargées à la demande.
-- **Application Android** : l'icône de l'app ouvre le minuteur ; une notification de rappel de routine ouvre l'app ; le widget Android ouvre l'app sans rien démarrer.
+- **Application Android** : l'icône de l'app ouvre le minuteur ; le widget Android ouvre l'app sans rien démarrer.
 - **Première ouverture** : le tutoriel de bienvenue s'affiche avant le minuteur.
 
 ## Liste des écrans
@@ -54,14 +54,6 @@ l'étape teinte tout l'écran - rouge à l'effort, vert au repos - et le chrono 
 sur ▶ : le décompte part. À 0, le carillon sonne, « Place à : Petit-déjeuner » est annoncé et
 l'étape suivante démarre seule. Une étape déjà faite se retrouve d'un appui sur sa vignette.
 À la fin de la dernière, toutes les vignettes sont cochées et « Routine terminée » est dit.
-
-### Rappel d'une routine
-
-⚙︎ → Modes → *Routines* → crayon → *Rappel* : l'interrupteur allumé propose 8 h 00 et la
-semaine entière ; l'heure se règle, les jours se décochent. Enregistrer. À 7 h 30 le lundi,
-une notification « C'est l'heure : 🌅 Routine du matin - 4 étapes · 33 min » arrive, même
-application fermée. L'appui ouvre l'application avec la routine armée sur le cadran : il reste
-à appuyer sur ▶.
 
 ### Création d'un mode
 
@@ -145,7 +137,7 @@ obligation serait faux.
 ## Entry points
 
 - **Web**: `/` (the timer) and `/accessibility` (the accessibility page), loaded on demand.
-- **Android app**: the app icon opens the timer; a routine reminder notification opens the app; the Android widget opens the app without starting anything.
+- **Android app**: the app icon opens the timer; the Android widget opens the app without starting anything.
 - **First launch**: the welcome tutorial shows before the timer.
 
 ## Screen list
@@ -194,13 +186,6 @@ enlarged.
 on the dial, and the strip shows the four steps. Tap ▶: the countdown starts. At 0, the chime sounds, "Next up:
 Breakfast" is announced and the next step starts on its own. A step already done is revisited with one tap on its
 tile. At the end of the last one, all tiles are ticked and "Routine finished" is announced.
-
-### Routine reminder
-
-⚙︎ → Modes → *Routines* → pencil → *Reminder*: the switch on offers 8:00 am and the whole week; the time is set,
-the days are unticked. Save. At 7:30 on Monday, a notification "Time for: 🌅 Morning routine - 4 steps · 33 min"
-arrives, even with the application closed. Tapping opens the application with the routine armed on the dial: you
-still need to press ▶.
 
 ### Creating a mode
 

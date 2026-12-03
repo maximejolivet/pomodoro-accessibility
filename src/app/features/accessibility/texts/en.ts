@@ -102,7 +102,6 @@ export const text: A11yText = {
     'Optional sounds, to avoid sensory overload.',
     'The OpenDyslexic font and well-spaced text.',
     'Clear feedback on every action, so you never have to guess what happened.',
-    'A reminder at the set time: the routine no longer depends on remembering to open it.',
   ],
   workTitle: 'In the workplace too',
   workText: 'Neurodiversity concerns teams as well. A visual timer is a simple, discreet adjustment that helps everyone without singling anyone out.',

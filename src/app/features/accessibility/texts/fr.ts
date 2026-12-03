@@ -102,7 +102,6 @@ export const text: A11yText = {
     'Des sons optionnels, pour éviter la surcharge sensorielle.',
     'La police OpenDyslexic et un texte bien espacé.',
     "Des retours clairs à chaque action, pour ne jamais deviner ce qui s'est passé.",
-    "Un rappel à l'heure dite : la routine ne dépend plus de penser à l'ouvrir.",
   ],
   workTitle: 'Aussi dans le monde professionnel',
   workText: 'La neurodiversité concerne aussi les équipes. Un minuteur visuel est un aménagement simple et discret, utile à tout le monde sans exposer personne.',

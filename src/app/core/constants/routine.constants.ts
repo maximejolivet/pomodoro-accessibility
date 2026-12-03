@@ -15,12 +15,6 @@ export const STEP_ICONS: readonly IconName[] = [
 ];
 
 /**
- * Heure proposée quand on allume un rappel : le matin, parce que c'est l'usage premier
- * d'une routine - se préparer, partir à l'heure. Elle se change en deux gestes.
- */
-export const DEFAULT_REMINDER_TIME = '08:00';
-
-/**
  * Durées proposées pour une étape : de 5 à 55 secondes par pas de 5, puis de 1 à 60
  * minutes par pas d'une minute.
  *
@@ -46,7 +40,7 @@ export const MAX_STEPS = 10;
 /**
  * Routines livrées avec l'app, proposées au premier lancement. « Matin » enchaîne les gestes
  * d'avant le travail, dans l'ordre où on les fait. Les étapes portent un `nameKey` : le nom
- * suit la langue de l'app. Pas de rappel par défaut : il demande la permission de notifier.
+ * suit la langue de l'app.
  * Les étapes sont des pauses, pas du focus : elles ne gonflent pas les statistiques.
  */
 export const DEFAULT_ROUTINES: Routine[] = [

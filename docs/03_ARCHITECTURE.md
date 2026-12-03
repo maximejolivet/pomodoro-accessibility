@@ -33,7 +33,7 @@ src/
     │       ├── history.service.ts      # Historique des sessions et statistiques
     │       ├── sound.service.ts        # Lecture des sons (Web Audio), au niveau mesuré dans les motifs
     │       ├── speech.service.ts       # Temps restant dit à voix haute (Web Speech)
-    │       ├── notification.service.ts # Notifications locales Capacitor + sons natifs + rappels hebdomadaires
+    │       ├── notification.service.ts # Notifications locales Capacitor + sons natifs
     │       └── widget.service.ts       # État transmis au widget Android
     └── features/               # Une page par dossier
         ├── timer/
@@ -375,7 +375,7 @@ src/
     │       ├── history.service.ts      # Session history and statistics
     │       ├── sound.service.ts        # Sound playback (Web Audio), at the level measured in the patterns
     │       ├── speech.service.ts       # Remaining time read aloud (Web Speech)
-    │       ├── notification.service.ts # Capacitor local notifications + native sounds + weekly reminders
+    │       ├── notification.service.ts # Capacitor local notifications + native sounds
     │       └── widget.service.ts       # State sent to the Android widget
     └── features/               # One page per folder
         ├── timer/

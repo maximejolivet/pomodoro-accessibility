@@ -102,7 +102,6 @@ export const text: A11yText = {
     'Sons opcionais, para evitar a sobrecarga sensorial.',
     'A fonte OpenDyslexic e um texto bem espaçado.',
     'Respostas claras a cada ação, para nunca ter de adivinhar o que aconteceu.',
-    'Um lembrete à hora marcada: a rotina deixa de depender de lembrar-se de a abrir.',
   ],
   workTitle: 'Também no mundo profissional',
   workText: 'A neurodiversidade também diz respeito às equipas. Um temporizador visual é um ajuste simples e discreto, útil para todos sem expor ninguém.',

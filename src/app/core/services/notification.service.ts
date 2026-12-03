@@ -1,10 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications, LocalNotificationSchema } from '@capacitor/local-notifications';
-import { Subject } from 'rxjs';
 import { ElectronNotifications, electronApi } from '../helpers/electron';
 import { SOUND_FILES, SOUND_PATTERNS, SoundId, renderWav } from '../helpers/sound-patterns';
-import type { Alert, ChannelNames, Reminder } from '../models/alert.model';
+import type { Alert, ChannelNames } from '../models/alert.model';
 
 const QUIET_CHANNEL = 'quiet';
 const SILENT_FILE = 'silence.wav';
@@ -17,34 +16,6 @@ const SILENT_FILE = 'silence.wav';
  * les précédents sont supprimés pour ne pas encombrer les réglages du téléphone.
  */
 const CHANNEL_VERSION = 2;
-
-/**
- * Les rappels de routine vivent au-dessus de cette borne, les alertes d'une session
- * en dessous. La distinction est vitale : les alertes sont annulées à chaque retour au
- * premier plan, alors qu'un rappel doit survivre - il est programmé une fois et attend
- * son heure, parfois des jours.
- */
-const REMINDER_ID_BASE = 1000;
-
-/**
- * La notification de test vit au-dessus des deux autres bornes, et hors de toute annulation :
- * elle ne doit disparaître ni au retour au premier plan, ni à la réécriture des rappels.
- */
-const TEST_ID = 2000;
-
-/** Délai laissé avant la notification de test : le temps de verrouiller l'écran pour la voir arriver. */
-export const TEST_DELAY_SECONDS = 5;
-
-/** Ce qu'il est advenu d'une notification de test, à dire à qui l'a demandée. */
-export type TestResult = 'scheduled' | 'inexact' | 'denied' | 'unsupported' | 'failed';
-
-/** Ce qu'a donné le passage par l'écran « Alarmes et rappels ». */
-export type ExactAlarmResult = 'granted' | 'denied' | 'unsupported';
-
-/** Capacitor compte les jours à partir du dimanche (1) ; l'app les compte en ISO (1 = lundi). */
-function capacitorWeekday(isoDay: number): number {
-  return (isoDay % 7) + 1;
-}
 
 function channelBase(sound: SoundId): string {
   return SOUND_FILES[sound].replace('.wav', '');
@@ -66,16 +37,12 @@ export class NotificationService {
   private readonly platform = Capacitor.getPlatform();
   /** Pont vers le process principal d'Electron (macOS), `null` ailleurs. */
   private readonly electron: ElectronNotifications | null = electronApi()?.notifications ?? null;
-  /** Faux dans le navigateur : il n'y a alors ni notification à programmer, ni test à proposer. */
+  /** Faux dans le navigateur : il n'y a alors aucune notification à programmer. */
   readonly available = Capacitor.isNativePlatform() || this.electron !== null;
   private permission: Promise<boolean> | null = null;
   /** Faux si les sons n'ont pas pu être installés : une notification sonore serait muette. */
   private soundsInstalled = true;
   private ready: Promise<void> | null = null;
-  private tapListener: Promise<unknown> | null = null;
-  private readonly reminderTapped = new Subject<string>();
-  /** Id de la routine dont le rappel vient d'être touché. */
-  readonly reminderTapped$ = this.reminderTapped.asObservable();
   /**
    * Programmer et annuler s'exécutent l'un après l'autre : sinon, un aller-retour rapide
    * laisse l'annulation passer avant la programmation.
@@ -85,8 +52,7 @@ export class NotificationService {
   /** Prépare les canaux de notification (Android). À appeler une fois au démarrage. */
   setup(channelNames: ChannelNames): Promise<void> {
     if (!this.available) return Promise.resolve();
-    if (this.electron) return this.setupElectron(this.electron);
-    this.listenToTaps();
+    if (this.electron) return Promise.resolve();
     this.ready ??= this.createAndroidChannels(channelNames)
       .catch(err => {
         // Sans son installé, la notification arrivera muette : autant le savoir ici, et le dire
@@ -110,44 +76,6 @@ export class NotificationService {
 
   schedule(alerts: Alert[], withSound: boolean): Promise<void> {
     return this.enqueue(() => this.doSchedule(alerts, withSound));
-  }
-
-  /**
-   * Remplace tous les rappels de routine programmés. Appelé au démarrage et à chaque
-   * modification des routines : le système ne sait pas qu'une routine a changé de nom,
-   * d'heure, ou qu'elle a été supprimée.
-   */
-  scheduleReminders(reminders: Reminder[], withSound: boolean): Promise<void> {
-    return this.enqueue(() => this.doScheduleReminders(reminders, withSound));
-  }
-
-  /**
-   * Programme une notification de test dans quelques secondes. Le délai est le sujet même
-   * du test : il laisse le temps de verrouiller l'écran, et c'est écran verrouillé qu'on
-   * veut savoir si l'appareil prévient - l'autorisation, le canal et le son y passent tous.
-   */
-  sendTest(title: string, body: string, withSound: boolean): Promise<TestResult> {
-    if (!this.available) return Promise.resolve<TestResult>('unsupported');
-    return this.enqueue(() => this.doSendTest(title, body, withSound));
-  }
-
-  /**
-   * Ouvre l'écran système « Alarmes et rappels ». Android seulement : avant Android 12 la
-   * permission n'existe pas et le plugin répond « accordé » sans rien ouvrir.
-   *
-   * À savoir : passer d'accordé à refusé depuis cet écran fait redémarrer l'app et efface
-   * les alarmes exactes déjà programmées - c'est le système qui l'impose, pas l'app.
-   */
-  async openExactAlarmSettings(): Promise<ExactAlarmResult> {
-    // L'écran n'existe que sur Android ; ailleurs l'appel lèverait, et « refusé » mentirait
-    // sur la raison - il n'y a rien à refuser là où la permission n'existe pas.
-    if (!this.available || this.platform !== 'android') return 'unsupported';
-    try {
-      const { exact_alarm } = await LocalNotifications.changeExactNotificationSetting();
-      return exact_alarm === 'granted' ? 'granted' : 'denied';
-    } catch {
-      return 'denied';
-    }
   }
 
   cancelAll(): Promise<void> {
@@ -183,100 +111,14 @@ export class NotificationService {
     }
   }
 
-  private async doScheduleReminders(reminders: Reminder[], withSound: boolean): Promise<void> {
-    if (this.electron) return this.electron.scheduleReminders(reminders, withSound);
-    if (!this.available) return;
-    // Un rappel n'a de sens que si l'appareil accepte de le montrer
-    if (reminders.length && !(await this.ensurePermission())) {
-      // Sans permission, rien ne part : les rappels déjà programmés doivent quand même partir
-      await this.ready;
-      await this.cancelPending(true);
-      return;
-    }
-    await this.ready;
-    await this.cancelPending(true);
-    if (!reminders.length) return;
-
-    const notifications: LocalNotificationSchema[] = reminders.map((r, i) => ({
-      id: REMINDER_ID_BASE + i,
-      title: r.title,
-      body: r.body,
-      // `on` est la forme récurrente, façon cron : un jour, une heure, et rien d'autre -
-      // la notification revient chaque semaine, et survit au redémarrage de l'appareil
-      schedule: {
-        on: { weekday: capacitorWeekday(r.day), hour: r.hour, minute: r.minute, second: 0 },
-        allowWhileIdle: true
-      },
-      sound: withSound ? SOUND_FILES.end : SILENT_FILE,
-      channelId: withSound ? channelId('end') : QUIET_CHANNEL,
-      extra: { routineId: r.routineId }
-    }));
-
-    await LocalNotifications.schedule({ notifications }).catch(() => {});
-  }
-
-  private async doSendTest(title: string, body: string, withSound: boolean): Promise<TestResult> {
-    if (this.electron) return this.electron.test(title, body, withSound);
-    if (!(await this.ensurePermission())) return 'denied';
-    await this.ready;
-    // Un test qui annonce « envoyée » alors que le son n'a pas pu être installé ferait
-    // chercher la panne du côté du téléphone, là où elle est dans l'app.
-    if (withSound && !this.soundsInstalled) return 'failed';
-
-    return LocalNotifications.schedule({
-      notifications: [{
-        id: TEST_ID,
-        title,
-        body,
-        schedule: { at: new Date(Date.now() + TEST_DELAY_SECONDS * 1000), allowWhileIdle: true },
-        sound: withSound ? SOUND_FILES.end : SILENT_FILE,
-        channelId: withSound ? channelId('end') : QUIET_CHANNEL
-      }]
-      // Depuis Android 14, « Alarmes et rappels » n'est plus accordé d'office : le système
-      // rétrograde alors l'alarme en inexacte et la notification peut arriver avec des
-      // minutes de retard. Le plugin le signale, et un test qui tairait ce repli mentirait
-      // précisément sur ce qu'il est censé vérifier.
-    }).then<TestResult, TestResult>(r => (r.warning ? 'inexact' : 'scheduled'), () => 'failed');
-  }
-
-  /**
-   * Électron : l'appui sur un rappel arrive par le pont. Si l'app était fermée, le process
-   * principal garde l'appui en attente, à reprendre ici au démarrage.
-   */
-  private setupElectron(electron: ElectronNotifications): Promise<void> {
-    electron.onReminderTapped(routineId => this.reminderTapped.next(routineId));
-    return electron.takePendingTap()
-      .then(routineId => {
-        if (routineId) this.reminderTapped.next(routineId);
-      })
-      .catch(() => {});
-  }
-
-  /**
-   * L'appui sur un rappel dit quelle routine armer. L'écoute est posée au démarrage, et
-   * non à la première programmation : l'appui a lieu **avant** que l'app existe, et c'est
-   * lui qui la lance. Les deux plateformes retiennent l'événement jusqu'à ce qu'un
-   * écouteur le prenne, encore faut-il qu'il finisse par y en avoir un.
-   */
-  private listenToTaps(): void {
-    this.tapListener ??= LocalNotifications
-      .addListener('localNotificationActionPerformed', ({ notification }) => {
-        const routineId = (notification.extra as { routineId?: unknown } | null)?.routineId;
-        if (typeof routineId === 'string' && routineId) this.reminderTapped.next(routineId);
-      })
-      .catch(() => {});
-  }
-
-  /** `reminders` : les rappels de routine plutôt que les alertes d'une session. */
-  private async cancelPending(reminders = false): Promise<void> {
+  private async cancelPending(): Promise<void> {
     if (!this.available) return;
     // Electron ne garde qu'un jeu d'alertes de session, remplacé à chaque programmation
     if (this.electron) return this.electron.cancelAll();
     try {
       const { notifications } = await LocalNotifications.getPending();
-      const mine = notifications.filter(n => n.id !== TEST_ID && (n.id >= REMINDER_ID_BASE) === reminders);
-      if (mine.length) {
-        await LocalNotifications.cancel({ notifications: mine.map(n => ({ id: n.id })) });
+      if (notifications.length) {
+        await LocalNotifications.cancel({ notifications: notifications.map(n => ({ id: n.id })) });
       }
     } catch {
       // plugin indisponible : rien à annuler

@@ -145,10 +145,6 @@ ou *pause longue*.
 | EF-ROU-8  | À la fin d'une étape, la suivante démarre et son nom est annoncé.        | M    |
 | EF-ROU-9  | À la dernière étape, la routine est terminée et tout est coché.          | M    |
 | EF-ROU-10 | La routine chargée est mémorisée, et se quitte d'un bouton.              | S    |
-| EF-ROU-12 | Une routine peut porter un rappel : une heure, et des jours.             | S    |
-| EF-ROU-13 | À l'heure dite, la notification nomme la routine et son pictogramme.     | S    |
-| EF-ROU-14 | Le rappel survit à la fermeture de l'application et au redémarrage.      | M    |
-| EF-ROU-15 | Le rappel réglé est visible sur la carte de la routine.                  | S    |
 | EF-ROU-16 | La durée d'une étape se règle d'un seul curseur.                         | M    |
 | EF-ROU-17 | Une routine peut être répétée de 1 à 20 fois.                            | S    |
 | EF-ROU-18 | Le tour en cours est affiché (« Tour 2 sur 8 ») et annoncé.              | M    |
@@ -177,12 +173,6 @@ ou *pause longue*.
 **EF-ROU-7** - en avant comme en arrière.
 
 **EF-ROU-8** - par le son, la voix, la notification et la région live.
-
-**EF-ROU-13** - l'appui ouvre l'application et **arme** la routine sans la démarrer.
-
-**EF-ROU-14** - il est reprogrammé quand la routine ou la langue change.
-
-**EF-ROU-15** - et dit dans son nom accessible.
 
 **EF-ROU-16** - par pas de 5 s en dessous d'une minute, par pas d'une minute au-dessus.
 
@@ -240,9 +230,6 @@ ou *pause longue*.
 | EF-ALE-11 | Chaque palier et la fin déclenchent un signal visuel : aucun, doux ou fort.   | S    |
 | EF-ALE-12 | Le signal visuel bat à 0,6 Hz au plus et se fige si l'appareil le demande.    | M    |
 | EF-ALE-13 | À la fin, un bandeau « Temps écoulé » reste jusqu'à la prochaine action.      | S    |
-| EF-ALE-14 | Une notification de test se programme à cinq secondes, depuis les réglages.   | S    |
-| EF-ALE-15 | Le test dit au même endroit ce qu'il est advenu, dans une région live.        | M    |
-| EF-ALE-16 | Un lien mène à l'écran système « Alarmes et rappels » (Android 12+).          | S    |
 | EF-ALE-17 | Pendant une session, un décompte permanent se pose hors de l'application.     | S    |
 | EF-ALE-18 | Ce décompte n'alerte jamais : ni son, ni pastille.              | M    |
 | EF-ALE-19 | Il disparaît dès l'arrêt du décompte, et l'appui dessus ne démarre rien.      | M    |
@@ -269,15 +256,6 @@ JavaScript est suspendu.
 exposé aux lecteurs d'écran : il double une information déjà dite ailleurs.
 
 **EF-ALE-13** - une alerte qui passe se rate.
-
-**EF-ALE-14** - le délai est le sujet même du test : il laisse le temps de verrouiller l'écran, et
-c'est écran verrouillé qu'on veut savoir si l'appareil prévient.
-
-**EF-ALE-15** - cinq issues distinguées : programmée, programmée sans alarme exacte, notifications
-refusées, indisponible hors de l'application installée, ou échouée.
-
-**EF-ALE-16** - ailleurs, le lien annonce que cet écran n'existe pas, plutôt que de faire croire à
-un refus.
 
 **EF-ALE-17** - notification muette sur Android. Il donne le temps restant sans déverrouiller.
 
@@ -392,9 +370,6 @@ obligation serait faux.
 | RG-17  | Pendant une routine, la prolongation « +5 min » ne s'applique pas.                 |
 | RG-18  | Pendant une routine, l'enchaînement suit les étapes de la routine.                 |
 | RG-19  | Une étape hors du focus du jour est enregistrée comme une pause.                   |
-| RG-20  | Un rappel sans jour coché n'est pas enregistré.                                    |
-| RG-21  | Un rappel touché **arme** la routine, il ne la démarre pas.                        |
-| RG-22  | Les rappels sont reprogrammés en bloc à chaque modification.                       |
 | RG-23  | Le tutoriel se montre tant qu'il n'a pas été vu, et plus jamais ensuite.           |
 | RG-24  | Le tutoriel n'avance jamais seul, et le panneau de réglages se ferme d'abord.      |
 | RG-25  | Le compteur de tours repart à 1 au lancement de la routine, ou en la quittant.     |
@@ -402,7 +377,6 @@ obligation serait faux.
 | RG-27  | L'unité du cadran suit la **durée réglée**, jamais le temps restant.               |
 | RG-28  | Le mode sport **teinte** le fond du thème (18 à 30 %) au lieu de le remplacer.     |
 | RG-29  | Sur ce fond teinté, le gris secondaire passe au gris fort.                         |
-| RG-30  | La notification de test vit au-dessus des deux autres bornes d'identifiant.        |
 
 ### Précisions
 
@@ -432,14 +406,6 @@ qu'une fois, et une étape de routine de 10 min jamais.
 
 **RG-19** - se laver les dents n'est pas du temps de travail (RG-10).
 
-**RG-20** - mieux vaut pas de rappel qu'un rappel qui ne partira jamais. Allumer un rappel coche
-la semaine entière.
-
-**RG-21** - un décompte qui part sans geste de l'utilisateur est une source d'anxiété.
-
-**RG-22** - ils échappent ainsi à l'annulation des alertes de session, qui a lieu à chaque retour
-au premier plan.
-
 **RG-23** - passé, terminé ou revu, il ne se remontre plus de lui-même.
 
 **RG-24** - deux modales à la fois ne s'entendraient pas.
@@ -455,9 +421,6 @@ pause restent possibles.
 **RG-28** - clair reste clair, sombre reste sombre, et les textes gardent leur contraste.
 
 **RG-29** - mesuré sur les dix couleurs de la palette, il tombait à 2,82:1 (WCAG 1.4.3).
-
-**RG-30** - ni le retour au premier plan, qui annule les alertes de session, ni la réécriture en
-bloc des rappels ne l'effacent : elle doit arriver, c'est tout son objet.
 
 ## Exigences non fonctionnelles
 
@@ -743,10 +706,6 @@ Requirements carry an `EF-<domain>-<n>` identifier. Priority follows MoSCoW: **M
 | EF-ROU-8  | At the end of a step, the next one starts and its name is announced.     | M    |
 | EF-ROU-9  | At the last step, the routine is finished and everything is ticked.      | M    |
 | EF-ROU-10 | The loaded routine is remembered and can be left with one button.        | S    |
-| EF-ROU-12 | A routine can carry a reminder: a time and days.                         | S    |
-| EF-ROU-13 | At the set time, the notification names the routine and its pictogram.   | S    |
-| EF-ROU-14 | The reminder survives closing the application and restarting the device. | M    |
-| EF-ROU-15 | A set reminder is visible on the routine's card.                         | S    |
 | EF-ROU-16 | The duration of a step is set with a single slider.                      | M    |
 | EF-ROU-17 | A routine can be repeated from 1 to 20 times.                            | S    |
 | EF-ROU-18 | The current round is shown ("Round 2 of 8") and announced.               | M    |
@@ -775,12 +734,6 @@ Requirements carry an `EF-<domain>-<n>` identifier. Priority follows MoSCoW: **M
 **EF-ROU-7** - forwards as well as backwards.
 
 **EF-ROU-8** - through the sound, the voice, the notification and the live region.
-
-**EF-ROU-13** - tapping opens the application and **arms** the routine without starting it.
-
-**EF-ROU-14** - it is rescheduled when the routine or the language changes.
-
-**EF-ROU-15** - and is stated in its accessible name.
 
 **EF-ROU-16** - in steps of 5 s below one minute, in steps of one minute above it.
 
@@ -838,9 +791,6 @@ Requirements carry an `EF-<domain>-<n>` identifier. Priority follows MoSCoW: **M
 | EF-ALE-11 | Each milestone and the end trigger a visual signal: none, soft or strong.         | S    |
 | EF-ALE-12 | The visual signal beats at 0.6 Hz at most and freezes if the device asks for it.  | M    |
 | EF-ALE-13 | At the end, a "Time's up" banner stays until the next action.                     | S    |
-| EF-ALE-14 | A test notification is scheduled for five seconds, from the settings.             | S    |
-| EF-ALE-15 | The test says in the same place what happened, in a live region.                  | M    |
-| EF-ALE-16 | A link leads to the system screen "Alarms & reminders" (Android 12+).             | S    |
 | EF-ALE-17 | During a session, a persistent countdown appears outside the application.         | S    |
 | EF-ALE-18 | This countdown never alerts: no sound, no badge.                    | M    |
 | EF-ALE-19 | It disappears as soon as the countdown stops, and tapping it starts nothing.      | M    |
@@ -867,14 +817,6 @@ suspended.
 screen readers: it duplicates information already given elsewhere.
 
 **EF-ALE-13** - an alert that passes by is easily missed.
-
-**EF-ALE-14** - the delay is the point of the test: it leaves time to lock the screen, and it is with the
-screen locked that you want to know whether the device warns you.
-
-**EF-ALE-15** - five distinct outcomes: scheduled, scheduled without exact alarm, notifications refused,
-unavailable outside the installed application, or failed.
-
-**EF-ALE-16** - elsewhere, the link states that this screen does not exist, rather than implying a refusal.
 
 **EF-ALE-17** - a silent notification on Android. It gives the remaining time without unlocking the
 device.
@@ -988,9 +930,6 @@ fact that no assistive technology was used.
 | RG-17  | During a routine, the "+5 min" extension does not apply.                                   |
 | RG-18  | During a routine, chaining follows the steps of the routine.                               |
 | RG-19  | A step outside the day's focus is recorded as a break.                                     |
-| RG-20  | A reminder with no day ticked is not saved.                                                |
-| RG-21  | Tapping a reminder **arms** the routine; it does not start it.                             |
-| RG-22  | Reminders are rescheduled in bulk on every change.                                         |
 | RG-23  | The tutorial is shown until it has been seen, and never again afterwards.                  |
 | RG-24  | The tutorial never advances on its own, and the settings panel closes first.               |
 | RG-25  | The round counter restarts at 1 when the routine starts, or when it is left.               |
@@ -998,7 +937,6 @@ fact that no assistive technology was used.
 | RG-27  | The dial's unit follows the **set duration**, never the remaining time.                    |
 | RG-28  | Sport mode **tints** the theme's background (18 to 30 %) instead of replacing it.          |
 | RG-29  | On this tinted background, the secondary grey moves to the strong grey.                    |
-| RG-30  | The test notification lives above the two other identifier bounds.                         |
 
 ### Details
 
@@ -1028,14 +966,6 @@ quarter**, then **1 min** before the end. Otherwise a 25-minute Pomodoro would b
 
 **RG-19** - brushing one's teeth is not work time (RG-10).
 
-**RG-20** - better no reminder than a reminder that will never go off. Switching a reminder on ticks the whole
-week.
-
-**RG-21** - a countdown that starts without any gesture from the user is a source of anxiety.
-
-**RG-22** - this way they escape the cancellation of session alerts, which happens on every return to the
-foreground.
-
 **RG-23** - once passed, finished or seen, it does not reappear on its own.
 
 **RG-24** - two modals at once would not be heard properly.
@@ -1049,9 +979,6 @@ foreground.
 **RG-28** - light stays light, dark stays dark, and the texts keep their contrast.
 
 **RG-29** - measured on the ten colours of the palette, it was 2.82:1 (WCAG 1.4.3).
-
-**RG-30** - neither the return to the foreground, which cancels session alerts, nor the bulk rewrite of
-reminders erases it: it has to arrive, that is its whole purpose.
 
 ## Non-functional requirements
 

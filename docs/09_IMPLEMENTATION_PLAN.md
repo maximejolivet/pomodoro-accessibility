@@ -31,7 +31,7 @@ Un seul lot publié : l'application est livrée en continu depuis `main`, sans v
 
 - **Période** : 26 et 27 septembre 2026
 - **Epics** : E3, E4, E10-S6
-- Routines en pictogrammes dont les étapes s'enchaînent seules, paliers proportionnels à la durée, rappel à heure fixe.
+- Routines en pictogrammes dont les étapes s'enchaînent seules, paliers proportionnels à la durée.
 - Tutoriel de cinq vues au premier lancement.
 - Étapes de quelques secondes, tours répétés, compte des trois dernières secondes, mode sport.
 
@@ -131,7 +131,7 @@ A single published stream: the application ships continuously from `main`, with 
 
 - **Period** : 26 and 27 September 2026
 - **Epics** : E3, E4, E10-S6
-- Picture routines whose steps chain on their own, milestones scaled to the length of the session, reminder at a set time.
+- Picture routines whose steps chain on their own, milestones scaled to the length of the session.
 - Five-view tutorial on first launch.
 - Steps of a few seconds, repeated rounds, count of the last three seconds, sport mode.
 
