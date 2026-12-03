@@ -79,12 +79,6 @@
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* `:host-context` et non `[dir='rtl'] .track` : l'attribut est sur `<html>`, hors du
-   composant, et l'encapsulation Angular ne laisserait jamais le sélecteur correspondre. */
-:host-context([dir="rtl"]) .track {
-  transform: translateX(calc(var(--i) * 100%));
-}
-
 .slide {
   flex: 0 0 100%;
   display: flex;

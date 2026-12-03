@@ -10,13 +10,11 @@ Pomodoro Accessibilité n'a pas de back end : il n'y a ni base de données, ni A
 | ----------------- | ----------------------------------------------------------------------------------------------- |
 | `Preset`          | `id`, `name`, `nameKey?`, `seconds`, `color`, `kind`                                            |
 | `RoutineStep`     | `id`, `name`, `nameKey?`, `icon`, `seconds`, `color`, `kind`                                    |
-| `Routine`         | `id`, `name`, `nameKey?`, `icon`, `steps`, `rounds?`, `workout?`, `reminder?`                   |
-| `RoutineReminder` | `hour`, `minute`, `days`                                                                        |
+| `Routine`         | `id`, `name`, `nameKey?`, `icon`, `steps`, `rounds?`, `workout?`                   |
 | `Session`         | `name`, `color`, `kind`, `plannedSeconds`, `activeSeconds`, `startedAt`, `endedAt`, `completed` |
 | `ActiveSession`   | `name`, `color`, `kind`, `plannedSeconds`, `startedAt`, `activeMs`, `runningSince`              |
 | `DayStat`         | `date`, `focusMinutes`                                                                          |
 | `Alert`           | `id`, `at`, `title`, `body`, `sound`                                                            |
-| `Reminder`        | `routineId`, `title`, `body`, `hour`, `minute`, `day`                                           |
 | `WidgetState`     | `dayStart`, `focusMinutes`, `goalMinutes`, `timer{…}`, `labels{…}`, `rtl`                       |
 
 ### Précisions
@@ -30,7 +28,6 @@ comme un mode (`kind` ∈ `focus` \| `break`).
 `Routine` - suite ordonnée de 1 à 10 étapes (RG-16), jouée `rounds` fois (1 à 20). `workout` fait
 passer la page en mode sport.
 
-`RoutineReminder` - `days` en ISO 8601 (1 = lundi … 7 = dimanche), jamais vide (RG-20).
 
 `Session` - nom et couleur figés à l'enregistrement (RG-9).
 
@@ -41,7 +38,6 @@ la reprise courante.
 
 `Alert` - notification locale ponctuelle, programmée au passage en arrière-plan.
 
-`Reminder` - rappel hebdomadaire d'une routine : un par jour coché.
 
 `WidgetState` - contrat partagé avec `WidgetState.java`.
 
@@ -83,7 +79,6 @@ la session (RG-14).
 | `theme`         | Thème                      | `'dark'` \| `'light'` (absent ⇒ préférence système)                  |
 | `opendyslexic`  | Police OpenDyslexic        | `'on'` \| `'off'` (défaut : off)                                     |
 | `sound`         | Sons                       | `'on'` \| `'off'` (défaut : on)                                      |
-| `haptics`       | Vibration                  | `'on'` \| `'off'` (défaut : on)                                      |
 | `visual-alert`  | Alerte visuelle            | `'off'` \| `'soft'` \| `'strong'` (défaut : soft)                    |
 | `auto-extra`    | Prolongation +5 min        | `'on'` \| `'off'` (défaut : on)                                      |
 | `auto-chain`    | Enchaînement automatique   | `'on'` \| `'off'` (défaut : off)                                     |
@@ -102,9 +97,7 @@ relus sont filtrés (identifiant chaîne, durée positive, couleur chaîne) et, 
 subsiste, les modes par défaut sont restaurés. Un JSON illisible retombe sur la valeur par défaut.
 L'objectif relu est borné et arrondi. Les routines relues sont filtrées de la même façon, étape
 par étape ; une liste vide est une liste vide (l'utilisateur a supprimé ses routines), alors
-qu'une clé absente rend les routines par défaut. Un rappel illisible (heure hors bornes, jours
-inconnus, champ absent d'une version précédente) est écarté sans emporter la routine, qui se
-lance très bien à la main.
+qu'une clé absente rend les routines par défaut. Un champ `reminder` laissé par une version précédente est écarté au chargement.
 
 ## Conservation et suppression
 
@@ -143,13 +136,11 @@ Pomodoro Accessibilité has no back end: no database, no API, no account. The "e
 | ----------------- | ----------------------------------------------------------------------------------------------- |
 | `Preset`          | `id`, `name`, `nameKey?`, `seconds`, `color`, `kind`                                            |
 | `RoutineStep`     | `id`, `name`, `nameKey?`, `icon`, `seconds`, `color`, `kind`                                    |
-| `Routine`         | `id`, `name`, `nameKey?`, `icon`, `steps`, `rounds?`, `workout?`, `reminder?`                   |
-| `RoutineReminder` | `hour`, `minute`, `days`                                                                        |
+| `Routine`         | `id`, `name`, `nameKey?`, `icon`, `steps`, `rounds?`, `workout?`                   |
 | `Session`         | `name`, `color`, `kind`, `plannedSeconds`, `activeSeconds`, `startedAt`, `endedAt`, `completed` |
 | `ActiveSession`   | `name`, `color`, `kind`, `plannedSeconds`, `startedAt`, `activeMs`, `runningSince`              |
 | `DayStat`         | `date`, `focusMinutes`                                                                          |
 | `Alert`           | `id`, `at`, `title`, `body`, `sound`                                                            |
-| `Reminder`        | `routineId`, `title`, `body`, `hour`, `minute`, `day`                                           |
 | `WidgetState`     | `dayStart`, `focusMinutes`, `goalMinutes`, `timer{…}`, `labels{…}`, `rtl`                       |
 
 ### Details
@@ -163,7 +154,6 @@ comes from `nameKey`, translated.
 `Routine` - ordered sequence of 1 to 10 steps (RG-16), played `rounds` times (1 to 20). `workout` switches
 the page to sport mode.
 
-`RoutineReminder` - `days` in ISO 8601 (1 = Monday … 7 = Sunday), never empty (RG-20).
 
 `Session` - name and colour frozen when recorded (RG-9).
 
@@ -174,7 +164,6 @@ the current resume.
 
 `Alert` - one-off local notification, scheduled when the app goes to the background.
 
-`Reminder` - weekly reminder of a routine: one per ticked day.
 
 `WidgetState` - contract shared with `WidgetState.java`.
 
@@ -215,7 +204,6 @@ working and the settings only last for the session (RG-14).
 | `theme`         | Theme                         | `'dark'` \| `'light'` (absent ⇒ system preference)          |
 | `opendyslexic`  | OpenDyslexic font             | `'on'` \| `'off'` (default: off)                            |
 | `sound`         | Sounds                        | `'on'` \| `'off'` (default: on)                             |
-| `haptics`       | Vibration                     | `'on'` \| `'off'` (default: on)                             |
 | `visual-alert`  | Visual alert                  | `'off'` \| `'soft'` \| `'strong'` (default: soft)           |
 | `auto-extra`    | +5 min extension              | `'on'` \| `'off'` (default: on)                             |
 | `auto-chain`    | Automatic chaining            | `'on'` \| `'off'` (default: off)                            |
@@ -233,9 +221,7 @@ working and the settings only last for the session (RG-14).
 identifier, positive duration, string colour) and, if nothing valid remains, the default modes are restored.
 Unreadable JSON falls back to the default value. The stored goal is bounded and rounded. Stored routines are
 filtered in the same way, step by step; an empty list is an empty list (the user deleted their routines),
-whereas a missing key restores the default routines. An unreadable reminder (hour out of bounds, unknown days,
-field missing from an earlier version) is discarded without taking the routine with it, which can still be
-started by hand.
+whereas a missing key restores the default routines. A `reminder` field left by an earlier version is discarded on load.
 
 ## Retention and deletion
 

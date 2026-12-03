@@ -28,7 +28,7 @@ d'actions sans texte.
 ### Contextes d'usage
 
 Devoirs et routines à la maison · classe · séances de travail en Pomodoro · réunions et
-entretiens (durée visible pour tous) · open space et télétravail (vibration et notifications
+entretiens (durée visible pour tous) · open space et télétravail (notifications
 discrètes) · aménagement de poste non stigmatisant, puisque l'outil sert à tout le monde.
 
 ### Contexte technique d'usage
@@ -63,7 +63,7 @@ introduire de pression ni de jugement.
 ### Principes directeurs
 
 1. **Sans pression** : pas de score punitif, pas de sanction ; pas d'autre objectif.
-2. **Contrôle à l'utilisateur** : sons, vibration, écran allumé, enchaînement - tout se coupe.
+2. **Contrôle à l'utilisateur** : sons, écran allumé, enchaînement - tout se coupe.
 3. **Affichage calme** : pas de clignotement, animations réduites si l'appareil le demande.
 4. **Fin en douceur** : à 0, une prolongation de 5 min évite l'arrêt brutal.
 5. **Accessibilité par défaut**, jamais en option ajoutée après coup.
@@ -83,8 +83,8 @@ introduire de pression ni de jugement.
 | Plateforme               | Support          | Spécificités                                              |
 | ------------------------ | ---------------- | --------------------------------------------------------- |
 | Web (navigateur moderne) | Cible principale | Sons Web Audio, Wake Lock si disponible                   |
-| Android                  | Via Capacitor    | Notifications locales avec canaux sonores, haptique       |
-| macOS, Windows           | Via Electron     | Application de bureau, notifications du système, installeurs non signés |
+| Android                  | Via Capacitor    | Notifications locales avec canaux sonores       |
+| macOS, Windows           | Via Electron     | Application de bureau (lancement local, non distribuée), notifications du système |
 
 ### Écrans
 
@@ -110,7 +110,6 @@ Les exigences ont un identifiant `EF-<domaine>-<n>`. La priorité suit MoSCoW : 
 | EF-TIM-7  | L'état courant (mode, en cours / en pause / terminé, cycle) est affiché sous le temps.             | M    |
 | EF-TIM-8  | Au clavier : ← / → règlent d'une minute, Page↑ / Page↓ de cinq, Début / Fin vont à 0 / 60 min.     | M    |
 | EF-TIM-9  | Le décompte reste juste si l'application passe en arrière-plan ou si l'appareil se verrouille.     | M    |
-| EF-TIM-10 | Un retour haptique accompagne le réglage au doigt et la fin du décompte.                           | S    |
 | EF-TIM-11 | Deux boutons − / + encadrent l'affichage : une minute par appui.                                   | M    |
 
 **EF-TIM-11** - l'appui maintenu enchaîne les minutes.
@@ -146,10 +145,6 @@ ou *pause longue*.
 | EF-ROU-8  | À la fin d'une étape, la suivante démarre et son nom est annoncé.        | M    |
 | EF-ROU-9  | À la dernière étape, la routine est terminée et tout est coché.          | M    |
 | EF-ROU-10 | La routine chargée est mémorisée, et se quitte d'un bouton.              | S    |
-| EF-ROU-12 | Une routine peut porter un rappel : une heure, et des jours.             | S    |
-| EF-ROU-13 | À l'heure dite, la notification nomme la routine et son pictogramme.     | S    |
-| EF-ROU-14 | Le rappel survit à la fermeture de l'application et au redémarrage.      | M    |
-| EF-ROU-15 | Le rappel réglé est visible sur la carte de la routine.                  | S    |
 | EF-ROU-16 | La durée d'une étape se règle d'un seul curseur.                         | M    |
 | EF-ROU-17 | Une routine peut être répétée de 1 à 20 fois.                            | S    |
 | EF-ROU-18 | Le tour en cours est affiché (« Tour 2 sur 8 ») et annoncé.              | M    |
@@ -179,12 +174,6 @@ ou *pause longue*.
 
 **EF-ROU-8** - par le son, la voix, la notification et la région live.
 
-**EF-ROU-13** - l'appui ouvre l'application et **arme** la routine sans la démarrer.
-
-**EF-ROU-14** - il est reprogrammé quand la routine ou la langue change.
-
-**EF-ROU-15** - et dit dans son nom accessible.
-
 **EF-ROU-16** - par pas de 5 s en dessous d'une minute, par pas d'une minute au-dessus.
 
 **EF-ROU-17** - la suite d'étapes reprend à la première à chaque tour.
@@ -195,7 +184,7 @@ ou *pause longue*.
 
 **EF-ROU-20** - une pastille « sec » le signale.
 
-**EF-ROU-21** - un son, une vibration, un éclat, et le chiffre dit.
+**EF-ROU-21** - un son, un éclat, et le chiffre dit.
 
 **EF-ROU-22** - à voix haute : « Ensuite : Repos ».
 
@@ -227,7 +216,7 @@ ou *pause longue*.
 | EF-CHA-4 | Une pause longue est proposée toutes les 4 sessions de travail terminées.                    | S    |
 | EF-CHA-5 | Les deux options sont désactivables indépendamment.                                          | M    |
 
-### Alertes sonores, tactiles et notifications (`EF-ALE`)
+### Alertes sonores et notifications (`EF-ALE`)
 
 | Réf.      | Exigence                                                                      | Prio |
 | --------- | ----------------------------------------------------------------------------- | ---- |
@@ -238,16 +227,11 @@ ou *pause longue*.
 | EF-ALE-6  | Les notifications sont annulées au retour au premier plan.                    | M    |
 | EF-ALE-7  | Un palier dépassé de plus de 90 s en arrière-plan n'est pas rejoué.           | S    |
 | EF-ALE-8  | L'autorisation est demandée au premier démarrage, pas à l'ouverture.          | M    |
-| EF-ALE-9  | Chaque palier et la fin ont un motif de vibration distinct.                   | S    |
-| EF-ALE-10 | Le motif se reconnaît au nombre d'impulsions et à leur rythme.                | S    |
 | EF-ALE-11 | Chaque palier et la fin déclenchent un signal visuel : aucun, doux ou fort.   | S    |
 | EF-ALE-12 | Le signal visuel bat à 0,6 Hz au plus et se fige si l'appareil le demande.    | M    |
 | EF-ALE-13 | À la fin, un bandeau « Temps écoulé » reste jusqu'à la prochaine action.      | S    |
-| EF-ALE-14 | Une notification de test se programme à cinq secondes, depuis les réglages.   | S    |
-| EF-ALE-15 | Le test dit au même endroit ce qu'il est advenu, dans une région live.        | M    |
-| EF-ALE-16 | Un lien mène à l'écran système « Alarmes et rappels » (Android 12+).          | S    |
 | EF-ALE-17 | Pendant une session, un décompte permanent se pose hors de l'application.     | S    |
-| EF-ALE-18 | Ce décompte n'alerte jamais : ni son, ni vibration, ni pastille.              | M    |
+| EF-ALE-18 | Ce décompte n'alerte jamais : ni son, ni pastille.              | M    |
 | EF-ALE-19 | Il disparaît dès l'arrêt du décompte, et l'appui dessus ne démarre rien.      | M    |
 | EF-ALE-20 | Tous les sons sortent au même niveau, près du maximum de l'échelle.           | M    |
 
@@ -266,27 +250,12 @@ JavaScript est suspendu.
 
 **EF-ALE-7** - la notification a déjà prévenu ; le rejouer ferait sonner deux fois le même palier.
 
-**EF-ALE-9** - le motif est calqué sur le rythme du son correspondant : une impulsion longue, deux
-impulsions, trois brèves, trois longues.
-
-**EF-ALE-10** - la durée demandée n'est pas toujours respectée (certains appareils retombent sur une vibration système de longueur fixe). D'où la
-reconnaissance par le nombre et le rythme plutôt que par la durée.
-
 **EF-ALE-11** - un battement au palier, trois à la fin.
 
 **EF-ALE-12** - il se fige sous `prefers-reduced-motion`, n'intercepte aucun clic et n'est pas
 exposé aux lecteurs d'écran : il double une information déjà dite ailleurs.
 
 **EF-ALE-13** - une alerte qui passe se rate.
-
-**EF-ALE-14** - le délai est le sujet même du test : il laisse le temps de verrouiller l'écran, et
-c'est écran verrouillé qu'on veut savoir si l'appareil prévient.
-
-**EF-ALE-15** - cinq issues distinguées : programmée, programmée sans alarme exacte, notifications
-refusées, indisponible hors de l'application installée, ou échouée.
-
-**EF-ALE-16** - ailleurs, le lien annonce que cet écran n'existe pas, plutôt que de faire croire à
-un refus.
 
 **EF-ALE-17** - notification muette sur Android. Il donne le temps restant sans déverrouiller.
 
@@ -308,7 +277,6 @@ arrive irrémédiablement discret, et une alerte qui ne s'entend pas ne remplit 
 | EF-PRE-8  | Langue : automatique (langue de l'appareil) ou choisie.                                  | M    |
 | EF-PRE-9  | Toute préférence est conservée d'une ouverture à l'autre.                                | M    |
 | EF-PRE-10 | Annonce vocale : aucune, aux paliers, ou à chaque minute (défaut : aucune).              | S    |
-| EF-PRE-11 | Vibration on/off (défaut : on) ; l'activation fait sentir le motif de fin.               | S    |
 | EF-PRE-12 | Alerte visuelle : aucune, douce ou forte (défaut : douce) ; le choix se montre aussitôt. | S    |
 
 **EF-PRE-10** - le choix se fait entendre aussitôt.
@@ -388,7 +356,7 @@ obligation serait faux.
 | RG-2   | La prolongation vaut 5 min, sur les sessions de **travail**, une fois par session. |
 | RG-3   | Une pause longue est proposée toutes les **4** sessions de travail terminées.      |
 | RG-4   | Au-delà de **40 min**, les paliers tombent à **45, 30 et 15** min restantes.       |
-| RG-4b  | Le son, la vibration et le canal d'un palier viennent de son **rang**.             |
+| RG-4b  | Le son et le canal d'un palier viennent de son **rang**.             |
 | RG-5   | Aucun son de palier n'est joué pendant un réglage au doigt.                        |
 | RG-6   | Une session interrompue avant **60 s** décomptées n'est pas enregistrée.           |
 | RG-7   | L'historique conserve au maximum les **500** dernières sessions.                   |
@@ -402,9 +370,6 @@ obligation serait faux.
 | RG-17  | Pendant une routine, la prolongation « +5 min » ne s'applique pas.                 |
 | RG-18  | Pendant une routine, l'enchaînement suit les étapes de la routine.                 |
 | RG-19  | Une étape hors du focus du jour est enregistrée comme une pause.                   |
-| RG-20  | Un rappel sans jour coché n'est pas enregistré.                                    |
-| RG-21  | Un rappel touché **arme** la routine, il ne la démarre pas.                        |
-| RG-22  | Les rappels sont reprogrammés en bloc à chaque modification.                       |
 | RG-23  | Le tutoriel se montre tant qu'il n'a pas été vu, et plus jamais ensuite.           |
 | RG-24  | Le tutoriel n'avance jamais seul, et le panneau de réglages se ferme d'abord.      |
 | RG-25  | Le compteur de tours repart à 1 au lancement de la routine, ou en la quittant.     |
@@ -412,7 +377,6 @@ obligation serait faux.
 | RG-27  | L'unité du cadran suit la **durée réglée**, jamais le temps restant.               |
 | RG-28  | Le mode sport **teinte** le fond du thème (18 à 30 %) au lieu de le remplacer.     |
 | RG-29  | Sur ce fond teinté, le gris secondaire passe au gris fort.                         |
-| RG-30  | La notification de test vit au-dessus des deux autres bornes d'identifiant.        |
 
 ### Précisions
 
@@ -442,14 +406,6 @@ qu'une fois, et une étape de routine de 10 min jamais.
 
 **RG-19** - se laver les dents n'est pas du temps de travail (RG-10).
 
-**RG-20** - mieux vaut pas de rappel qu'un rappel qui ne partira jamais. Allumer un rappel coche
-la semaine entière.
-
-**RG-21** - un décompte qui part sans geste de l'utilisateur est une source d'anxiété.
-
-**RG-22** - ils échappent ainsi à l'annulation des alertes de session, qui a lieu à chaque retour
-au premier plan.
-
 **RG-23** - passé, terminé ou revu, il ne se remontre plus de lui-même.
 
 **RG-24** - deux modales à la fois ne s'entendraient pas.
@@ -465,9 +421,6 @@ pause restent possibles.
 **RG-28** - clair reste clair, sombre reste sombre, et les textes gardent leur contraste.
 
 **RG-29** - mesuré sur les dix couleurs de la palette, il tombait à 2,82:1 (WCAG 1.4.3).
-
-**RG-30** - ni le retour au premier plan, qui annule les alertes de session, ni la réécriture en
-bloc des rappels ne l'effacent : elle doit arriver, c'est tout son objet.
 
 ## Exigences non fonctionnelles
 
@@ -487,7 +440,6 @@ bloc des rappels ne l'effacent : elle doit arriver, c'est tout son objet.
 | ENF-A11-10 | Les tests axe-core ne relèvent aucune violation sur les parcours couverts. |
 | ENF-A11-11 | Ce qui se règle par glissement se règle aussi par un pointeur simple.      |
 | ENF-A11-12 | Le temps restant peut être dit à voix haute par la synthèse de l'appareil. |
-| ENF-A11-13 | Chaque palier et la fin ont un motif de vibration distinct.                |
 | ENF-A11-15 | Une étape de routine est identifiable sans savoir lire.                    |
 
 #### Précisions
@@ -505,9 +457,6 @@ clair et sombre.
 **ENF-A11-11** - WCAG 2.5.7, avec des cibles d'au moins 44 × 44 px (WCAG 2.5.8).
 
 **ENF-A11-12** - réglage à trois choix, hors ligne, éteint par défaut : sans regarder le cadran.
-
-**ENF-A11-13** - reconnaissable sans la vue ni l'ouïe : c'est le seul canal d'alerte pour une
-personne sourde-aveugle.
 
 **ENF-A11-15** - un pictogramme précède son nom, et son état (faite, en cours, à venir) est porté
 par une coche et par le nom accessible, jamais par la couleur seule.
@@ -540,7 +489,7 @@ Publiés dans la déclaration d'accessibilité :
 | ENF-PER-4 | Une session en cours survit à la navigation entre les deux pages.                                 |
 | ENF-PER-5 | Un service indisponible ne bloque jamais l'application.                                           |
 
-**ENF-PER-5** - stockage, notifications, haptique ou maintien d'écran.
+**ENF-PER-5** - stockage, notifications ou maintien d'écran.
 
 ### Compatibilité
 
@@ -548,7 +497,7 @@ Publiés dans la déclaration d'accessibilité :
 | ----------- | -------------------------------------------------------------------------------------------------- |
 | Navigateurs | Navigateurs modernes supportant Web Audio et les propriétés logiques CSS                           |
 | Android     | Notifications à canaux ; la permission d'alarme exacte peut être nécessaire à partir d'Android 12  |
-| macOS, Windows | Application Electron : DMG macOS (Apple Silicon) et installeur Windows x64 |
+| macOS, Windows | Application Electron (lancement local, non distribuée) |
 | Écrans      | Conception mobile d'abord ; thème clair et sombre ; sens d'écriture gauche→droite et droite→gauche |
 
 ### Maintenabilité
@@ -571,6 +520,8 @@ Publiés dans la déclaration d'accessibilité :
 - Retirés après essai : verrou du cadran, mode table, onglet de statistiques, écran de démarrage animé.
 
 ## Décisions prises
+
+- **Vibration retirée** (3 décembre 2026) : fonction, plugin Haptics et motifs supprimés. Le son, l'écran allumé et l'alerte visuelle restent les alertes.
 
 - **Tout est local** : pas de back end, la seule persistance est `localStorage`.
 
@@ -641,7 +592,7 @@ actions without text.
 ### Usage contexts
 
 Homework and home routines · classroom · Pomodoro work sessions · meetings and interviews (duration
-visible to everyone) · open-plan office and remote work (discreet vibration and notifications) ·
+visible to everyone) · open-plan office and remote work (discreet notifications) ·
 workplace adjustments that do not stigmatise, since the tool serves everyone.
 
 ### Technical usage context
@@ -674,7 +625,7 @@ passes, so that a calculation is replaced by an image. Add to it the mechanisms 
 ### Guiding principles
 
 1. **No pressure**: no punitive score, no penalty; no other goal.
-2. **User control**: sounds, vibration, screen on, chaining - everything can be switched off.
+2. **User control**: sounds, screen on, chaining - everything can be switched off.
 3. **Calm display**: no flashing; animations are reduced when the device asks for it.
 4. **Gentle ending**: at 0, a 5-minute extension avoids an abrupt stop.
 5. **Accessibility by default**, never an option added after the fact.
@@ -694,8 +645,8 @@ passes, so that a calculation is replaced by an image. Add to it the mechanisms 
 | Platform             | Support       | Specifics                                        |
 | -------------------- | ------------- | ------------------------------------------------ |
 | Web (modern browser) | Main target   | Web Audio sounds, Wake Lock where available      |
-| Android              | Via Capacitor | Local notifications with sound channels, haptics |
-| macOS, Windows       | Via Electron  | Desktop app, system notifications, unsigned installers |
+| Android              | Via Capacitor | Local notifications with sound channels |
+| macOS, Windows       | Via Electron  | Desktop app (local run, not distributed), system notifications |
 
 ### Screens
 
@@ -721,7 +672,6 @@ Requirements carry an `EF-<domain>-<n>` identifier. Priority follows MoSCoW: **M
 | EF-TIM-7  | The current state (mode, running / paused / finished, cycle) is shown under the time.              | M    |
 | EF-TIM-8  | Keyboard: ← / → adjust by one minute, Page Up / Page Down by five, Home / End go to 0 / 60 min.    | M    |
 | EF-TIM-9  | The countdown stays accurate if the application goes to the background or the device locks.        | M    |
-| EF-TIM-10 | A haptic response accompanies finger adjustment and the end of the countdown.                      | S    |
 | EF-TIM-11 | Two buttons − / + frame the display: one minute per tap.                                           | M    |
 
 **EF-TIM-11** - holding the button repeats the minutes.
@@ -756,10 +706,6 @@ Requirements carry an `EF-<domain>-<n>` identifier. Priority follows MoSCoW: **M
 | EF-ROU-8  | At the end of a step, the next one starts and its name is announced.     | M    |
 | EF-ROU-9  | At the last step, the routine is finished and everything is ticked.      | M    |
 | EF-ROU-10 | The loaded routine is remembered and can be left with one button.        | S    |
-| EF-ROU-12 | A routine can carry a reminder: a time and days.                         | S    |
-| EF-ROU-13 | At the set time, the notification names the routine and its pictogram.   | S    |
-| EF-ROU-14 | The reminder survives closing the application and restarting the device. | M    |
-| EF-ROU-15 | A set reminder is visible on the routine's card.                         | S    |
 | EF-ROU-16 | The duration of a step is set with a single slider.                      | M    |
 | EF-ROU-17 | A routine can be repeated from 1 to 20 times.                            | S    |
 | EF-ROU-18 | The current round is shown ("Round 2 of 8") and announced.               | M    |
@@ -789,12 +735,6 @@ Requirements carry an `EF-<domain>-<n>` identifier. Priority follows MoSCoW: **M
 
 **EF-ROU-8** - through the sound, the voice, the notification and the live region.
 
-**EF-ROU-13** - tapping opens the application and **arms** the routine without starting it.
-
-**EF-ROU-14** - it is rescheduled when the routine or the language changes.
-
-**EF-ROU-15** - and is stated in its accessible name.
-
 **EF-ROU-16** - in steps of 5 s below one minute, in steps of one minute above it.
 
 **EF-ROU-17** - the sequence of steps starts again from the first one on each round.
@@ -805,7 +745,7 @@ Requirements carry an `EF-<domain>-<n>` identifier. Priority follows MoSCoW: **M
 
 **EF-ROU-20** - a "dry" marker signals it.
 
-**EF-ROU-21** - a sound, a vibration, a flash, and the digits are spoken.
+**EF-ROU-21** - a sound, a flash, and the digits are spoken.
 
 **EF-ROU-22** - spoken aloud: "Next: Rest".
 
@@ -837,7 +777,7 @@ Requirements carry an `EF-<domain>-<n>` identifier. Priority follows MoSCoW: **M
 | EF-CHA-4 | A long break is offered after every 4 completed work sessions.            | S    |
 | EF-CHA-5 | The two options can be switched off independently.                        | M    |
 
-### Sound, haptic and notification alerts (`EF-ALE`)
+### Sound and notification alerts (`EF-ALE`)
 
 | Ref.      | Requirement                                                                       | Prio |
 | --------- | --------------------------------------------------------------------------------- | ---- |
@@ -848,16 +788,11 @@ Requirements carry an `EF-<domain>-<n>` identifier. Priority follows MoSCoW: **M
 | EF-ALE-6  | Notifications are cancelled when the app returns to the foreground.               | M    |
 | EF-ALE-7  | A milestone passed more than 90 s ago in the background is not replayed.          | S    |
 | EF-ALE-8  | Permission is requested on first launch, not on opening.                          | M    |
-| EF-ALE-9  | Each milestone and the end have a distinct vibration pattern.                     | S    |
-| EF-ALE-10 | A pattern is recognised by its number of pulses and their rhythm.                 | S    |
 | EF-ALE-11 | Each milestone and the end trigger a visual signal: none, soft or strong.         | S    |
 | EF-ALE-12 | The visual signal beats at 0.6 Hz at most and freezes if the device asks for it.  | M    |
 | EF-ALE-13 | At the end, a "Time's up" banner stays until the next action.                     | S    |
-| EF-ALE-14 | A test notification is scheduled for five seconds, from the settings.             | S    |
-| EF-ALE-15 | The test says in the same place what happened, in a live region.                  | M    |
-| EF-ALE-16 | A link leads to the system screen "Alarms & reminders" (Android 12+).             | S    |
 | EF-ALE-17 | During a session, a persistent countdown appears outside the application.         | S    |
-| EF-ALE-18 | This countdown never alerts: no sound, no vibration, no badge.                    | M    |
+| EF-ALE-18 | This countdown never alerts: no sound, no badge.                    | M    |
 | EF-ALE-19 | It disappears as soon as the countdown stops, and tapping it starts nothing.      | M    |
 | EF-ALE-20 | All sounds come out at the same level, close to the maximum of the scale.         | M    |
 
@@ -876,26 +811,12 @@ suspended.
 
 **EF-ALE-7** - the notification has already warned; replaying it would make the same milestone ring twice.
 
-**EF-ALE-9** - the pattern follows the rhythm of the matching sound: one long pulse, two pulses, three
-short, three long.
-
-**EF-ALE-10** - the requested duration is not always honoured (some devices fall back to a system vibration of fixed length). Hence recognition by number and
-rhythm rather than by duration.
-
 **EF-ALE-11** - one beat at a milestone, three at the end.
 
 **EF-ALE-12** - it freezes under `prefers-reduced-motion`, intercepts no click and is not exposed to
 screen readers: it duplicates information already given elsewhere.
 
 **EF-ALE-13** - an alert that passes by is easily missed.
-
-**EF-ALE-14** - the delay is the point of the test: it leaves time to lock the screen, and it is with the
-screen locked that you want to know whether the device warns you.
-
-**EF-ALE-15** - five distinct outcomes: scheduled, scheduled without exact alarm, notifications refused,
-unavailable outside the installed application, or failed.
-
-**EF-ALE-16** - elsewhere, the link states that this screen does not exist, rather than implying a refusal.
 
 **EF-ALE-17** - a silent notification on Android. It gives the remaining time without unlocking the
 device.
@@ -918,7 +839,6 @@ irremediably quiet, and an alert that cannot be heard does not fulfil its role.
 | EF-PRE-8  | Language: automatic (device language) or chosen.                                 | M    |
 | EF-PRE-9  | Every preference is kept from one opening to the next.                           | M    |
 | EF-PRE-10 | Voice announcement: none, at milestones, or every minute (default: none).        | S    |
-| EF-PRE-11 | Vibration on/off (default: on); turning it on lets you feel the end pattern.     | S    |
 | EF-PRE-12 | Visual alert: none, soft or strong (default: soft); the choice is shown at once. | S    |
 
 **EF-PRE-10** - the choice is heard at once.
@@ -996,7 +916,7 @@ fact that no assistive technology was used.
 | RG-2   | The extension is 5 min, on **work** sessions, once per session.                            |
 | RG-3   | A long break is offered after every **4** completed work sessions.                         |
 | RG-4   | Above **40 min**, milestones fall at **45, 30 and 15** min remaining.                      |
-| RG-4b  | A milestone's sound, vibration and channel come from its **rank**.                         |
+| RG-4b  | A milestone's sound and channel come from its **rank**.                         |
 | RG-5   | No milestone sound is played during finger adjustment.                                     |
 | RG-6   | A session interrupted before **60 s** have been counted down is not recorded.              |
 | RG-7   | The history keeps at most the **500** most recent sessions.                                |
@@ -1010,9 +930,6 @@ fact that no assistive technology was used.
 | RG-17  | During a routine, the "+5 min" extension does not apply.                                   |
 | RG-18  | During a routine, chaining follows the steps of the routine.                               |
 | RG-19  | A step outside the day's focus is recorded as a break.                                     |
-| RG-20  | A reminder with no day ticked is not saved.                                                |
-| RG-21  | Tapping a reminder **arms** the routine; it does not start it.                             |
-| RG-22  | Reminders are rescheduled in bulk on every change.                                         |
 | RG-23  | The tutorial is shown until it has been seen, and never again afterwards.                  |
 | RG-24  | The tutorial never advances on its own, and the settings panel closes first.               |
 | RG-25  | The round counter restarts at 1 when the routine starts, or when it is left.               |
@@ -1020,7 +937,6 @@ fact that no assistive technology was used.
 | RG-27  | The dial's unit follows the **set duration**, never the remaining time.                    |
 | RG-28  | Sport mode **tints** the theme's background (18 to 30 %) instead of replacing it.          |
 | RG-29  | On this tinted background, the secondary grey moves to the strong grey.                    |
-| RG-30  | The test notification lives above the two other identifier bounds.                         |
 
 ### Details
 
@@ -1050,14 +966,6 @@ quarter**, then **1 min** before the end. Otherwise a 25-minute Pomodoro would b
 
 **RG-19** - brushing one's teeth is not work time (RG-10).
 
-**RG-20** - better no reminder than a reminder that will never go off. Switching a reminder on ticks the whole
-week.
-
-**RG-21** - a countdown that starts without any gesture from the user is a source of anxiety.
-
-**RG-22** - this way they escape the cancellation of session alerts, which happens on every return to the
-foreground.
-
 **RG-23** - once passed, finished or seen, it does not reappear on its own.
 
 **RG-24** - two modals at once would not be heard properly.
@@ -1071,9 +979,6 @@ foreground.
 **RG-28** - light stays light, dark stays dark, and the texts keep their contrast.
 
 **RG-29** - measured on the ten colours of the palette, it was 2.82:1 (WCAG 1.4.3).
-
-**RG-30** - neither the return to the foreground, which cancels session alerts, nor the bulk rewrite of
-reminders erases it: it has to arrive, that is its whole purpose.
 
 ## Non-functional requirements
 
@@ -1093,7 +998,6 @@ reminders erases it: it has to arrive, that is its whole purpose.
 | ENF-A11-10 | axe-core tests report no violation on the covered journeys.              |
 | ENF-A11-11 | What is set by dragging can also be set with a simple pointer.           |
 | ENF-A11-12 | The remaining time can be spoken aloud by the device's speech synthesis. |
-| ENF-A11-13 | Each milestone and the end have a distinct vibration pattern.            |
 | ENF-A11-15 | A routine step is identifiable without being able to read.               |
 
 #### Details
@@ -1110,8 +1014,6 @@ be set, switched off, and freezes under `prefers-reduced-motion`.
 **ENF-A11-11** - WCAG 2.5.7, with targets of at least 44 × 44 px (WCAG 2.5.8).
 
 **ENF-A11-12** - a three-choice setting, offline, off by default: without looking at the dial.
-
-**ENF-A11-13** - recognisable without sight or hearing: it is the only alert channel for a deafblind person.
 
 **ENF-A11-15** - a pictogram precedes its name, and its state (done, current, upcoming) is carried by a tick and by
 the accessible name, never by colour alone.
@@ -1143,7 +1045,7 @@ Published in the accessibility statement:
 | ENF-PER-4 | A session in progress survives navigation between the two pages.                        |
 | ENF-PER-5 | An unavailable service never blocks the application.                                    |
 
-**ENF-PER-5** - storage, notifications, haptics or keeping the screen on.
+**ENF-PER-5** - storage, notifications or keeping the screen on.
 
 ### Compatibility
 
@@ -1151,7 +1053,7 @@ Published in the accessibility statement:
 | -------- | --------------------------------------------------------------------------------------------- |
 | Browsers | Modern browsers supporting Web Audio and CSS logical properties                               |
 | Android  | Channel-based notifications; the exact alarm permission may be required from Android 12       |
-| macOS, Windows | Electron app: macOS DMG (Apple Silicon) and Windows x64 installer |
+| macOS, Windows | Electron app (local run, not distributed) |
 | Screens  | Mobile-first design; light and dark themes; left-to-right and right-to-left writing direction |
 
 ### Maintainability
@@ -1174,6 +1076,8 @@ Published in the accessibility statement:
 - Removed after trying them: dial lock, table mode, statistics tab, animated boot screen.
 
 ## Decisions made
+
+- **Vibration removed** (3 December 2026): feature, Haptics plugin and patterns deleted. Sound, screen on and the visual alert remain the alert channels.
 
 - **Everything is local**: no back end, the only persistence is `localStorage`.
 

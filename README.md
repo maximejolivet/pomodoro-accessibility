@@ -53,8 +53,6 @@ Ce repère concret aide particulièrement les personnes **TDAH, autistes ou neur
   choisie, puis le carillon : on sait qu'un changement d'activité approche.
 - 🌱 **Favoriser l'autonomie** : on gère soi-même son temps de travail ou de pause, sans
   qu'un adulte ou un collègue ait à le rappeler.
-- ⏰ **Ne pas dépendre d'y penser** : une routine peut se rappeler d'elle-même, à l'heure et
-  les jours choisis - ne pas remarquer qu'il est l'heure est justement la difficulté.
 - 🏠 **Au quotidien** : devoirs, routines du matin, temps d'écran, séances de travail en
   Pomodoro, à la maison comme en classe ou au bureau.
 
@@ -93,7 +91,7 @@ percevoir la durée. Un disque qui rétrécit remplace un calcul par une image.
 
 - **Pas de jugement** : aucun score punitif.
 - **Une fin en douceur** : à 0, cinq minutes de plus peuvent s'ajouter pour terminer sans être brusqué.
-- **Le contrôle reste à la personne** : sons, vibration et écran allumé se coupent ou se règlent.
+- **Le contrôle reste à la personne** : sons et écran allumé se coupent ou se règlent.
 - **Un affichage calme** : pas de clignotement, animations réduites si l'appareil le demande.
 
 ### Aussi dans le monde professionnel
@@ -107,7 +105,7 @@ d'obstacles inutiles. Un minuteur visuel est un outil simple, discret et sans co
 - 🔄 **Enchaîner les tâches** : trois paliers avant la fin, y compris sur une session courte,
   aident à conclure et à changer de sujet sans coupure brutale.
 - 🤝 **Réunions et entretiens** : garder une durée visible pour tous, qui rassure et cadre l'échange.
-- 🎧 **Bureau ou télétravail** : vibration et notifications discrètes, sons désactivables en
+- 🎧 **Bureau ou télétravail** : notifications discrètes, sons désactivables en
   open space.
 - 🧰 **Un aménagement simple** : à proposer avec les autres aménagements de poste, sans exposer
   la situation de la personne, puisque l'outil sert à tout le monde.
@@ -135,8 +133,6 @@ d'obstacles inutiles. Un minuteur visuel est un outil simple, discret et sans co
   20 fois : « effort 20 s, repos 10 s » × 8, c'est un Tabata
 - 🎨 **Mode sport** - une routine marquée *entraînement* teinte toute la page de la couleur de
   l'étape : rouge à l'effort, vert au repos
-- ⏰ **Rappel de routine** - une heure, des jours : la notification arrive à l'heure dite et ouvre
-  la routine, prête à démarrer
 - 🔁 **Enchaînement automatique** - travail → pause → travail, avec une pause longue tous les
   4 cycles (désactivable)
 
@@ -150,8 +146,6 @@ d'obstacles inutiles. Un minuteur visuel est un outil simple, discret et sans co
   n'entend pas ou a coupé le son
 - 🗣️ **Annonce vocale** - le temps restant dit à voix haute, aux paliers ou à chaque minute, pour
   écouter sans regarder (désactivé par défaut)
-- 📳 **Vibration codée** - un motif différent par palier : 1 impulsion au premier, 2 au deuxième,
-  3 brèves au dernier, 3 longues à la fin (désactivable)
 - 📲 **Notifications** - alertes même téléphone verrouillé ou application en arrière-plan, avec
   les mêmes sons que l'application
 - 🧪 **Test de notification** - un bouton programme une notification à cinq secondes : le temps de
@@ -182,20 +176,12 @@ verrouille : au retour, tout est à jour.
 ## Téléchargements
 
 <p align="center">
-<a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.0/Pomodoro-TDAH-1.0.0-arm64.dmg"><img src="docs/badges/macos.svg" alt="Télécharger pour macOS" height="54"></a>
-<a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.0/Pomodoro-TDAH-Setup-1.0.0.exe"><img src="docs/badges/windows.svg" alt="Télécharger pour Windows" height="54"></a>
 <a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.0/Pomodoro-TDAH-1.0.0.apk"><img src="docs/badges/android.svg" alt="Télécharger pour Android (APK)" height="54"></a>
 </p>
 
 Récupère la dernière version sur la [page des releases](https://github.com/maximejolivet/pomodoro-accessibility/releases/latest) :
 
-- **macOS (Apple Silicon)** : `Pomodoro-TDAH-1.0.0-arm64.dmg`
-- **Windows (64 bits)** : `Pomodoro-TDAH-Setup-1.0.0.exe`
 - **Android** : `Pomodoro-TDAH-1.0.0.apk`
-
-Les installeurs macOS et Windows ne sont pas encore signés par un certificat. macOS demande une
-confirmation au premier lancement (clic droit sur l'app, puis Ouvrir). Windows SmartScreen affiche
-un avertissement : clique sur *Informations complémentaires*, puis *Exécuter quand même*.
 
 ## Comment s'en servir
 
@@ -208,9 +194,8 @@ un avertissement : clique sur *Informations complémentaires*, puis *Exécuter q
 | ⚙︎ → **Modes**                | Choisir, créer, modifier ou supprimer un mode                                                             |
 | ⚙︎ → **Modes** → *Routines*   | Lancer une routine, en créer une, réordonner ses étapes                                                   |
 | ⚙︎ → **Modes** → ✎ → *Tours*  | Rejouer la suite d'étapes : huit tours pour un Tabata                                                     |
-| ⚙︎ → **Modes** → ✎ → *Rappel* | Régler l'heure et les jours où la routine vient se rappeler à toi                                         |
 | **Toucher** une étape        | Aller directement à cette étape de la routine ; ✕ pour quitter la routine                                 |
-| ⚙︎ → **Réglages**             | Mode sombre, sons, vibration, alerte visuelle, annonce vocale, +5 min, enchaînement, écran allumé, langue |
+| ⚙︎ → **Réglages**             | Mode sombre, sons, alerte visuelle, annonce vocale, +5 min, enchaînement, écran allumé, langue |
 
 <p align="center">
   <img src="docs/screenshot-routine.png" alt="Routine du matin en cours, avec la bande de ses quatre étapes" width="260">
@@ -223,12 +208,12 @@ un avertissement : clique sur *Informations complémentaires*, puis *Exécuter q
 
 Ils vont du plus discret au plus insistant à mesure que la fin approche.
 
-| Moment             | Son                                    | Vibration            |
-| ------------------ | -------------------------------------- | -------------------- |
-| **1ᵉʳ palier**     | 1 note douce et ronde                  | 1 impulsion longue   |
-| **2ᵉ palier**      | 2 notes montantes, un peu plus claires | 2 impulsions         |
-| **Dernier palier** | 3 notes rapides, façon « bip »         | 3 impulsions brèves  |
-| **0**              | Un carillon joué 3 fois                | 3 impulsions longues |
+| Moment             | Son                                    |
+| ------------------ | -------------------------------------- |
+| **1ᵉʳ palier**     | 1 note douce et ronde                  |
+| **2ᵉ palier**      | 2 notes montantes, un peu plus claires |
+| **Dernier palier** | 3 notes rapides, façon « bip »         |
+| **0**              | Un carillon joué 3 fois                |
 
 Les paliers tombent à 45, 30 et 15 min restantes sur une session de plus de 40 min. En dessous,
 ils se calculent sur la durée choisie - la moitié, le dernier quart, puis 1 min avant la fin -
@@ -243,10 +228,6 @@ suivent le volume **multimédia**, ceux des notifications (écran verrouillé, a
 suivent le volume **notifications**. Si les sons paraissent faibles pendant une session, c'est le
 multimédia qu'il faut monter - le système choisit lui-même le curseur, l'app n'y peut rien.
 
-La vibration suit le même rythme que le son : elle prévient sans rien montrer ni faire
-entendre - en réunion, en cours, en open space - et reste le seul canal d'alerte pour une
-personne sourde-aveugle. Elle demande un téléphone ou une tablette Android.
-
 ## Accessibilité
 
 L'application est pensée pour être utilisable par tout le monde :
@@ -259,8 +240,6 @@ L'application est pensée pour être utilisable par tout le monde :
   d'épilepsie photosensible (WCAG 2.3.1) - et elle se fige si l'appareil demande moins de mouvement.
 - 🗣️ **Sans regarder le cadran** : l'annonce vocale dit le temps restant aux paliers ou à chaque minute,
   avec la voix de l'appareil, hors ligne (⚙︎ → *Annonce vocale*).
-- 📳 **Sans voir ni entendre** : chaque palier a son motif de vibration, reconnaissable dans la main
-  (⚙︎ → *Vibration*).
 - 👁️ **Lisible pour tous** : contrastes soignés, mode sombre, couleurs toujours accompagnées d'un nom.
 - 🖼️ **Sans savoir lire** : chaque étape d'une routine porte un pictogramme avant son nom, et la
   bande montre ce qui est fait, ce qui se joue et ce qui vient après.
@@ -280,7 +259,7 @@ de la loi n° 2005-102.
 
 Ces acquis sont vérifiés à chaque modification : `npm run test:a11y` rejoue soixante-douze
 contrôles (axe-core sur toutes les vues, en clair, en sombre et en arabe ; réglage du cadran au
-clavier et aux boutons − / + ; annonce vocale, motifs de vibration et alerte visuelle vérifiés sur
+clavier et aux boutons − / + ; annonce vocale et alerte visuelle vérifiés sur
 un décompte simulé, paliers d'une session courte comprise ; cadran en secondes, décompte des
 trois dernières et enchaînement des tours ; tutoriel d'accueil au clavier, en arabe et sans
 fuite du focus ; enchaînement des étapes d'une routine, sa bande et son
@@ -307,7 +286,7 @@ et la CI les relance à chaque push.
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6)
 ![Web Audio API](https://img.shields.io/badge/Web_Audio_API-sons-f3a52b)
-![Capacitor plugins](https://img.shields.io/badge/Capacitor_plugins-Haptics_·_Notifications_·_Keep_Awake-119EFF?logo=capacitor&logoColor=white)
+![Capacitor plugins](https://img.shields.io/badge/Capacitor_plugins-Local_Notifications_·_App-119EFF?logo=capacitor&logoColor=white)
 ![OpenDyslexic](https://img.shields.io/badge/police-OpenDyslexic-8b6fd6)
 
 </div>
@@ -390,8 +369,6 @@ This concrete cue is especially helpful for people who are **ADHD, autistic or n
   duration, then a closing chime: you know a change of activity is coming.
 - 🌱 **Encourage autonomy**: you manage your own work or break time, with no adult or
   colleague needing to remind you.
-- ⏰ **No need to remember**: a routine can remind you of itself, at the time and on the days
-  you choose - not noticing that it is time is precisely the difficulty.
 - 🏠 **Every day**: homework, morning routines, screen time, Pomodoro work sessions, at home,
   in class or at the office.
 
@@ -429,7 +406,7 @@ disc replaces a calculation with an image.
 
 - **No judgment**: no punitive score.
 - **A gentle ending**: at 0, five more minutes can be added to finish without being rushed.
-- **The person stays in control**: sounds, vibration and the always-on screen can be turned off or adjusted.
+- **The person stays in control**: sounds and the always-on screen can be turned off or adjusted.
 - **A calm display**: no flashing, reduced animations if the device asks for it.
 
 ### In the workplace too
@@ -444,7 +421,7 @@ visual timer is a simple, discreet and free tool at that level.
   up and change topic without an abrupt cut.
 - 🤝 **Meetings and interviews**: keep a duration visible to everyone, which reassures and
   frames the exchange.
-- 🎧 **Office or remote work**: discreet vibration and notifications, sounds that can be
+- 🎧 **Office or remote work**: discreet notifications, sounds that can be
   turned off in an open space.
 - 🧰 **A simple accommodation**: to offer alongside other workplace adjustments, without
   singling anyone out, since the tool is useful to everyone.
@@ -472,8 +449,6 @@ visual timer is a simple, discreet and free tool at that level.
   "work 20 s, rest 10 s" × 8 is a Tabata
 - 🎨 **Workout mode** - a routine marked *workout* tints the whole page with the step's colour:
   red for work, green for rest
-- ⏰ **Routine reminder** - a time, some days: the notification arrives when it should and opens
-  the routine, ready to start
 - 🔁 **Automatic chaining** - work → break → work, with a long break every 4 cycles (can be
   turned off)
 
@@ -487,8 +462,6 @@ visual timer is a simple, discreet and free tool at that level.
   anyone who can't hear or muted the sound
 - 🗣️ **Spoken time** - the time left read out loud, at the milestones or every minute, to listen
   instead of looking (off by default)
-- 📳 **Coded vibration** - a different pattern per milestone: 1 pulse on the first, 2 on the
-  second, 3 short on the last, 3 long at the end (can be turned off)
 - 📲 **Notifications** - alerts even with a locked phone or the app in the background, with the
   same sounds as the app
 - 🧪 **Notification test** - a button schedules a notification five seconds out: time enough to
@@ -519,20 +492,12 @@ when you come back, everything is up to date.
 ## Download
 
 <p align="center">
-<a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.0/Pomodoro-TDAH-1.0.0-arm64.dmg"><img src="docs/badges/macos.svg" alt="Download for macOS" height="54"></a>
-<a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.0/Pomodoro-TDAH-Setup-1.0.0.exe"><img src="docs/badges/windows.svg" alt="Download for Windows" height="54"></a>
 <a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.0/Pomodoro-TDAH-1.0.0.apk"><img src="docs/badges/android.svg" alt="Download for Android (APK)" height="54"></a>
 </p>
 
 Get the latest version from the [Releases page](https://github.com/maximejolivet/pomodoro-accessibility/releases/latest):
 
-- **macOS (Apple Silicon)**: `Pomodoro-TDAH-1.0.0-arm64.dmg`
-- **Windows (64-bit)**: `Pomodoro-TDAH-Setup-1.0.0.exe`
 - **Android**: `Pomodoro-TDAH-1.0.0.apk`
-
-The macOS and Windows installers are not signed by a certificate yet. macOS asks you to confirm
-the first opening (Control-click the app, then Open). Windows SmartScreen shows a warning: click
-*More info*, then *Run anyway*.
 
 ## How to use it
 
@@ -545,9 +510,8 @@ the first opening (Control-click the app, then Open). Windows SmartScreen shows 
 | ⚙︎ → **Modes**                  | Choose, create, edit or delete a mode                                                          |
 | ⚙︎ → **Modes** → *Routines*     | Start a routine, create one, reorder its steps                                                 |
 | ⚙︎ → **Modes** → ✎ → *Rounds*   | Replay the steps: eight rounds for a Tabata                                                    |
-| ⚙︎ → **Modes** → ✎ → *Reminder* | Set the time and the days when the routine comes to remind you                                 |
 | **Tap** a step                 | Jump straight to that step of the routine; ✕ leaves the routine                                |
-| ⚙︎ → **Settings**               | Dark mode, sounds, vibration, visual alert, spoken time, +5 min, chaining, screen on, language |
+| ⚙︎ → **Settings**               | Dark mode, sounds, visual alert, spoken time, +5 min, chaining, screen on, language |
 
 <p align="center">
   <img src="docs/screenshot-routine.png" alt="The morning routine loaded, with the strip of its four steps" width="260">
@@ -560,12 +524,12 @@ the first opening (Control-click the app, then Open). Windows SmartScreen shows 
 
 They go from the gentlest to the most insistent as the end approaches.
 
-| Moment             | Sound                          | Vibration      |
-| ------------------ | ------------------------------ | -------------- |
-| **1st milestone**  | 1 soft, round note             | 1 long pulse   |
-| **2nd milestone**  | 2 rising notes, a bit brighter | 2 pulses       |
-| **Last milestone** | 3 quick notes, "beep" style    | 3 short pulses |
-| **0**              | A chime played 3 times         | 3 long pulses  |
+| Moment             | Sound                          |
+| ------------------ | ------------------------------ |
+| **1st milestone**  | 1 soft, round note             |
+| **2nd milestone**  | 2 rising notes, a bit brighter |
+| **Last milestone** | 3 quick notes, "beep" style    |
+| **0**              | A chime played 3 times         |
 
 Milestones land at 45, 30 and 15 min left on a session longer than 40 min. Below that they are
 worked out from the chosen duration - halfway, the last quarter, then 1 min before the end -
@@ -579,10 +543,6 @@ next is the pattern and the timbre, not the level. A quiet first milestone would
 **notification** volume. If the sounds seem weak during a session, media is the one to turn up -
 the system picks the slider, not the app.
 
-The vibration follows the same rhythm as the sound: it warns you without showing or playing
-anything - in a meeting, in class, in an open space - and it is the only alert channel left for
-a deafblind person. It needs an Android phone or tablet.
-
 ## Accessibility
 
 The app is designed to be usable by everyone:
@@ -595,8 +555,6 @@ The app is designed to be usable by everyone:
   and it holds still if your device asks for less motion.
 - 🗣️ **Without looking at the dial**: spoken time reads the minutes left at the milestones or every
   minute, with the device voice, offline (⚙︎ → *Spoken time*).
-- 📳 **Without seeing or hearing**: every milestone has its own vibration pattern, recognizable in
-  your hand (⚙︎ → *Vibration*).
 - 👁️ **Readable for all**: careful contrast, dark mode, colors always paired with a name.
 - 🖼️ **Without reading**: every step of a routine carries a picture before its name, and the strip
   shows what is done, what is playing and what comes next.
@@ -615,7 +573,7 @@ voluntarily - the app falls outside the scope of article 47 of French law no. 20
 
 These guarantees are checked on every change: `npm run test:a11y` replays seventy-two checks
 (axe-core on every view, in light, dark and Arabic; control of the dial by keyboard and by the
-− / + buttons; spoken time, vibration patterns and the visual alert checked against a simulated
+− / + buttons; spoken time and the visual alert checked against a simulated
 countdown, a short session's milestones included; the dial in seconds, the last three seconds
 counted down and rounds chaining; the welcome tutorial by keyboard, in Arabic and with no
 focus escape; the chaining of a routine's steps, its strip and its editor; target
@@ -641,7 +599,7 @@ sizes; the modal focus trap; no horizontal scrolling at 320 px), and CI runs the
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6)
 ![Web Audio API](https://img.shields.io/badge/Web_Audio_API-sounds-f3a52b)
-![Capacitor plugins](https://img.shields.io/badge/Capacitor_plugins-Haptics_·_Notifications_·_Keep_Awake-119EFF?logo=capacitor&logoColor=white)
+![Capacitor plugins](https://img.shields.io/badge/Capacitor_plugins-Local_Notifications_·_App-119EFF?logo=capacitor&logoColor=white)
 ![OpenDyslexic](https://img.shields.io/badge/font-OpenDyslexic-8b6fd6)
 
 </div>

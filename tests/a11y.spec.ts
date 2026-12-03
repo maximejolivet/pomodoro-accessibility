@@ -25,7 +25,7 @@ async function setMinutes(page: Page, minutes: number) {
 
 /**
  * Charge l'entraînement d'origine de l'app, recréé ici : l'app n'en livre plus. 20 s
- * d'effort, 10 s de repos, huit tours. `workout` le fait passer la page en sport.
+ * d'effort, 10 s de repos, six tours. `workout` le fait passer la page en sport.
  */
 async function armTabata(page: Page, workout = true) {
   await page.addInitScript(on => {
@@ -34,7 +34,7 @@ async function armTabata(page: Page, workout = true) {
       id: 'tabata',
       name: 'Tabata',
       icon: '💪',
-      rounds: 8,
+      rounds: 6,
       workout: on,
       steps: [
         { id: 'tabata-work', name: 'Effort', icon: '🏃', seconds: 20, color: '#d63f4f', kind: 'focus' },
@@ -108,13 +108,13 @@ test.describe('axe-core', () => {
     expect(await violations(page)).toEqual([]);
   });
 
-  test('page accessibilité, et en arabe (RTL)', async ({ page }) => {
+  test('page accessibilité, et en arabe (même sens de lecture)', async ({ page }) => {
     await page.goto('/accessibility');
     await ready(page);
     expect(await violations(page)).toEqual([]);
     await page.evaluate(() => localStorage.setItem('pomodoro-tdah.lang', 'ar'));
     await page.reload();
-    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
     await ready(page);
     expect(await violations(page)).toEqual([]);
   });
@@ -501,7 +501,7 @@ test.describe('routines', () => {
     ]
   };
 
-  async function seed(page: Page, spoken = false, reminder?: { hour: number; minute: number; days: number[] }) {
+  async function seed(page: Page, spoken = false) {
     await page.addInitScript(
       ([routine, capture]) => {
         localStorage.setItem('pomodoro-tdah.lang', 'fr');
@@ -515,7 +515,7 @@ test.describe('routines', () => {
           };
         }
       },
-      [JSON.stringify([{ ...ROUTINE, reminder }]), spoken] as const
+      [JSON.stringify([ROUTINE]), spoken] as const
     );
   }
 
@@ -638,79 +638,6 @@ test.describe('routines', () => {
     }
   });
 
-  test('le rappel se règle au clavier, et part avec la routine', async ({ page }) => {
-    await seed(page);
-    await page.goto('/');
-    await ready(page);
-    await openSheet(page);
-    await page.getByRole('button', { name: 'Modifier la routine Matin' }).click();
-
-    const reminder = page.getByRole('switch', { name: /Rappel/ });
-    await expect(reminder).not.toBeChecked();
-    await reminder.focus();
-    await page.keyboard.press(' ');
-    await expect(reminder).toBeChecked();
-
-    // Allumer coche la semaine entière : un rappel sans jour ne partirait jamais
-    const days = page.getByRole('group', { name: 'Jours' }).getByRole('button');
-    await expect(days).toHaveCount(7);
-    for (const day of await days.all()) await expect(day).toHaveAttribute('aria-pressed', 'true');
-
-    // « L » et « M » ne se distinguent pas à l'oreille : chaque jour porte son nom (WCAG 1.3.1)
-    await expect(days.first()).toHaveAccessibleName('lundi');
-    await expect(days.last()).toHaveAccessibleName('dimanche');
-
-    // Et les cibles restent atteignables (WCAG 2.5.8)
-    for (const target of [days.first(), page.locator('input[type="time"]')]) {
-      const box = await target.boundingBox();
-      expect(box!.height).toBeGreaterThanOrEqual(44);
-    }
-
-    // Le week-end décoché, le rappel ne part que les jours d'école
-    await days.nth(5).click();
-    await days.nth(6).click();
-    await expect(days.nth(5)).toHaveAttribute('aria-pressed', 'false');
-    await page.getByRole('button', { name: 'Enregistrer' }).click();
-
-    const saved = await page.evaluate(() =>
-      JSON.parse(localStorage.getItem('pomodoro-tdah.routines') ?? '[]')
-    );
-    expect(saved[0].reminder).toEqual({ hour: 8, minute: 0, days: [1, 2, 3, 4, 5] });
-  });
-
-  test('un rappel éteint ne laisse rien derrière lui', async ({ page }) => {
-    await seed(page, false, { hour: 7, minute: 30, days: [1, 2, 3, 4, 5] });
-    await page.goto('/');
-    await ready(page);
-    await openSheet(page);
-
-    await page.getByRole('button', { name: 'Modifier la routine Matin' }).click();
-    await expect(page.getByRole('switch', { name: /Rappel/ })).toBeChecked();
-    await page.getByRole('switch', { name: /Rappel/ }).click();
-    await expect(page.getByRole('group', { name: 'Jours' })).toHaveCount(0);
-    await page.getByRole('button', { name: 'Enregistrer' }).click();
-
-    const saved = await page.evaluate(() =>
-      JSON.parse(localStorage.getItem('pomodoro-tdah.routines') ?? '[]')
-    );
-    expect(saved[0].reminder).toBeUndefined();
-  });
-
-  test('la carte dit son rappel, et pas seulement en pastille', async ({ page }) => {
-    await seed(page, false, { hour: 7, minute: 30, days: [1, 2, 3, 4, 5] });
-    await page.goto('/');
-    await ready(page);
-    await openSheet(page);
-
-    // L'`aria-label` remplace tout le contenu du bouton : sans lui, ⏰ 07:30 ne serait vu
-    // que des voyants (WCAG 1.1.1)
-    await expect(page.getByRole('button', { name: /Lancer Matin/ })).toHaveAccessibleName(
-      'Lancer Matin, rappel à 07:30'
-    );
-    // Le pictogramme de cloche est un SVG : c'est l'heure, en texte, qui se lit
-    await expect(page.locator('.routine-bell')).toContainText('07:30');
-  });
-
   test('l’éditeur de routine se tient, étape dépliée comprise', async ({ page }) => {
     await page.setViewportSize(WIDE);
     await seed(page);
@@ -728,10 +655,6 @@ test.describe('routines', () => {
     await step.click();
     await expect(step).toHaveAttribute('aria-expanded', 'true');
     expect(await violations(page), 'étape dépliée').toEqual([]);
-
-    await page.getByRole('switch', { name: /Rappel/ }).click();
-    await expect(page.getByRole('group', { name: 'Jours' })).toBeVisible();
-    expect(await violations(page), 'rappel allumé').toEqual([]);
 
     // Réordonner, puis enregistrer : le détail suit aussitôt
     await page.getByRole('button', { name: 'Descendre Habillage' }).click();
@@ -968,17 +891,17 @@ test.describe('secondes et tours', () => {
     // « Une seule fois » plutôt que « 1 fois » : le nombre nu ne dirait pas de quoi il parle
     await page.keyboard.press('Home');
     await expect(rounds).toHaveAttribute('aria-valuetext', 'Une seule fois');
-    for (let i = 0; i < 7; i++) await page.keyboard.press('ArrowRight');
-    await expect(rounds).toHaveAttribute('aria-valuetext', '8 fois');
+    for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight');
+    await expect(rounds).toHaveAttribute('aria-valuetext', '6 fois');
     expect(await violations(page)).toEqual([]);
 
     await page.getByRole('button', { name: 'Enregistrer' }).click();
     const saved = await page.evaluate(() =>
       JSON.parse(localStorage.getItem('pomodoro-tdah.routines') ?? '[]')
     );
-    expect(saved[0].rounds).toBe(8);
+    expect(saved[0].rounds).toBe(6);
     // La carte annonce le temps total, tours compris, et le nombre de tours
-    await expect(page.getByRole('button', { name: /Lancer Tabata/ })).toContainText('×8');
+    await expect(page.getByRole('button', { name: /Lancer Tabata/ })).toContainText('×6');
   });
 
   test('la routine rejoue ses étapes, et dit à quel tour elle en est', async ({ page }) => {

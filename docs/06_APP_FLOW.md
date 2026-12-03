@@ -3,7 +3,7 @@
 ## Points d'entrée
 
 - **Web** : `/` (le minuteur) et `/accessibility` (la page d'accessibilité), chargées à la demande.
-- **Application Android** : l'icône de l'app ouvre le minuteur ; une notification de rappel de routine ouvre l'app ; le widget Android ouvre l'app sans rien démarrer.
+- **Application Android** : l'icône de l'app ouvre le minuteur ; le widget Android ouvre l'app sans rien démarrer.
 - **Première ouverture** : le tutoriel de bienvenue s'affiche avant le minuteur.
 
 ## Liste des écrans
@@ -31,7 +31,7 @@ suivant. Au lancement d'après, le minuteur est là tout de suite.
 3. Appui sur le cadran ou sur ▶ : le décompte démarre, l'écran reste allumé si l'option est active.
 4. Paliers - 45 / 30 / 15 min restantes au-delà de 40 min, sinon la moitié, le dernier quart et
    1 min : un son, et une notification si l'application est en arrière-plan.
-5. À 0 : carillon, motif de vibration de fin ; prolongation de 5 min si l'option est active, sinon fin.
+5. À 0 : carillon ; prolongation de 5 min si l'option est active, sinon fin.
 6. La session est enregistrée si elle a duré au moins 60 s .
 
 ### Enchaînement automatique
@@ -54,14 +54,6 @@ l'étape teinte tout l'écran - rouge à l'effort, vert au repos - et le chrono 
 sur ▶ : le décompte part. À 0, le carillon sonne, « Place à : Petit-déjeuner » est annoncé et
 l'étape suivante démarre seule. Une étape déjà faite se retrouve d'un appui sur sa vignette.
 À la fin de la dernière, toutes les vignettes sont cochées et « Routine terminée » est dit.
-
-### Rappel d'une routine
-
-⚙︎ → Modes → *Routines* → crayon → *Rappel* : l'interrupteur allumé propose 8 h 00 et la
-semaine entière ; l'heure se règle, les jours se décochent. Enregistrer. À 7 h 30 le lundi,
-une notification « C'est l'heure : 🌅 Routine du matin - 4 étapes · 33 min » arrive, même
-application fermée. L'appui ouvre l'application avec la routine armée sur le cadran : il reste
-à appuyer sur ▶.
 
 ### Création d'un mode
 
@@ -145,7 +137,7 @@ obligation serait faux.
 ## Entry points
 
 - **Web**: `/` (the timer) and `/accessibility` (the accessibility page), loaded on demand.
-- **Android app**: the app icon opens the timer; a routine reminder notification opens the app; the Android widget opens the app without starting anything.
+- **Android app**: the app icon opens the timer; the Android widget opens the app without starting anything.
 - **First launch**: the welcome tutorial shows before the timer.
 
 ## Screen list
@@ -172,7 +164,7 @@ there straight away.
 3. Tap the dial or ▶: the countdown starts, the screen stays on if the option is active.
 4. Milestones - 45 / 30 / 15 min remaining above 40 min, otherwise the half, the last quarter and 1 min:
    a sound, and a notification if the application is in the background.
-5. At 0: chime, end vibration pattern; 5-min extension if the option is active, otherwise the end.
+5. At 0: chime; 5-min extension if the option is active, otherwise the end.
 6. The session is recorded if it lasted at least 60 s.
 
 ### Automatic chaining
@@ -194,13 +186,6 @@ enlarged.
 on the dial, and the strip shows the four steps. Tap ▶: the countdown starts. At 0, the chime sounds, "Next up:
 Breakfast" is announced and the next step starts on its own. A step already done is revisited with one tap on its
 tile. At the end of the last one, all tiles are ticked and "Routine finished" is announced.
-
-### Routine reminder
-
-⚙︎ → Modes → *Routines* → pencil → *Reminder*: the switch on offers 8:00 am and the whole week; the time is set,
-the days are unticked. Save. At 7:30 on Monday, a notification "Time for: 🌅 Morning routine - 4 steps · 33 min"
-arrives, even with the application closed. Tapping opens the application with the routine armed on the dial: you
-still need to press ▶.
 
 ### Creating a mode
 

@@ -6,7 +6,7 @@
 | ----------- | -------------------------------------------------------------------------------------------------- |
 | Navigateurs | Navigateurs modernes supportant Web Audio et les propriétés logiques CSS                           |
 | Android     | Notifications à canaux ; la permission d'alarme exacte peut être nécessaire à partir d'Android 12  |
-| macOS, Windows | Application Electron : DMG macOS (Apple Silicon) et installeur Windows x64 |
+| macOS, Windows | Application Electron (lancement local, non distribuée) |
 | Écrans      | Conception mobile d'abord ; thème clair et sombre ; sens d'écriture gauche→droite et droite→gauche |
 
 ## Technologies
@@ -18,13 +18,13 @@
 | Flux asynchrones      | RxJS                          | 7.8                            | Ticks du décompte                                             |
 | Styles                | Tailwind CSS + PostCSS        | 4 / 8                          | Utilitaires, jetons de thème                                  |
 | Natif                 | Capacitor                     | 8                              | Pont web ↔ Android                                      |
-| Bureau                | Electron, electron-builder    | 44 / 26                        | Application macOS et Windows |
+| Bureau                | Electron                      | 44 / 26                        | Application macOS et Windows |
 | Widget Android        | Java, `AppWidgetProvider`     | Android 7+ (API 24)            | Widget d'écran d'accueil                                      |
 | Tests unitaires       | Karma + Jasmine               | 6 / 7                          | Outillage en place, **aucune spécification écrite à ce jour** |
 | Tests d'accessibilité | Playwright + axe-core         | 1.63 / 4.13                    | Non-régression RGAA / WCAG                                    |
 | Exécution             | Node.js                       | ^24.15.0 (`engines`, `.nvmrc`) | Outillage et scripts                                          |
 
-Plugins Capacitor : `@capacitor/app`, `@capacitor/local-notifications`, `@capacitor/haptics`, plus les plugins locaux Android `WidgetBridge` et `LiveStatus`.
+Plugins Capacitor : `@capacitor/app`, `@capacitor/local-notifications`, plus les plugins locaux Android `WidgetBridge` et `LiveStatus`.
 
 ## Intégration native
 
@@ -49,7 +49,7 @@ par nom résolu à la lecture.
 | ----------------------------------------------------- | ------------------------------------------------------------------------ |
 | Le **contenu** d'un WAV (niveau, timbre, motif)       | Non - réinstaller l'APK suffit, l'URI désigne toujours la même ressource |
 | Le **nom** d'un fichier, ou le son associé à un canal | Oui                                                                      |
-| L'**importance** ou la vibration d'un canal           | Oui                                                                      |
+| L'**importance** d'un canal           | Oui                                                                      |
 | Un canal créé alors que la ressource `raw` manquait   | Oui - il est muet à vie                                                  |
 
 **Deux flux audio, deux volumes.** Le canal est créé avec `USAGE_NOTIFICATION` et
@@ -62,50 +62,11 @@ ni l'autre. C'est la première chose à écarter devant un rapport de son trop f
 Les alertes (paliers, fin, fin de prolongation, fin de la session enchaînée) sont programmées au
 passage en arrière-plan et annulées au retour. Pendant une routine, c'est l'étape suivante qui
 nomme la notification de fin (« Place à : Petit-déjeuner »), et aucune prolongation n'est
-programmée (RG-17). Sur Android 12+, les alarmes exactes peuvent
-requérir `SCHEDULE_EXACT_ALARM` dans `AndroidManifest.xml`. Aucun effet dans le navigateur.
+programmée (RG-17). Aucun effet dans le navigateur.
 
-**Trois durées de vie cohabitent**, et la distinction est vitale :
-
-|                   | Alertes de session                | Rappels de routine          | Notification de test |
-| ----------------- | --------------------------------- | --------------------------- | -------------------- |
-| **Ids**           | < 1000 (`REMINDER_ID_BASE`)       | ≥ 1000                      | 2000 (`TEST_ID`)     |
-| **Programmation** | au passage en arrière-plan        | à chaque changement         | à la demande         |
-| **Annulation**    | toutes, au retour au premier plan | jamais, sauf en bloc        | jamais               |
-| **Forme**         | `schedule.at`, ponctuelle         | `schedule.on`, hebdomadaire | `schedule.at`, à 5 s |
-
-- **Programmation** - les rappels sont réécrits à chaque changement de routine, de langue ou du
-  réglage *Son* ; la notification de test part depuis les réglages.
-- **Annulation** - ni le retour au premier plan, ni la réécriture des rappels n'atteignent la
-  notification de test (RG-30). Les rappels ne sont annulés que par une reprogrammation en bloc.
-- **Forme** - `schedule.on` fonctionne façon cron (un jour, une heure) ; le test part à
-  `TEST_DELAY_SECONDS` (5 s).
-
-`cancelPending()` filtre donc sur cette borne : sans ce filtre, le premier retour au premier plan
-effacerait tous les rappels (RG-22). Les jours sont convertis d'ISO 8601 vers la numérotation de
-Capacitor, qui compte à partir du dimanche. Android replace les rappels après un redémarrage
-(`LocalNotificationRestoreReceiver`).
-
-L'appui sur un rappel est reçu par `localNotificationActionPerformed` : `extra.routineId` remonte
-jusqu'à `SessionService`, qui **arme** la routine sans la démarrer (RG-21).
-
-### Notification de test et alarmes exactes
-
-Autorisation, canal, son, affichage écran verrouillé : la chaîne ne se vérifie pas autrement
-qu'en la parcourant. `sendTest()` programme donc une notification à cinq secondes - le délai
-est le test lui-même, il laisse le temps de verrouiller l'écran. Le résultat rendu à l'appelant
-(`TestResult`) distingue ce qui s'est passé : `scheduled`, `inexact` (programmée, mais l'appareil
-ne garantit pas l'heure), `denied`, `unsupported` (navigateur : `Capacitor.isNativePlatform()`
-est faux, il n'y a rien à tester) et `failed`. L'onglet *Réglages* affiche cette issue dans une
-région `aria-live="polite"`, à côté du bouton.
-
-`openExactAlarmSettings()` ouvre l'écran système « Alarmes et rappels » via
-`changeExactNotificationSetting()`. Android seulement : avant Android 12 la permission n'existe
-pas et le plugin répond « accordé » sans rien ouvrir, ailleurs l'appel lèverait - d'où
-`unsupported`, qui ne ment pas sur la raison. À savoir : passer d'accordé à refusé depuis cet
-écran fait **redémarrer l'application** et efface les alarmes exactes déjà programmées ; c'est
-le système qui l'impose. Au retour, le test reste à refaire : c'est lui qui juge, pas la
-permission.
+Les alertes de session ont une seule durée de vie : programmées au passage en arrière-plan,
+annulées au retour au premier plan. Elles sont ponctuelles (`schedule.at`) et portent l'identifiant
+des alertes ; `cancelPending()` ne touche que celles-là.
 
 ### Décompte permanent hors de l'app
 
@@ -118,7 +79,7 @@ même moment. Elle n'agit que sur Android.
 | Forme           | Notification permanente (`LiveStatusPlugin.java`, id 3000)  |
 | Secondes        | `setUsesChronometer` + `setChronometerCountDown` (API 24)   |
 | Cadran          | absent : une notification n'a pas d'image vivante           |
-| Canal / réglage | canal `ongoing_v1`, importance basse, sans son ni vibration |
+| Canal / réglage | canal `ongoing_v1`, importance basse, sans son |
 
 **Elle informe, elle n'alerte pas** : sans cela, le décompte permanent couvrirait les paliers,
 qui eux doivent s'entendre. D'où un canal muet et `setOnlyAlertOnce(true)`, qui empêche chaque
@@ -172,10 +133,9 @@ Icônes et écrans de lancement des deux plateformes sont générés par `make i
 L'application tourne aussi sur macOS et Windows, dans une fenêtre Electron (`electron/`) qui charge le build web (`dist/pomodoro-tdah/browser`).
 
 - **Fenêtre** : 1100 × 800 par défaut, 360 × 600 au minimum. `contextIsolation` est actif et `nodeIntegration` coupé ; les liens externes s'ouvrent dans le navigateur par défaut.
-- **Passerelle** : `electron/preload.js` n'expose à la page que `window.electronAPI` : la plateforme et les fonctions de notification (programmer, tout annuler, rappels, test, clic en attente, changement d'état).
+- **Passerelle** : `electron/preload.js` n'expose à la page que `window.electronAPI` : la plateforme et les fonctions de notification (programmer, tout annuler, changement d'état).
 - **État de l'application** : la fenêtre est « en arrière-plan » quand elle perd le focus, est réduite ou cachée. Les alertes de session prennent alors le relais, comme avec Capacitor.
-- **Notifications** (`electron/notifications.js`) : échéances vérifiées une fois par seconde ; sons système macOS `Glass` (fin de session) et `Ping` (paliers) ; rappels hebdomadaires de routine ; notification de test au bout de cinq secondes ; un clic sur un rappel ramène la fenêtre au premier plan et prévient la page.
-- **Livraison** : `electron-builder` produit un DMG macOS (Apple Silicon) et un installeur Windows NSIS x64 dans `release/`. Les installeurs ne sont pas signés : macOS demande une confirmation au premier lancement, Windows SmartScreen avertit.
+- **Notifications** (`electron/notifications.js`) : échéances vérifiées une fois par seconde ; sons système macOS `Glass` (fin de session) et `Ping` (paliers) ; un clic sur une notification ramène la fenêtre au premier plan.
 
 ## Guide du build mobile
 
@@ -187,24 +147,10 @@ make open-android # build + sync + Android Studio
 
 ### Notifications : mise en place, sons et canaux
 
-L'autorisation est demandée au premier démarrage du minuteur, et au premier rappel réglé.
+L'autorisation est demandée au premier démarrage du minuteur.
 Les alertes (paliers, fin, fin de prolongation, fin de la session enchaînée) sont programmées
 quand l'app passe en arrière-plan et annulées au retour, là où les sons de l'app prennent le
 relais.
-
-#### Rappels de routine
-
-Une routine peut porter une heure et des jours (⚙︎ → Modes → *Routines* → crayon → *Rappel*).
-Ils suivent une autre vie que les alertes de session :
-
-- ils se programment en `schedule.on` (façon cron : un jour, une heure), donc se répètent
-  chaque semaine sans que l'app ait à s'exécuter ;
-- leurs identifiants partent de 1000, ce qui les met **hors de portée** de l'annulation faite
-  à chaque retour au premier plan - sans cela, ouvrir l'app une fois effacerait les rappels ;
-- Android les replace après un redémarrage de l'appareil ;
-- l'appui ouvre l'app avec la routine armée sur le cadran : rien ne démarre tout seul.
-
-Ils empruntent le carillon de fin, faute de son propre à ce jour.
 
 #### Sons des notifications
 
@@ -243,18 +189,6 @@ Ce qui est figé est l'URI, `android.resource://<package>/raw/<nom>` - un renvoi
 résolu à la lecture. **Remplacer le contenu d'un WAV ne demande donc aucun bump** : il suffit de
 réinstaller l'APK. Ce qui en demande un, c'est renommer un fichier, changer le son associé à un
 canal, ou toucher à son importance.
-
-#### Alarmes exactes et test d'une notification
-
-Sur Android 12+, les alarmes exactes peuvent nécessiter la permission
-`SCHEDULE_EXACT_ALARM` dans `AndroidManifest.xml`. L'app n'attend pas la fin d'une session pour
-le dire : ⚙︎ → *Réglages* → **Tester une notification** en programme une à cinq secondes - le
-temps de verrouiller l'écran - et nomme ce qui manque le cas échéant (autorisation refusée,
-alarme exacte absente). Le lien **Autoriser les alarmes exactes** ouvre l'écran système
-« Alarmes et rappels » ; dans le navigateur, il annonce que cet écran n'existe pas.
-
-⚠️ Passer d'accordé à refusé depuis cet écran fait **redémarrer l'application** et efface les
-alarmes exactes déjà programmées : c'est le système Android qui l'impose, pas l'app.
 
 ### Icônes et écrans de lancement
 
@@ -309,7 +243,6 @@ Lancer `make` seul affiche l'aide.
 | `make android`           | Ajoute la plateforme native (une seule fois)                                       |
 | `make open-android` | Sync puis ouvre Android Studio                                             |
 | `make electron-dev`                   | Build puis lance l'app Electron (macOS)                                            |
-| `make electron-dmg` / `electron-win`  | Génère le DMG macOS / l'installeur Windows x64 dans `release/`                     |
 | `make clean`                          | Supprime `dist/`, `www/`, `release/` et le cache Angular                                       |
 
 La première exécution de `make test-a11y` demande le navigateur de test :
@@ -364,7 +297,7 @@ maintenue.
 - Signalement d'une vulnérabilité : **pas d'issue publique** ; utiliser le signalement privé
   GitHub (onglet *Security* → *Report a vulnerability*). Voir `SECURITY.md`.
 - Seule la dernière version de `main` reçoit des correctifs.
-- Côté natif : permissions limitées aux notifications locales, à l'haptique, au maintien d'écran
+- Côté natif : permissions limitées aux notifications locales, au maintien d'écran
   et à l'écriture des sons dans le conteneur de l'application.
 
 ## Performance et robustesse
@@ -377,7 +310,7 @@ maintenue.
 | ENF-PER-4 | Une session en cours survit à la navigation entre les deux pages.                                 |
 | ENF-PER-5 | Un service indisponible ne bloque jamais l'application.                                           |
 
-**ENF-PER-5** - stockage, notifications, haptique ou maintien d'écran.
+**ENF-PER-5** - stockage, notifications ou maintien d'écran.
 
 ## Décisions techniques clés et compromis
 
@@ -423,7 +356,7 @@ alternative et améliorée) où les symboles sont déjà ceux de la personne.
 | -------- | --------------------------------------------------------------------------------------------- |
 | Browsers | Modern browsers supporting Web Audio and CSS logical properties                               |
 | Android  | Channel-based notifications; the exact alarm permission may be required from Android 12       |
-| macOS, Windows | Electron app: macOS DMG (Apple Silicon) and Windows x64 installer |
+| macOS, Windows | Electron app (local run, not distributed) |
 | Screens  | Mobile-first design; light and dark themes; left-to-right and right-to-left writing direction |
 
 ## Technologies
@@ -435,13 +368,13 @@ alternative et améliorée) où les symboles sont déjà ceux de la personne.
 | Asynchronous streams | RxJS                          | 7.8                            | Countdown ticks                                        |
 | Styles               | Tailwind CSS + PostCSS        | 4 / 8                          | Utilities, theme tokens                                |
 | Native               | Capacitor                     | 8                              | Web ↔ Android bridge                             |
-| Desktop              | Electron, electron-builder    | 44 / 26                        | macOS and Windows app |
+| Desktop              | Electron                      | 44 / 26                        | macOS and Windows app |
 | Android widget       | Java, `AppWidgetProvider`     | Android 7+ (API 24)            | Home screen widget                                     |
 | Unit tests           | Karma + Jasmine               | 6 / 7                          | Tooling in place, **no specification written to date** |
 | Accessibility tests  | Playwright + axe-core         | 1.63 / 4.13                    | RGAA / WCAG regression testing                         |
 | Runtime              | Node.js                       | ^24.15.0 (`engines`, `.nvmrc`) | Tooling and scripts                                    |
 
-Capacitor plugins: `@capacitor/app`, `@capacitor/local-notifications`, `@capacitor/haptics`, plus the local Android plugins `WidgetBridge` and `LiveStatus`.
+Capacitor plugins: `@capacitor/app`, `@capacitor/local-notifications`, plus the local Android plugins `WidgetBridge` and `LiveStatus`.
 
 ## Native integration
 
@@ -465,7 +398,7 @@ playback.
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | The **content** of a WAV file (level, timbre, pattern)     | No - reinstalling the APK is enough, the URI still designates the same resource |
 | The **name** of a file, or the sound attached to a channel | Yes                                                                             |
-| The **importance** or the vibration of a channel           | Yes                                                                             |
+| The **importance** of a channel           | Yes                                                                             |
 | A channel created while the `raw` resource was missing     | Yes - it is silent for ever                                                     |
 
 **Two audio streams, two volumes.** The channel is created with `USAGE_NOTIFICATION` and
@@ -476,45 +409,11 @@ quiet - the second being the level of the patterns themselves (see "Sounds" in t
 
 The alerts (milestones, end, end of extension, end of the chained session) are scheduled when the app goes to the
 background and cancelled on return. During a routine, it is the next step that names the end notification ("Next up:
-Breakfast"), and no extension is scheduled (RG-17). On Android 12+, exact alarms may require `SCHEDULE_EXACT_ALARM`
-in `AndroidManifest.xml`. No effect in the browser.
+Breakfast"), and no extension is scheduled (RG-17). No effect in the browser.
 
-**Three lifetimes coexist**, and the distinction is vital:
-
-|                  | Session alerts                           | Routine reminders     | Test notification        |
-| ---------------- | ---------------------------------------- | --------------------- | ------------------------ |
-| **Ids**          | < 1000 (`REMINDER_ID_BASE`)              | ≥ 1000                | 2000 (`TEST_ID`)         |
-| **Scheduling**   | on going to the background               | on every change       | on demand                |
-| **Cancellation** | all of them, on return to the foreground | never, except in bulk | never                    |
-| **Form**         | `schedule.at`, one-off                   | `schedule.on`, weekly | `schedule.at`, after 5 s |
-
-- **Scheduling** - the reminders are rewritten on every change to a routine, the language or the *Sound* setting;
-  the test notification is sent from the settings.
-- **Cancellation** - neither the return to the foreground nor the rewriting of the reminders reaches the test
-  notification (RG-30). The reminders are cancelled only by a bulk rescheduling.
-- **Form** - `schedule.on` works like cron (a day, an hour); the test fires at `TEST_DELAY_SECONDS` (5 s).
-
-`cancelPending()> therefore filters on this boundary: without that filter, the first return to the foreground would
-erase every reminder (RG-22). The days are converted from ISO 8601 to Capacitor's numbering, which counts from Sunday.
-Android reschedules the reminders after a restart (`LocalNotificationRestoreReceiver`).
-
-A tap on a reminder is received by `localNotificationActionPerformed`: `extra.routineId` goes up to `SessionService`,
-which **arms** the routine without starting it (RG-21).
-
-### Test notification and exact alarms
-
-Authorisation, channel, sound, display on the locked screen: the chain can only be verified by walking through it.
-`sendTest()` therefore schedules a notification five seconds ahead - the delay is the test itself, it leaves time to
-lock the screen. The result returned to the caller (`TestResult`) distinguishes what happened: `scheduled`, `inexact`
-(scheduled, but the device does not guarantee the time), `denied`, `unsupported` (browser: `Capacitor.isNativePlatform()`
-is false, there is nothing to test) and `failed`. The *Settings* tab shows this outcome in an
-`aria-live="polite"` region, next to the button.
-
-`openExactAlarmSettings()` opens the system screen "Alarms & reminders" through `changeExactNotificationSetting()`.
-Android only: before Android 12 the permission does not exist and the plugin answers "granted" without opening anything,
-elsewhere the call would throw - hence `unsupported`, which does not lie about the reason. Note that switching from granted
-to refused on this screen **restarts the application** and erases the exact alarms already scheduled; this is imposed by
-the system. On return, the test must be run again: it is the test that judges, not the permission.
+Session alerts have a single lifetime: scheduled when the app goes to the background, cancelled on return to
+the foreground. They are one-off (`schedule.at`) and carry the session-alert identifiers; `cancelPending()` only
+touches those.
 
 ### Persistent countdown outside the app
 
@@ -526,7 +425,7 @@ The widget waits for you to look at it; this one sits on the locked screen. A si
 | Form              | Permanent notification (`LiveStatusPlugin.java`, id 3000)   |
 | Seconds           | `setUsesChronometer` + `setChronometerCountDown` (API 24)   |
 | Dial              | absent: a notification has no live image                    |
-| Channel / setting | channel `ongoing_v1`, low importance, no sound or vibration |
+| Channel / setting | channel `ongoing_v1`, low importance, no sound |
 
 **It informs, it does not alert**: otherwise the persistent countdown would cover the milestones, which must be heard.
 Hence a silent channel and `setOnlyAlertOnce(true)`, which prevents each rewrite from replaying the arrival of the
@@ -575,10 +474,9 @@ from `resources/app-icon.svg` and `resources/app-icon-foreground.svg` - see "Mob
 The application also runs on macOS and Windows, in an Electron window (`electron/`) that loads the web build (`dist/pomodoro-tdah/browser`).
 
 - **Window**: 1100 × 800 by default, 360 × 600 at the least. `contextIsolation` is on and `nodeIntegration` off; external links open in the default browser.
-- **Bridge**: `electron/preload.js` exposes only `window.electronAPI` to the page: the platform and the notification functions (schedule, cancel all, reminders, test, pending tap, state change).
+- **Bridge**: `electron/preload.js` exposes only `window.electronAPI` to the page: the platform and the notification functions (schedule, cancel all, app state).
 - **Application state**: the window is "in the background" when it loses focus, is minimised or hidden. Session alerts then take over, as with Capacitor.
-- **Notifications** (`electron/notifications.js`): deadlines checked once per second; macOS system sounds `Glass` (end of session) and `Ping` (milestones); weekly routine reminders; a test notification after five seconds; a click on a reminder brings the window to the front and tells the page.
-- **Delivery**: `electron-builder` produces a macOS DMG (Apple Silicon) and a Windows NSIS x64 installer in `release/`. The installers are not signed: macOS asks for a confirmation on first launch, Windows SmartScreen warns.
+- **Notifications** (`electron/notifications.js`): deadlines checked once per second; macOS system sounds `Glass` (end of session) and `Ping` (milestones); a click on a notification brings the window to the front.
 
 ## Mobile build guide
 
@@ -590,23 +488,9 @@ make open-android # build + sync + Android Studio
 
 ### Notifications: setup, sounds and channels
 
-Permission is requested the first time the timer starts, and the first time a reminder is set.
+Permission is requested the first time the timer starts.
 Alerts (milestones, end, end of extension, end of the chained session) are scheduled when the app
 goes to the background and cancelled on return, where the app's sounds take over.
-
-#### Routine reminders
-
-A routine can carry a time and days (⚙︎ → Modes → *Routines* → pencil → *Reminder*).
-They follow a different life from session alerts:
-
-- they are scheduled as `schedule.on` (cron-like: a day, a time), so they repeat each week without
-  the app having to run;
-- their identifiers start at 1000, which puts them **out of reach** of the cancellation done on
-  every return to the foreground - without this, opening the app once would erase the reminders;
-- Android re-schedules them after a device restart;
-- tapping opens the app with the routine armed on the dial: nothing starts on its own.
-
-They borrow the end chime, as they have no sound of their own yet.
 
 #### Notification sounds
 
@@ -644,18 +528,6 @@ What is fixed is the URI, `android.resource://<package>/raw/<name>` - a referenc
 resolved at playback. **Replacing the content of a WAV file therefore requires no bump**: reinstalling
 the APK is enough. What does require one is renaming a file, changing the sound attached to a
 channel, or touching its importance.
-
-#### Exact alarms and testing a notification
-
-On Android 12+, exact alarms may require the `SCHEDULE_EXACT_ALARM` permission in
-`AndroidManifest.xml`. The app does not wait for the end of a session to tell you: ⚙︎ → *Settings* →
-**Test a notification** schedules one in one to five seconds - enough time to lock the screen - and
-names what is missing if necessary (permission refused, exact alarm absent). The **Allow exact
-alarms** link opens the system screen "Alarms & reminders"; in the browser, it says that
-this screen does not exist.
-
-⚠️ Switching from granted to refused on this screen **restarts the application** and erases the exact
-alarms already scheduled: this is imposed by Android, not by the app.
 
 ### Icons and launch screens
 
@@ -707,7 +579,6 @@ Running `make` on its own shows the help.
 | `make android`           | Adds the native platform (once only)                                                    |
 | `make open-android` | Syncs, then opens Android Studio                                                |
 | `make electron-dev`                   | Builds then runs the Electron app (macOS)                                 |
-| `make electron-dmg` / `electron-win`  | Builds the macOS DMG / the Windows x64 installer into `release/`          |
 | `make clean`                          | Removes `dist/`, `www/`, `release/` and the Angular cache                                           |
 
 The first run of `make test-a11y` requires the test browser:
@@ -759,7 +630,7 @@ versions are produced from Android Studio. There are no published versions: only
 - Reporting a vulnerability: **no public issue**; use GitHub's private reporting (*Security* tab → *Report a vulnerability*).
   See `SECURITY.md`.
 - Only the latest version of `main` receives fixes.
-- On the native side: permissions limited to local notifications, haptics, keeping the screen on, and writing the sounds into
+- On the native side: permissions limited to local notifications, keeping the screen on, and writing the sounds into
   the application's container.
 
 ## Performance and robustness
@@ -772,7 +643,7 @@ versions are produced from Android Studio. There are no published versions: only
 | ENF-PER-4 | A session in progress survives navigation between the two pages.                        |
 | ENF-PER-5 | An unavailable service never blocks the application.                                    |
 
-**ENF-PER-5** - storage, notifications, haptics or keeping the screen on.
+**ENF-PER-5** - storage, notifications or keeping the screen on.
 
 ## Key technical decisions and trade-offs
 

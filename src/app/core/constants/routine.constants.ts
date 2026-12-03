@@ -15,12 +15,6 @@ export const STEP_ICONS: readonly IconName[] = [
 ];
 
 /**
- * Heure proposée quand on allume un rappel : le matin, parce que c'est l'usage premier
- * d'une routine - se préparer, partir à l'heure. Elle se change en deux gestes.
- */
-export const DEFAULT_REMINDER_TIME = '08:00';
-
-/**
  * Durées proposées pour une étape : de 5 à 55 secondes par pas de 5, puis de 1 à 60
  * minutes par pas d'une minute.
  *
@@ -37,11 +31,8 @@ export const STEP_DURATIONS: readonly number[] = [
 export const MIN_STEP_SECONDS = STEP_DURATIONS[0];
 export const MAX_STEP_SECONDS = STEP_DURATIONS[STEP_DURATIONS.length - 1];
 
-/**
- * Nombre maximal de tours. Vingt couvre le Tabata (8) et les séries de gainage, sans
- * permettre une routine qui ne finirait jamais.
- */
-export const MAX_ROUNDS = 20;
+/** Nombre maximal de tours d'une routine. */
+export const MAX_ROUNDS = 6;
 
 /** Nombre maximal d'étapes : au-delà, la bande devient illisible et la routine, une corvée. */
 export const MAX_STEPS = 10;
@@ -49,7 +40,7 @@ export const MAX_STEPS = 10;
 /**
  * Routines livrées avec l'app, proposées au premier lancement. « Matin » enchaîne les gestes
  * d'avant le travail, dans l'ordre où on les fait. Les étapes portent un `nameKey` : le nom
- * suit la langue de l'app. Pas de rappel par défaut : il demande la permission de notifier.
+ * suit la langue de l'app.
  * Les étapes sont des pauses, pas du focus : elles ne gonflent pas les statistiques.
  */
 export const DEFAULT_ROUTINES: Routine[] = [

@@ -102,7 +102,6 @@ export const text: A11yText = {
     'Optionale Töne, um Reizüberflutung zu vermeiden.',
     'Die OpenDyslexic-Schrift und gut gesetzter Text.',
     'Klare Rückmeldung bei jeder Aktion, damit man nie raten muss, was passiert ist.',
-    'Eine Erinnerung zur eingestellten Zeit: die Routine hängt nicht mehr davon ab, ans Öffnen zu denken.',
   ],
   workTitle: 'Auch in der Arbeitswelt',
   workText: 'Neurodiversität betrifft auch Teams. Ein visueller Timer ist eine einfache, diskrete Anpassung, die allen nützt, ohne jemanden bloßzustellen.',

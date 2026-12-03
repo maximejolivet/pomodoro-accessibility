@@ -4,7 +4,7 @@ import {
   DEFAULT_ROUTINES, MAX_ROUNDS, MAX_STEP_SECONDS, MIN_STEP_SECONDS, STEP_ICONS
 } from '../constants/routine.constants';
 import { readJson, writeJson } from '../helpers/storage';
-import { normalizeReminder, type Routine, type RoutineStep } from '../models/routine.model';
+import type { Routine, RoutineStep } from '../models/routine.model';
 
 const STORAGE_KEY = 'routines';
 
@@ -73,16 +73,18 @@ export class RoutineService {
           r.steps.length > 0 &&
           r.steps.every(s => s && typeof s.id === 'string' && s.seconds > 0 && typeof s.color === 'string')
       )
-      // Un rappel illisible est écarté sans emporter la routine, qui se lance très bien à la main
-      .map(r => ({
-        ...r,
-        rounds: normalizeRounds(r.rounds),
-        workout: r.workout === true,
-        steps: r.steps.map(step => ({
-          ...step,
-          seconds: Math.max(MIN_STEP_SECONDS, Math.min(MAX_STEP_SECONDS, Math.round(step.seconds)))
-        })),
-        reminder: normalizeReminder(r.reminder)
-      }));
+      // Un champ `reminder` laissé par une version précédente est écarté au passage
+      .map(r => {
+        const { reminder: _legacyReminder, ...kept } = r as Routine & { reminder?: unknown };
+        return {
+          ...kept,
+          rounds: normalizeRounds(kept.rounds),
+          workout: kept.workout === true,
+          steps: kept.steps.map(step => ({
+            ...step,
+            seconds: Math.max(MIN_STEP_SECONDS, Math.min(MAX_STEP_SECONDS, Math.round(step.seconds)))
+          }))
+        };
+      });
   }
 }

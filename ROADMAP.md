@@ -30,9 +30,23 @@ The versions in use are listed in the [TRD](docs/04_TRD.md).
 - [ ] **Renovate config migration**: let Renovate open its migration PR for `renovate.json`.
 - [x] Merge the open Gradle updates ([#13](https://github.com/maximejolivet/pomodoro-accessibility/pull/13),
       [#14](https://github.com/maximejolivet/pomodoro-accessibility/pull/14)).
+- [ ] **Dependabot alerts** are disabled on the repository (the API answers 403): enable them to get the
+      alerts that `npm audit` cannot see.
+- [ ] **GitHub Actions**: add `permissions: contents: read` to `a11y.yml`, pin the actions by SHA, and add a
+      `.github/dependabot.yml` for the `github-actions` ecosystem.
+- [ ] **Deprecated Angular packages**: `@angular/animations` (move to `animate.enter` / `animate.leave`) and
+      `@angular/platform-browser-dynamic` (import from `@angular/platform-browser`).
 - [ ] Major upgrades, one at a time, each with a full test run: Electron 45, TypeScript 7, `uuid` 14
       (also drop the `overrides` entry), Gradle and the Android Gradle plugin 9, Node 26
       (`engines`, `.nvmrc` and the CI workflow change together).
+
+## Accessibility
+
+- [ ] **WCAG 2.2**: check 2.4.11 (focus not obscured) on the accessibility button and the routine bar at 320 px.
+      The accessibility page is fixed (`scroll-margin-top`, test `focus non masqué`). Then update the declaration
+      and the badges, still at WCAG 2.1 AA.
+- [ ] **RGAA 5**: go through the criteria one by one once the official text is published (announced for end 2026).
+- [ ] **Screen readers**: VoiceOver, TalkBack and NVDA are not tested; only the automated rules run.
 
 ## Tests
 
@@ -43,8 +57,6 @@ How the checks run, and what they cover, is in the [TRD](docs/04_TRD.md) ("Quali
 - [x] The two "voile d'amorçage" tests described the animated boot screen removed on 2 October (`#boot`,
       `.boot-ring`) and passed because nothing was there. They now cover the boot logo (`.boot-logo`): it
       goes away once the app is ready, pulses, and stops under `prefers-reduced-motion`.
-- [ ] Move the vibration tests off the dynamic `import()` race for good, for example by preloading the
-      haptics plugin when the app starts.
 
 ## Dial and layout
 

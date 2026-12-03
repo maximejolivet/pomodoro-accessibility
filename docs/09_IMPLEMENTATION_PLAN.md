@@ -21,7 +21,7 @@ Un seul lot publié : l'application est livrée en continu depuis `main`, sans v
 - **Période** : 25 septembre 2026
 - **Epics** : E1-S5, E6-S3, E6-S4, E6-S5, E7-S2, E10-S5
 - Code rangé en `core/` et `features/` ; page du minuteur découpée en composants.
-- Boutons − / +, alerte visuelle, temps dit à voix haute, motif de vibration par palier.
+- Boutons − / +, alerte visuelle, temps dit à voix haute.
 - Déclaration d'accessibilité publiée sur la page, section neurodiversité, page traduite en sept langues.
 - Verrou du cadran (retiré depuis, voir E12).
 
@@ -31,7 +31,7 @@ Un seul lot publié : l'application est livrée en continu depuis `main`, sans v
 
 - **Période** : 26 et 27 septembre 2026
 - **Epics** : E3, E4, E10-S6
-- Routines en pictogrammes dont les étapes s'enchaînent seules, paliers proportionnels à la durée, rappel à heure fixe.
+- Routines en pictogrammes dont les étapes s'enchaînent seules, paliers proportionnels à la durée.
 - Tutoriel de cinq vues au premier lancement.
 - Étapes de quelques secondes, tours répétés, compte des trois dernières secondes, mode sport.
 
@@ -84,7 +84,7 @@ Un seul lot publié : l'application est livrée en continu depuis `main`, sans v
 Ce qui reste ouvert, par ordre de priorité approximatif. Rien ici n'est une promesse ni une date : c'est la liste des bouts connus, pour qu'ils ne soient pas oubliés. La liste vivante est dans [`ROADMAP.md`](../ROADMAP.md).
 
 - **À vérifier à la main** : `cap open android` ; le cadran sur un vrai téléphone et une vraie tablette ; la pastille du nom de mode dans tous les thèmes.
-- **Dépendances** : `@axe-core/playwright` 4.14 (noms accessibles à corriger avant de lever l'épinglage à 4.13) ; les avis `minimatch` venus d'`electron-builder` ; les mises à jour majeures (Electron, TypeScript, Gradle, Node), une à la fois.
+- **Dépendances** : `@axe-core/playwright` 4.14 (noms accessibles à corriger avant de lever l'épinglage à 4.13) ; les mises à jour majeures (Electron, TypeScript, Gradle, Node), une à la fois.
 - **Tests** : aucun test unitaire ; commencer par le service de session, où vivent les règles de temps.
 - **Cadran et mise en page** : un cadran plus grand sur téléphone ; écrans courts (360 × 640 et moins) où le bouton d'accessibilité chevauche le boîtier ; paysage et bureau, où la hauteur de la fenêtre limite le cadran.
 - **Documentation** : numéros manquants dans les exigences après le retrait du verrou (EF-ROU-11, EF-PRE-13, ENF-A11-14) : les renuméroter ou les garder exprès.
@@ -121,7 +121,7 @@ A single published stream: the application ships continuously from `main`, with 
 - **Period** : 25 September 2026
 - **Epics** : E1-S5, E6-S3, E6-S4, E6-S5, E7-S2, E10-S5
 - Code organised into `core/` and `features/`; timer page split into components.
-- − / + buttons, visual alert, time spoken aloud, a vibration pattern per milestone.
+- − / + buttons, visual alert, time spoken aloud.
 - Accessibility statement published on the page, neurodiversity section, page translated into seven languages.
 - Dial lock (since removed, see E12).
 
@@ -131,7 +131,7 @@ A single published stream: the application ships continuously from `main`, with 
 
 - **Period** : 26 and 27 September 2026
 - **Epics** : E3, E4, E10-S6
-- Picture routines whose steps chain on their own, milestones scaled to the length of the session, reminder at a set time.
+- Picture routines whose steps chain on their own, milestones scaled to the length of the session.
 - Five-view tutorial on first launch.
 - Steps of a few seconds, repeated rounds, count of the last three seconds, sport mode.
 
@@ -184,7 +184,7 @@ A single published stream: the application ships continuously from `main`, with 
 What is still open, in rough priority order. Nothing here is a promise or a date: it is the list of known loose ends, so they are not forgotten. The live list is in [`ROADMAP.md`](../ROADMAP.md).
 
 - **To verify by hand**: `cap open android`; the dial on a real phone and a real tablet; the mode name chip in every theme.
-- **Dependencies**: `@axe-core/playwright` 4.14 (accessible names to fix before lifting the pin to 4.13); the `minimatch` advisories coming from `electron-builder`; major upgrades (Electron, TypeScript, Gradle, Node), one at a time.
+- **Dependencies**: `@axe-core/playwright` 4.14 (accessible names to fix before lifting the pin to 4.13); major upgrades (Electron, TypeScript, Gradle, Node), one at a time.
 - **Tests**: no unit tests; start with the session service, where the timing rules live.
 - **Dial and layout**: a larger dial on phones; short screens (360 × 640 and below) where the accessibility button overlaps the case; landscape and desktop, where the window height limits the dial.
 - **Documentation**: gaps in the requirement numbering after the lock was removed (EF-ROU-11, EF-PRE-13, ENF-A11-14): renumber them or keep them on purpose.

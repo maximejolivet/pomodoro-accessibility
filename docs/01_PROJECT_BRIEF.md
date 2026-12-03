@@ -37,7 +37,7 @@ d'actions sans texte.
 ### Contextes d'usage
 
 Devoirs et routines à la maison · classe · séances de travail en Pomodoro · réunions et
-entretiens (durée visible pour tous) · open space et télétravail (vibration et notifications
+entretiens (durée visible pour tous) · open space et télétravail (notifications
 discrètes) · aménagement de poste non stigmatisant, puisque l'outil sert à tout le monde.
 
 ## Objectif et critères de succès
@@ -59,7 +59,7 @@ introduire de pression ni de jugement.
 ### Principes directeurs
 
 1. **Sans pression** : pas de score punitif, pas de sanction ; pas d'autre objectif.
-2. **Contrôle à l'utilisateur** : sons, vibration, écran allumé, enchaînement - tout se coupe.
+2. **Contrôle à l'utilisateur** : sons, écran allumé, enchaînement - tout se coupe.
 3. **Affichage calme** : pas de clignotement, animations réduites si l'appareil le demande.
 4. **Fin en douceur** : à 0, une prolongation de 5 min évite l'arrêt brutal.
 5. **Accessibilité par défaut**, jamais en option ajoutée après coup.
@@ -71,8 +71,8 @@ introduire de pression ni de jugement.
 | Plateforme               | Support          | Spécificités                                              |
 | ------------------------ | ---------------- | --------------------------------------------------------- |
 | Web (navigateur moderne) | Cible principale | Sons Web Audio, Wake Lock si disponible                   |
-| Android                  | Via Capacitor    | Notifications locales avec canaux sonores, haptique       |
-| macOS, Windows           | Via Electron     | Application de bureau, notifications du système, installeurs non signés |
+| Android                  | Via Capacitor    | Notifications locales avec canaux sonores       |
+| macOS, Windows           | Via Electron     | Application de bureau (lancement local, non distribuée), notifications du système |
 
 ### Écrans
 
@@ -158,7 +158,7 @@ actions without text.
 ### Usage contexts
 
 Homework and home routines · classroom · Pomodoro work sessions · meetings and interviews (duration
-visible to everyone) · open-plan office and remote work (discreet vibration and notifications) ·
+visible to everyone) · open-plan office and remote work (discreet notifications) ·
 workplace adjustments that do not stigmatise, since the tool serves everyone.
 
 ## Goal and success criteria
@@ -179,7 +179,7 @@ passes, so that a calculation is replaced by an image. Add to it the mechanisms 
 ### Guiding principles
 
 1. **No pressure**: no punitive score, no penalty; no other goal.
-2. **User control**: sounds, vibration, screen on, chaining - everything can be switched off.
+2. **User control**: sounds, screen on, chaining - everything can be switched off.
 3. **Calm display**: no flashing; animations are reduced when the device asks for it.
 4. **Gentle ending**: at 0, a 5-minute extension avoids an abrupt stop.
 5. **Accessibility by default**, never an option added after the fact.
@@ -191,8 +191,8 @@ passes, so that a calculation is replaced by an image. Add to it the mechanisms 
 | Platform             | Support       | Specifics                                        |
 | -------------------- | ------------- | ------------------------------------------------ |
 | Web (modern browser) | Main target   | Web Audio sounds, Wake Lock where available      |
-| Android              | Via Capacitor | Local notifications with sound channels, haptics |
-| macOS, Windows       | Via Electron  | Desktop app, system notifications, unsigned installers |
+| Android              | Via Capacitor | Local notifications with sound channels |
+| macOS, Windows       | Via Electron  | Desktop app (local run, not distributed), system notifications |
 
 ### Screens
 
