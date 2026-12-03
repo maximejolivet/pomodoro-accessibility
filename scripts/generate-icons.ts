@@ -1,5 +1,5 @@
 /**
- * Icônes et écrans de lancement, pour iOS et pour Android, depuis les deux SVG de
+ * Icônes et écrans de lancement, pour Android et pour le web, depuis les deux SVG de
  * `resources/`. Le rendu passe par Chromium (déjà installé pour les tests) : c'est le même
  * moteur que celui qui affiche l'app, donc les dégradés et le `mix-blend-mode` du cadran
  * sortent identiques à ce qu'on voit à l'écran.
@@ -74,12 +74,6 @@ function sized(svg: string, size: number): string {
 async function main(): Promise<void> {
   const browser = await chromium.launch();
 
-  // --- iOS : une seule icône, le catalogue d'assets décline les tailles lui-même.
-  write(
-    join(ROOT, 'ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png'),
-    await shoot(browser, sized(ICON, 1024), 1024, 1024, false)
-  );
-
   // --- Android : icône pleine, icône ronde, et l'avant-plan de l'icône adaptative.
   for (const { dir, scale } of DENSITIES) {
     const base = join(ROOT, 'android/app/src/main/res/mipmap-' + dir);
@@ -121,10 +115,7 @@ async function main(): Promise<void> {
     await shoot(browser, centered(720, 1280), 720, 1280, false)
   );
 
-  // iOS : pas d'image de lancement générée ici. `LaunchScreen.storyboard` pose le logo
-  // `BootLogo.imageset` (tiré de `public/favicon.svg`) sur un fond beige.
-
-  // --- Web : l'icône de l'écran d'accueil iOS quand l'app est ajoutée depuis Safari.
+  // --- Web : l'icône de l'écran d'accueil, quand le site est ajouté depuis Safari.
   write(join(ROOT, 'public/apple-touch-icon.png'), await shoot(browser, sized(ICON, 180), 180, 180, false));
 
   await browser.close();

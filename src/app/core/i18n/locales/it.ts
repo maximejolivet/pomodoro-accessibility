@@ -135,7 +135,7 @@ export const it: Dictionary = {
   'routine.reminderTime': 'Ora',
   'routine.reminderDays': 'Giorni',
   'routine.reminderAt': 'promemoria alle {time}',
-  'routine.reminderWeb': "Sul web il promemoria non parte: richiede l'app iOS o Android.",
+  'routine.reminderWeb': "Sul web il promemoria non parte: richiede l'app Android.",
 
   'stats.focus': 'Focus oggi',
   'stats.sessions': 'Sessioni',

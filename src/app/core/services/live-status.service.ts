@@ -16,7 +16,7 @@ const LiveStatus = registerPlugin<LiveStatusPlugin>('LiveStatus');
  * d'ailleurs le même JSON - mais là où le widget attend qu'on aille le voir, celle-ci se
  * pose sur l'écran verrouillé.
  *
- * Aucun effet dans le navigateur ni sur iOS, où le plugin n'existe pas.
+ * Aucun effet dans le navigateur, où le plugin n'existe pas.
  */
 @Injectable({ providedIn: 'root' })
 export class LiveStatusService {

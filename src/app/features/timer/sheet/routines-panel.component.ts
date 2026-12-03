@@ -56,7 +56,7 @@ export class RoutinesPanelComponent {
 
   readonly activeRoutineId = computed(() => this.session.activeRoutine()?.id ?? null);
 
-  /** Hors iOS et Android, aucune notification ne part : le dire plutôt que le laisser croire. */
+  /** Hors Android, aucune notification ne part : le dire plutôt que le laisser croire. */
   readonly isNative = Capacitor.isNativePlatform() || electronApi() !== null;
 
   /**

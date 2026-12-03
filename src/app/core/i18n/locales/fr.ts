@@ -134,7 +134,7 @@ export const fr = {
   'routine.reminderTime': 'Heure',
   'routine.reminderDays': 'Jours',
   'routine.reminderAt': 'rappel à {time}',
-  'routine.reminderWeb': "Sur le web, le rappel ne part pas : il demande l'app iOS ou Android.",
+  'routine.reminderWeb': "Sur le web, le rappel ne part pas : il demande l'app Android.",
 
   'stats.focus': "Focus aujourd'hui",
   'stats.sessions': 'Sessions',

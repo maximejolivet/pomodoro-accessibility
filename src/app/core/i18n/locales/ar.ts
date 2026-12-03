@@ -135,7 +135,7 @@ export const ar: Dictionary = {
   'routine.reminderTime': 'الوقت',
   'routine.reminderDays': 'الأيام',
   'routine.reminderAt': 'تذكير في {time}',
-  'routine.reminderWeb': 'على الويب لا يعمل التذكير: يحتاج تطبيق iOS أو Android.',
+  'routine.reminderWeb': 'على الويب لا يعمل التذكير: يحتاج تطبيق Android.',
 
   'stats.focus': 'التركيز اليوم',
   'stats.sessions': 'الجلسات',
