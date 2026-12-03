@@ -5,27 +5,32 @@ description: Audit UX, UI et accessibilité de Pomodoro Accessibilité - ce qui 
 
 # Audit UX / UI / accessibilité
 
-Dernier passage mesuré : 2026-12-03, Chromium (Playwright), `develop` à `2e42f9c`.
+Dernier passage mesuré : 2026-12-03, Chromium (Playwright), `develop` au commit `0dd3983`
+(correctif des cibles tactiles, après `473ccb6`).
 
 ## Ce qui est mesuré
 
 Méthode : un spec Playwright temporaire (supprimé après usage), axe-core avec les tags
-`wcag2a`, `wcag2aa`, `wcag21aa`, `wcag22aa`, thème clair puis sombre.
+`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`, `best-practice`, thème clair puis sombre.
 
 | Écran | Taille | axe-core | Défilement horizontal | Cibles < 44 px |
 |---|---|---|---|---|
 | Accueil, clair et sombre | 375×812 | 0 violation | 0 px | 0 |
 | Accueil, clair et sombre | 768×1024 | 0 violation | 0 px | 0 |
 | Accueil, clair et sombre | 1568×762 | 0 violation | 0 px | 0 |
-| Réglages | 375×812 | 0 violation | - | 2 |
-| Accueil | 320×640 | - | 0 px | - |
+| Accueil, clair et sombre | 320×640 | 0 violation | 0 px | 0 |
+| Réglages, clair | 375×812 | 0 violation | 0 px | 0 |
 
-Suite de non-régression (`npm run test:a11y`) : 62 tests, tous passent.
+Suite de non-régression (`npm run test:a11y --workers=1`) : 62 tests, tous passent.
 
-## Points à corriger
+### Avant / après le correctif `0dd3983`
 
-- **Bouton « Modifier la routine »** : 38×38 px. Passe le seuil WCAG 2.2 (24 px), pas notre seuil de 44 px.
-- **Champ de type `input` dans les réglages** : 343×14 px. Probablement un curseur : sous les 24 px de WCAG 2.5.8 si la zone de frappe est réellement cette hauteur. À vérifier sur le composant.
+- **Bouton « Modifier la routine »** : 38×38 px → 44×44 px (`routines-panel.component.css`).
+  La marge droite de la carte passe de 46 à 52 px pour garder la place du bouton.
+- **Curseurs de durée** (`.duration input`, tous les curseurs de réglage) : 14 px de haut →
+  zone de toucher de 44 px, piste de 14 px peinte dans la zone de contenu (`src/theme/controls.css`).
+  L'ombre intérieure est retirée : elle suivait le bord de la zone de 44 px.
+  Le rendu visuel des curseurs n'a pas été vérifié à l'œil : à regarder sur l'écran de routine.
 
 ## Ce qui n'est pas mesuré
 
