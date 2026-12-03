@@ -1,12 +1,6 @@
 <div align="center">
-
-<img src="https://www.maxime.bzh/maxime-black.svg" alt="Maxime" height="80" align="middle">
-&nbsp;&nbsp;&nbsp;&nbsp;
-<a href="https://github.com/maximejolivet"><img src="https://wsrv.nl/?url=github.com/maximejolivet.png&w=160&h=160&fit=cover&mask=circle" alt="maximejolivet" width="80" height="80" align="middle"></a>
-
-<br>
-
 <img src="public/apple-touch-icon.png" alt="Icône Pomodoro Accessibilité" width="96" height="96">
+</div>
 
 # Pomodoro Accessibilité
 
@@ -22,7 +16,7 @@ On voit le temps qui reste au lieu de le lire.
 ![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white)
 ![Web](https://img.shields.io/badge/Web-4285F4?logo=googlechrome&logoColor=white)
 ![Mode sombre](https://img.shields.io/badge/mode_sombre-✓-1d282d)
-![Langues](https://img.shields.io/badge/langues-FR_·_EN_·_ES_·_DE_·_IT_·_PT_·_AR-0055A4)
+![Langues](https://img.shields.io/badge/langues-FR_·_EN_·_ES_·_DE_·_IT_·_PT_·_AR_·_JA-0055A4)
 
 ![RGAA](https://img.shields.io/badge/RGAA-4.1_partiellement_conforme-b45309)
 ![WCAG](https://img.shields.io/badge/WCAG-2.1_AA_partiellement_conforme-b45309)
@@ -177,8 +171,8 @@ d'obstacles inutiles. Un minuteur visuel est un outil simple, discret et sans co
 
 - 👋 **Tutoriel d'accueil** - cinq vues au premier lancement : voir le temps, le régler, le
   lancer, les routines, les alertes
-- 🌍 **7 langues** - français, anglais, espagnol, allemand, italien, portugais, arabe (lu de
-  droite à gauche)
+- 🌍 **8 langues** - français, anglais, espagnol, allemand, italien, portugais, arabe (lu de
+  droite à gauche), japonais
 - 🌗 **Mode sombre** - suit le réglage de l'appareil, puis modifiable dans ⚙︎
 - 🔇 **Son on/off** - coupure complète des sons, choix mémorisé
 
@@ -359,7 +353,7 @@ You see the time that's left instead of reading it.
 ![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white)
 ![Web](https://img.shields.io/badge/Web-4285F4?logo=googlechrome&logoColor=white)
 ![Dark mode](https://img.shields.io/badge/dark_mode-✓-1d282d)
-![Languages](https://img.shields.io/badge/languages-FR_·_EN_·_ES_·_DE_·_IT_·_PT_·_AR-0055A4)
+![Languages](https://img.shields.io/badge/languages-FR_·_EN_·_ES_·_DE_·_IT_·_PT_·_AR_·_JA-0055A4)
 
 ![RGAA](https://img.shields.io/badge/RGAA-4.1_partially_compliant-b45309)
 ![WCAG](https://img.shields.io/badge/WCAG-2.1_AA_partially_compliant-b45309)
@@ -514,8 +508,8 @@ visual timer is a simple, discreet and free tool at that level.
 
 - 👋 **Welcome tutorial** - five views on first launch: seeing time, setting it, starting it,
   routines, alerts
-- 🌍 **7 languages** - French, English, Spanish, German, Italian, Portuguese, Arabic (read right
-  to left)
+- 🌍 **8 languages** - French, English, Spanish, German, Italian, Portuguese, Arabic (read right
+  to left), Japanese
 - 🌗 **Dark mode** - follows your device setting, then adjustable in ⚙︎
 - 🔇 **Sound on/off** - mute everything, and the choice is remembered
 
@@ -666,3 +660,11 @@ The documentation is in the [`docs/`](docs/00_INDEX.md) folder. Each document is
 - [Implementation plan](docs/09_IMPLEMENTATION_PLAN.md)
 - [Kanban](docs/10_KANBAN.md)
 - [Roadmap](ROADMAP.md)
+
+<div align="center">
+
+<img src="https://www.maxime.bzh/maxime-black.svg" alt="Maxime" height="80" align="middle">
+&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="https://github.com/maximejolivet"><img src="https://wsrv.nl/?url=github.com/maximejolivet.png&w=160&h=160&fit=cover&mask=circle" alt="maximejolivet" width="80" height="80" align="middle"></a>
+
+</div>

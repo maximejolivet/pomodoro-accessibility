@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="1024" height="1024">
-  <!-- Icône d'app : même dessin que le favicon, plein cadre (le système arrondit les coins). -->
+  <!-- Icône d'app : le design du favicon (public/favicon.svg), plein cadre. Le système arrondit les coins. -->
   <rect width="64" height="64" fill="#1d2b3a"/>
   <rect x="5" y="5" width="54" height="54" rx="11" fill="#e4ddcc"/>
   <circle cx="32" cy="33" r="23" fill="#f5f2ea"/>
