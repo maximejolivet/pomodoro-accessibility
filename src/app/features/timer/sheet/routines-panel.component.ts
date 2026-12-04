@@ -21,6 +21,19 @@ import type { RoutineDraft, RoutineStepDraft } from '../timer.model';
  * L'éditeur occupe tout l'onglet pendant qu'il est ouvert (`editing`) : une liste de
  * modes au-dessus d'une liste d'étapes ferait deux listes concurrentes à l'écran.
  */
+/** Rapport de contraste WCAG entre deux couleurs RGB. */
+function contrast(a: number[], b: number[]): number {
+  const luminance = (c: number[]) => {
+    const [r, g, b2] = c.map(v => {
+      const s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b2;
+  };
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
 @Component({
   selector: 'app-routines-panel',
   standalone: true,
@@ -120,6 +133,26 @@ export class RoutinesPanelComponent {
   /** Nom d'un pictogramme pour les lecteurs d'écran : sans lui, le bouton est muet. */
   iconLabel(icon: string): string {
     return this.i18n.t(`icon.${icon}` as I18nKey);
+  }
+
+  /**
+   * Fond et texte de la carte chargée, pleine couleur : le texte est blanc ou encre, celui
+   * qui tient le contraste WCAG AA (4,5:1). Si aucun ne tient, le fond est foncé juste assez
+   * pour que le blanc passe.
+   */
+  activeTone(hex: string): { bg: string; ink: string } {
+    const rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+    const white = [255, 255, 255];
+    const ink = [27, 31, 35];
+    if (contrast(rgb, white) >= 4.5) return { bg: hex, ink: '#fff' };
+    if (contrast(rgb, ink) >= 4.5) return { bg: hex, ink: '#1b1f23' };
+    for (let k = 0; k <= 1; k += 0.01) {
+      const shade = rgb.map(v => Math.round(v * (1 - k)));
+      if (contrast(shade, white) >= 4.5) {
+        return { bg: '#' + shade.map(v => v.toString(16).padStart(2, '0')).join(''), ink: '#fff' };
+      }
+    }
+    return { bg: '#000000', ink: '#fff' };
   }
 
   colorLabel(hex: string): string {

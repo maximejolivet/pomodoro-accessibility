@@ -10,6 +10,8 @@
       *ngFor="let r of routineService.routines()"
       [class.routine-cell-morning]="r.id === 'routine-morning'"
       [style.--c]="r.steps[0].color"
+      [style.--c-active]="activeTone(r.steps[0].color).bg"
+      [style.--on-c]="activeTone(r.steps[0].color).ink"
     >
       <button
         type="button"
