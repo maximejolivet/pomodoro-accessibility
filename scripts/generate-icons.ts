@@ -31,6 +31,9 @@ const DENSITIES = [
   { dir: 'xxxhdpi', scale: 4 }
 ] as const;
 
+/** Tailles des icônes du manifeste PWA (`public/manifest.webmanifest`). */
+const PWA_ICON_SIZES = [72, 96, 128, 144, 152, 192, 384, 512] as const;
+
 /** Écrans de lancement Android : les tailles posées par Capacitor, reprises telles quelles. */
 const SPLASHES = [
   { dir: 'port-mdpi', w: 320, h: 480 },
@@ -142,6 +145,11 @@ async function main(): Promise<void> {
 
   // --- Web : l'icône de l'écran d'accueil, quand le site est ajouté depuis Safari.
   write(join(ROOT, 'public/apple-touch-icon.png'), await shoot(browser, sized(ICON, 180), 180, 180, false));
+
+  // --- Web : les icônes du manifeste (PWA), opaques de bord à bord comme l'icône Android.
+  for (const size of PWA_ICON_SIZES) {
+    write(join(ROOT, `public/icons/icon-${size}x${size}.png`), await shoot(browser, sized(ICON, size), size, size, false));
+  }
 
   await browser.close();
 }
