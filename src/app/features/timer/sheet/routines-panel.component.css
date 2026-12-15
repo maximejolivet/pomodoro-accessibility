@@ -205,6 +205,8 @@
 
 .routine-editor {
   display: grid;
+  /* minmax(0, …) : la colonne suit la largeur du panneau, pas le contenu le plus large */
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   margin-top: 8px;
 }
@@ -252,6 +254,8 @@
 
 .step-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 10px;
   margin: 0;
   padding: 0;
@@ -259,6 +263,7 @@
 }
 
 .step-row {
+  min-width: 0;
   border-radius: 16px;
   background: linear-gradient(180deg, var(--surface-hi), var(--surface-lo));
   box-shadow:
@@ -276,6 +281,8 @@
 .step-open {
   display: flex;
   flex: 1;
+  /* Sans ça, le bouton garde la largeur de son contenu et pousse toute la ligne hors du panneau */
+  min-width: 0;
   align-items: center;
   gap: 10px;
   min-height: 48px;
