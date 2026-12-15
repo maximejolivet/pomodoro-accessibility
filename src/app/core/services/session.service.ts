@@ -621,6 +621,7 @@ export class SessionService {
     if (fresh) {
       this.sound.end();
       this.showCue('end');
+      this.notifications.notifyWeb(this.i18n.t('notif.endTitle'), this.i18n.t('notif.endBody'));
     }
     const kind = this.session()?.kind ?? this.selectedPreset().kind;
     const routine = this.activeRoutine();

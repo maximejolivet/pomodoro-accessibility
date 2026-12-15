@@ -39,6 +39,8 @@ export class NotificationService {
   private readonly electron: ElectronNotifications | null = electronApi()?.notifications ?? null;
   /** Faux dans le navigateur : il n'y a alors aucune notification à programmer. */
   readonly available = Capacitor.isNativePlatform() || this.electron !== null;
+  /** Navigateur (PWA) : l'API Notification est là, et l'app peut notifier pendant qu'elle tourne. */
+  private readonly web = !this.available && typeof Notification !== 'undefined';
   private permission: Promise<boolean> | null = null;
   /** Faux si les sons n'ont pas pu être installés : une notification sonore serait muette. */
   private soundsInstalled = true;
@@ -65,6 +67,7 @@ export class NotificationService {
 
   /** Demande l'autorisation (une seule fois), à appeler depuis un geste utilisateur. */
   ensurePermission(): Promise<boolean> {
+    if (this.web) return this.ensureWebPermission();
     if (!this.available) return Promise.resolve(false);
     // Electron n'a pas de demande d'autorisation : macOS la gère dans les Réglages système
     if (this.electron) return Promise.resolve(true);
@@ -72,6 +75,38 @@ export class NotificationService {
       .then(p => p.display === 'granted')
       .catch(() => false);
     return this.permission;
+  }
+
+  private ensureWebPermission(): Promise<boolean> {
+    if (Notification.permission === 'granted') return Promise.resolve(true);
+    if (Notification.permission === 'denied') return Promise.resolve(false);
+    // Appelée depuis le clic sur Démarrer : le navigateur accepte la demande
+    return Notification.requestPermission().then(p => p === 'granted', () => false);
+  }
+
+  /**
+   * Navigateur : notifie la fin d'un cycle, seulement si la page n'est pas au premier plan
+   * (l'utilisateur voit déjà le décompte sinon). Sur iOS, la page gelée ne peut notifier
+   * qu'à l'ouverture de l'app : c'est la limite du niveau « app ouverte ».
+   */
+  async notifyWeb(title: string, body: string): Promise<void> {
+    if (!this.web || Notification.permission !== 'granted' || !document.hidden) return;
+    const options: NotificationOptions = {
+      body,
+      icon: new URL('icons/icon-192x192.png', document.baseURI).href,
+      tag: 'pomodoro-end'
+    };
+    try {
+      // Avec le service worker, la notification survit à la fermeture de l'onglet et s'affiche
+      // sur Android ; sans lui (dev), on passe par l'API directe.
+      const registration = 'serviceWorker' in navigator
+        ? await navigator.serviceWorker.getRegistration()
+        : undefined;
+      if (registration) await registration.showNotification(title, options);
+      else new Notification(title, options);
+    } catch (err) {
+      console.warn('[notifications] notification web impossible', err);
+    }
   }
 
   schedule(alerts: Alert[], withSound: boolean): Promise<void> {
