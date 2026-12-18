@@ -64,7 +64,7 @@ Un seul lot publié : l'application est livrée en continu depuis `main`, sans v
 
 **Point de contrôle** : le cadran reste lisible en clair et en sombre (contrastes vérifiés par axe-core).
 
-## Étape 7 : Finitions et retraits
+## Étape 7 : Finitions
 
 - **Période** : 12 et 13 novembre 2026
 - **Epics** : E9-S3

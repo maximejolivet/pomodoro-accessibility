@@ -237,7 +237,7 @@ type IconName =
   | 'blind' | 'keyboard' | 'search' | 'hearing'
   | 'brain' | 'font' | 'image'
   // UI icons
-  | 'play' | 'pause' | 'reset' | 'lock' | 'unlock' | 'edit'
+  | 'play' | 'pause' | 'reset' | 'edit'
   | 'delete' | 'add' | 'close' | 'settings' | 'theme-light'
   | 'theme-dark' | 'language' | 'help'
   // General
@@ -625,7 +625,7 @@ type IconName =
   | 'blind' | 'keyboard' | 'search' | 'hearing'
   | 'brain' | 'font' | 'image'
   // UI icons
-  | 'play' | 'pause' | 'reset' | 'lock' | 'unlock' | 'edit'
+  | 'play' | 'pause' | 'reset' | 'edit'
   | 'delete' | 'add' | 'close' | 'settings' | 'theme-light'
   | 'theme-dark' | 'language' | 'help'
   // General

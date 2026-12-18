@@ -55,9 +55,6 @@ How the checks run, and what they cover, is in the [TRD](docs/04_TRD.md) ("Quali
 
 - [ ] There are no unit tests: `ng test` has nothing to run. The only suite is Playwright
       (`npm run test:a11y`, 58 tests). Start with the session service, where the timing rules live.
-- [x] The two "voile d'amorçage" tests described the animated boot screen removed on 2 October (`#boot`,
-      `.boot-ring`) and passed because nothing was there. They now cover the boot logo (`.boot-logo`): it
-      goes away once the app is ready, pulses, and stops under `prefers-reduced-motion`.
 
 ## Dial and layout
 
@@ -68,14 +65,6 @@ stories are E1 in the [epics](docs/08_EPICS.md).
       paddings around the bezel (4.2 % and 4.5 %), with the progress ring realigned.
 - [ ] Short screens (360 × 640 and below): the accessibility button still overlaps the bottom of the case.
 - [ ] Landscape and desktop: the dial is limited by the window height (about 406 px at 1024 × 768).
-
-## Documentation
-
-The documentation lives in [`docs/`](docs/00_INDEX.md).
-
-- [ ] The PRD keeps gaps in its requirement numbering after the dial lock was removed (EF-ROU-11,
-      EF-PRE-13, ENF-A11-14). Renumber them, or keep the gaps on purpose and say so.
-- [x] Update the screenshots and descriptions if any still show the lock button.
 
 ## Housekeeping
 
