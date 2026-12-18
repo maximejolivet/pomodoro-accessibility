@@ -6,7 +6,7 @@ import { BehaviorSubject, Subject, interval, takeUntil } from 'rxjs';
  * il reste donc juste même si le navigateur ralentit les ticks ou si l'app passe en arrière-plan.
  */
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class TimerService {
   private timeLeft = new BehaviorSubject<number>(0);

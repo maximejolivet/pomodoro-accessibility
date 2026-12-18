@@ -1,5 +1,14 @@
 import {
-  Component, ElementRef, HostListener, effect, inject, input, output, untracked, viewChild, viewChildren
+  Component,
+  ElementRef,
+  HostListener,
+  effect,
+  inject,
+  input,
+  output,
+  untracked,
+  viewChild,
+  viewChildren,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { I18nService } from '../../../core/i18n/i18n.service';
@@ -31,7 +40,7 @@ interface HandleDrag {
   standalone: true,
   imports: [CommonModule, ModesTabComponent, SettingsTabComponent],
   templateUrl: './settings-sheet.component.html',
-  styleUrl: './settings-sheet.component.css'
+  styleUrl: './settings-sheet.component.css',
 })
 export class SettingsSheetComponent {
   private readonly session = inject(SessionService);
@@ -44,7 +53,8 @@ export class SettingsSheetComponent {
   tab: SheetTab = 'modes';
 
   private readonly dialog = viewChild<ElementRef<HTMLElement>>('dialog');
-  private readonly tabButtons = viewChildren<ElementRef<HTMLButtonElement>>('tabButton');
+  private readonly tabButtons =
+    viewChildren<ElementRef<HTMLButtonElement>>('tabButton');
   private readonly modesTab = viewChild(ModesTabComponent);
 
   constructor() {
@@ -79,7 +89,13 @@ export class SettingsSheetComponent {
   onHandleDown(event: PointerEvent): void {
     if (!this.open()) return;
     (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
-    this.drag = { startY: event.clientY, lastY: event.clientY, lastTime: event.timeStamp, dy: 0, speed: 0 };
+    this.drag = {
+      startY: event.clientY,
+      lastY: event.clientY,
+      lastTime: event.timeStamp,
+      dy: 0,
+      speed: 0,
+    };
     this.dialog()?.nativeElement.style.setProperty('transition', 'none');
   }
 
@@ -103,7 +119,9 @@ export class SettingsSheetComponent {
     const drag = this.drag;
     if (!drag) return;
     const sheet = this.dialog()?.nativeElement;
-    const closes = drag.dy > CLOSE_DISTANCE || (drag.dy > FLICK_DISTANCE && drag.speed > FLICK_SPEED);
+    const closes =
+      drag.dy > CLOSE_DISTANCE ||
+      (drag.dy > FLICK_DISTANCE && drag.speed > FLICK_SPEED);
     this.drag = null;
     if (!sheet) return;
     if (closes) {

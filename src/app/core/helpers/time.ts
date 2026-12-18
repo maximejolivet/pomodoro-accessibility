@@ -11,7 +11,10 @@ export function formatTime(seconds: number): string {
  * au-delà en minutes. Les durées réglables (`STEP_DURATIONS`) sont soit l'un, soit
  * l'autre, jamais un mélange - « 1 min 30 » ne se lit pas d'un coup d'œil.
  */
-export function durationParts(seconds: number): { value: number; unit: 'seconds' | 'minutes' } {
+export function durationParts(seconds: number): {
+  value: number;
+  unit: 'seconds' | 'minutes';
+} {
   return seconds < 60
     ? { value: Math.round(seconds), unit: 'seconds' }
     : { value: Math.round(seconds / 60), unit: 'minutes' };

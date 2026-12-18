@@ -35,7 +35,11 @@
 }
 
 .preset.active {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 80%, #fff), var(--c));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--c) 80%, #fff),
+    var(--c)
+  );
   color: #fff;
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.4),
@@ -48,7 +52,11 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 45%, #fff), var(--c));
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--c) 45%, #fff),
+    var(--c)
+  );
   box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
 }
 
@@ -150,8 +158,14 @@
   aspect-ratio: 1;
   border: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 55%, #fff), var(--c));
-  box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 68%, #000), 0 5px 10px rgba(0, 0, 0, 0.18);
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--c) 55%, #fff),
+    var(--c)
+  );
+  box-shadow:
+    0 3px 0 color-mix(in srgb, var(--c) 68%, #000),
+    0 5px 10px rgba(0, 0, 0, 0.18);
   cursor: pointer;
 }
 

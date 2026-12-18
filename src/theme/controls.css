@@ -70,14 +70,22 @@
 .duration input::-webkit-slider-runnable-track {
   height: 14px;
   border-radius: 7px;
-  background: linear-gradient(90deg, var(--c) var(--pct), var(--range-bg) var(--pct));
+  background: linear-gradient(
+    90deg,
+    var(--c) var(--pct),
+    var(--range-bg) var(--pct)
+  );
 }
 
 .duration input::-moz-range-track {
   height: 14px;
   border: 0;
   border-radius: 7px;
-  background: linear-gradient(90deg, var(--c) var(--pct), var(--range-bg) var(--pct));
+  background: linear-gradient(
+    90deg,
+    var(--c) var(--pct),
+    var(--range-bg) var(--pct)
+  );
 }
 
 .duration input::-webkit-slider-thumb {
@@ -88,7 +96,9 @@
   height: 30px;
   border-radius: 50%;
   background: radial-gradient(circle at 38% 32%, #e4f2f6, #b3d4dd 55%, #8db5c0);
-  box-shadow: 0 3px 0 #6f98a3, 0 6px 10px rgba(20, 50, 60, 0.3);
+  box-shadow:
+    0 3px 0 #6f98a3,
+    0 6px 10px rgba(20, 50, 60, 0.3);
 }
 
 .duration input::-moz-range-thumb {
@@ -97,7 +107,9 @@
   border: 0;
   border-radius: 50%;
   background: radial-gradient(circle at 38% 32%, #e4f2f6, #b3d4dd 55%, #8db5c0);
-  box-shadow: 0 3px 0 #6f98a3, 0 6px 10px rgba(20, 50, 60, 0.3);
+  box-shadow:
+    0 3px 0 #6f98a3,
+    0 6px 10px rgba(20, 50, 60, 0.3);
 }
 
 .link-btn {
@@ -179,7 +191,9 @@
 .segmented button.active {
   background: color-mix(in srgb, var(--c, #8b6fd6) 78%, #000);
   color: #fff;
-  box-shadow: 0 2px 0 color-mix(in srgb, var(--c, #8b6fd6) 55%, #000), 0 3px 6px rgba(0, 0, 0, 0.15);
+  box-shadow:
+    0 2px 0 color-mix(in srgb, var(--c, #8b6fd6) 55%, #000),
+    0 3px 6px rgba(0, 0, 0, 0.15);
 }
 
 /*
@@ -213,7 +227,9 @@
   height: 26px;
   border-radius: 50%;
   background: radial-gradient(circle at 38% 32%, #ffffff, #dfe7ea 60%, #b9c6cb);
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18), 0 3px 6px rgba(0, 0, 0, 0.25);
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.18),
+    0 3px 6px rgba(0, 0, 0, 0.25);
   transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 

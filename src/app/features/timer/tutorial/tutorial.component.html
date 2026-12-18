@@ -17,14 +17,20 @@
   <!-- La colonne de contenu reste à la largeur du reste de l'app, au milieu d'un écran
        qui peut être large : un texte de 34 caractères étiré sur 1400 px ne se lit pas -->
   <div class="tutorial-inner">
-    <button type="button" class="tutorial-skip" (click)="close()">{{ i18n.t('tutorial.skip') }}</button>
+    <button type="button" class="tutorial-skip" (click)="close()">
+      {{ i18n.t('tutorial.skip') }}
+    </button>
 
     <!--
       Les cinq vues sont dans le document, décalées d'un bloc à l'autre. Celles qui ne sont
       pas à l'écran sont `inert` et `aria-hidden` : ni la tabulation ni le lecteur d'écran
       n'y entrent, alors qu'elles restent là pour le glissement.
     -->
-    <div class="viewport" (pointerdown)="onSwipeStart($event)" (pointerup)="onSwipeEnd($event)">
+    <div
+      class="viewport"
+      (pointerdown)="onSwipeStart($event)"
+      (pointerup)="onSwipeEnd($event)"
+    >
       <div class="track" [style.--i]="index()">
         <article
           *ngFor="let slide of slides; let i = index"
@@ -34,7 +40,11 @@
           [attr.aria-hidden]="i === index() ? null : 'true'"
           [style.--c]="slide.color"
         >
-          <app-icon class="slide-icon" [name]="slide.icon" aria-hidden="true"></app-icon>
+          <app-icon
+            class="slide-icon"
+            [name]="slide.icon"
+            aria-hidden="true"
+          ></app-icon>
           <h3 class="slide-title">{{ i18n.t(slide.titleKey) }}</h3>
           <p class="slide-text">{{ i18n.t(slide.textKey) }}</p>
         </article>
@@ -60,7 +70,9 @@
         class="btn3d btn-text btn-neutral"
         [attr.aria-disabled]="index() === 0"
         (click)="previous()"
-      >{{ i18n.t('tutorial.previous') }}</button>
+      >
+        {{ i18n.t('tutorial.previous') }}
+      </button>
       <button #nextButton type="button" class="btn3d btn-text" (click)="next()">
         {{ i18n.t(isLast() ? 'tutorial.done' : 'tutorial.next') }}
       </button>

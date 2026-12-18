@@ -92,7 +92,9 @@ const entries = Object.entries(MAP).map(([name, lucide]) => {
       .replace(/\s+/g, ' ')
       .trim();
   } catch {
-    throw new Error(`Icône Lucide introuvable : « ${lucide} » (pour « ${name} »)`);
+    throw new Error(
+      `Icône Lucide introuvable : « ${lucide} » (pour « ${name} »)`,
+    );
   }
   return `  '${name}': ${JSON.stringify(svg)},`;
 });

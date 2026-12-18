@@ -12,7 +12,10 @@ import { dirname, join } from 'node:path';
 
 const ROOT = join(import.meta.dirname, '..');
 const ICON = readFileSync(join(ROOT, 'resources/app-icon.svg'), 'utf8');
-const FOREGROUND = readFileSync(join(ROOT, 'resources/app-icon-foreground.svg'), 'utf8');
+const FOREGROUND = readFileSync(
+  join(ROOT, 'resources/app-icon-foreground.svg'),
+  'utf8',
+);
 const FAVICON = readFileSync(join(ROOT, 'public/favicon.svg'), 'utf8');
 
 /**
@@ -28,7 +31,7 @@ const DENSITIES = [
   { dir: 'hdpi', scale: 1.5 },
   { dir: 'xhdpi', scale: 2 },
   { dir: 'xxhdpi', scale: 3 },
-  { dir: 'xxxhdpi', scale: 4 }
+  { dir: 'xxxhdpi', scale: 4 },
 ] as const;
 
 /** Tailles des icônes du manifeste PWA (`public/manifest.webmanifest`). */
@@ -45,13 +48,15 @@ const SPLASHES = [
   { dir: 'land-hdpi', w: 800, h: 480 },
   { dir: 'land-xhdpi', w: 1280, h: 720 },
   { dir: 'land-xxhdpi', w: 1600, h: 960 },
-  { dir: 'land-xxxhdpi', w: 1920, h: 1280 }
+  { dir: 'land-xxxhdpi', w: 1920, h: 1280 },
 ] as const;
 
 function write(path: string, data: Buffer): void {
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, data);
-  console.log(`✓ ${path.replace(ROOT + '/', '')} (${data.length >= 1024 ? Math.round(data.length / 1024) + ' Ko' : data.length + ' o'})`);
+  console.log(
+    `✓ ${path.replace(ROOT + '/', '')} (${data.length >= 1024 ? Math.round(data.length / 1024) + ' Ko' : data.length + ' o'})`,
+  );
 }
 
 /**
@@ -72,19 +77,26 @@ function ico(images: { size: number; png: Buffer }[]): Buffer {
     head.writeUInt32LE(offset, o + 12);
     offset += png.length;
   });
-  return Buffer.concat([head, ...images.map(i => i.png)]);
+  return Buffer.concat([head, ...images.map((i) => i.png)]);
 }
 
 /** Une page qui ne montre que ce qu'on lui donne : ni marge, ni fond, ni barre de défilement. */
 async function shoot(
-  browser: Browser, html: string, width: number, height: number, transparent: boolean
+  browser: Browser,
+  html: string,
+  width: number,
+  height: number,
+  transparent: boolean,
 ): Promise<Buffer> {
-  const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({
+    viewport: { width, height },
+    deviceScaleFactor: 1,
+  });
   await page.setContent(
     `<!doctype html><html><head><meta charset="utf-8"><style>
        html,body{margin:0;padding:0;width:${width}px;height:${height}px;overflow:hidden}
        svg{display:block}
-     </style></head><body>${html}</body></html>`
+     </style></head><body>${html}</body></html>`,
   );
   const shot = await page.screenshot({ omitBackground: transparent });
   await page.close();
@@ -93,7 +105,10 @@ async function shoot(
 
 /** Le SVG à une taille donnée : la balise porte ses dimensions, la page fait le reste. */
 function sized(svg: string, size: number): string {
-  return svg.replace(/width="\d+" height="\d+"/, `width="${size}" height="${size}"`);
+  return svg.replace(
+    /width="\d+" height="\d+"/,
+    `width="${size}" height="${size}"`,
+  );
 }
 
 async function main(): Promise<void> {
@@ -103,17 +118,25 @@ async function main(): Promise<void> {
   for (const { dir, scale } of DENSITIES) {
     const base = join(ROOT, 'android/app/src/main/res/mipmap-' + dir);
     const px = Math.round(48 * scale);
-    write(join(base, 'ic_launcher.png'), await shoot(browser, sized(ICON, px), px, px, true));
+    write(
+      join(base, 'ic_launcher.png'),
+      await shoot(browser, sized(ICON, px), px, px, true),
+    );
     write(
       join(base, 'ic_launcher_round.png'),
       await shoot(
         browser,
         `<div style="width:${px}px;height:${px}px;border-radius:50%;overflow:hidden">${sized(ICON, px)}</div>`,
-        px, px, true
-      )
+        px,
+        px,
+        true,
+      ),
     );
     const fg = Math.round(108 * scale);
-    write(join(base, 'ic_launcher_foreground.png'), await shoot(browser, sized(FOREGROUND, fg), fg, fg, true));
+    write(
+      join(base, 'ic_launcher_foreground.png'),
+      await shoot(browser, sized(FOREGROUND, fg), fg, fg, true),
+    );
   }
 
   /**
@@ -126,35 +149,44 @@ async function main(): Promise<void> {
   for (const { dir, w, h } of SPLASHES) {
     write(
       join(ROOT, `android/app/src/main/res/drawable-${dir}/splash.png`),
-      await shoot(browser, centered(w, h), w, h, false)
+      await shoot(browser, centered(w, h), w, h, false),
     );
   }
 
   // Le repli sans qualificatif : Android s'en sert quand aucune densité ne correspond.
   write(
     join(ROOT, 'android/app/src/main/res/drawable/splash.png'),
-    await shoot(browser, centered(720, 1280), 720, 1280, false)
+    await shoot(browser, centered(720, 1280), 720, 1280, false),
   );
 
   // --- Web : favicon.ico (16, 32, 48 px) depuis le favicon SVG, le même dessin que l'onglet.
   const favicons: { size: number; png: Buffer }[] = [];
   for (const size of [16, 32, 48]) {
-    favicons.push({ size, png: await shoot(browser, FAVICON, size, size, true) });
+    favicons.push({
+      size,
+      png: await shoot(browser, FAVICON, size, size, true),
+    });
   }
   write(join(ROOT, 'public/favicon.ico'), ico(favicons));
 
   // --- Web : l'icône de l'écran d'accueil, quand le site est ajouté depuis Safari.
-  write(join(ROOT, 'public/apple-touch-icon.png'), await shoot(browser, sized(ICON, 180), 180, 180, false));
+  write(
+    join(ROOT, 'public/apple-touch-icon.png'),
+    await shoot(browser, sized(ICON, 180), 180, 180, false),
+  );
 
   // --- Web : les icônes du manifeste (PWA), opaques de bord à bord comme l'icône Android.
   for (const size of PWA_ICON_SIZES) {
-    write(join(ROOT, `public/icons/icon-${size}x${size}.png`), await shoot(browser, sized(ICON, size), size, size, false));
+    write(
+      join(ROOT, `public/icons/icon-${size}x${size}.png`),
+      await shoot(browser, sized(ICON, size), size, size, false),
+    );
   }
 
   await browser.close();
 }
 
-main().catch(err => {
+main().catch((err) => {
   console.error(err);
   process.exit(1);
 });

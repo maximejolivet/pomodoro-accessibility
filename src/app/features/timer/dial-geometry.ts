@@ -15,8 +15,7 @@ export const BG_R = 205;
 export const BG_TO_MIN = 20;
 /* Échelle pleine : les graduations touchent le bord du boîtier, sans anneau vide. */
 const DIAL_SCALE = 1;
-export const DIAL_TRANSFORM =
-  `translate(${CX} ${CY}) scale(${DIAL_SCALE}) translate(${-CX} ${-CY})`;
+export const DIAL_TRANSFORM = `translate(${CX} ${CY}) scale(${DIAL_SCALE}) translate(${-CX} ${-CY})`;
 
 /**
  * Une couleur par tranche de 5 minutes, de 0-5 (corail) à 55-60 (rose). Teintes voilées,
@@ -24,8 +23,18 @@ export const DIAL_TRANSFORM =
  */
 /** Arc-en-ciel pastel, du rouge (0-5 min) au rose (55-60 min). */
 export const SEGMENT_COLORS = [
-  '#f7b3b3', '#f8c9a6', '#f9e4a0', '#d7eca0', '#b5e6b5', '#a8e6d4',
-  '#a6dcea', '#b1cff5', '#c3c0f5', '#d4bff2', '#efbbe8', '#f5b8c8'
+  '#f7b3b3',
+  '#f8c9a6',
+  '#f9e4a0',
+  '#d7eca0',
+  '#b5e6b5',
+  '#a8e6d4',
+  '#a6dcea',
+  '#b1cff5',
+  '#c3c0f5',
+  '#d4bff2',
+  '#efbbe8',
+  '#f5b8c8',
 ];
 
 /** Point à un rayon donné, pour une valeur en minutes (sens anti-horaire depuis 0). */
@@ -55,15 +64,17 @@ export function annulusPath(
   fromMin: number,
   toMin: number,
   outer = RING_OUTER,
-  inner = RING_INNER
+  inner = RING_INNER,
 ): string {
   const o0 = point(outer, fromMin);
   const o1 = point(outer, toMin);
   const i1 = point(inner, toMin);
   const i0 = point(inner, fromMin);
   const large = toMin - fromMin > 30 ? 1 : 0;
-  return `M ${o0.x} ${o0.y} A ${outer} ${outer} 0 ${large} 0 ${o1.x} ${o1.y} ` +
-    `L ${i1.x} ${i1.y} A ${inner} ${inner} 0 ${large} 1 ${i0.x} ${i0.y} Z`;
+  return (
+    `M ${o0.x} ${o0.y} A ${outer} ${outer} 0 ${large} 0 ${o1.x} ${o1.y} ` +
+    `L ${i1.x} ${i1.y} A ${inner} ${inner} 0 ${large} 1 ${i0.x} ${i0.y} Z`
+  );
 }
 
 /** La bande part pile du 0 : son bout ne dépasse jamais le 0. */
@@ -75,7 +86,8 @@ function roundedBandPath(closed: boolean): string {
   const inner = point(RING_OUTER, m);
   const outer = point(BG_R, m);
   const outerEnd = point(BG_R, BG_TO_MIN);
-  const contour = `M ${inner.x} ${inner.y} L ${outer.x} ${outer.y} ` +
+  const contour =
+    `M ${inner.x} ${inner.y} L ${outer.x} ${outer.y} ` +
     `A ${BG_R} ${BG_R} 0 0 0 ${outerEnd.x} ${outerEnd.y}`;
   if (!closed) return contour;
   const innerEnd = point(RING_OUTER, BG_TO_MIN);
@@ -85,7 +97,7 @@ function roundedBandPath(closed: boolean): string {
 /** Les 12 segments de couleur de l'anneau. */
 export const DIAL_SEGMENTS = SEGMENT_COLORS.map((color, i) => ({
   color,
-  d: annulusPath(i * 5, (i + 1) * 5)
+  d: annulusPath(i * 5, (i + 1) * 5),
 }));
 
 /** Les 12 traits de séparation entre segments. */
@@ -110,17 +122,26 @@ export const DIAL_TICKS = Array.from({ length: 12 }, (_, i) => {
 
 export const BG_FILL_PATH = roundedBandPath(true);
 export const BG_ARC_PATH = roundedBandPath(false);
-export const BG_HIGHLIGHT_PATH = arcBetween(BG_R - 1.5, BG_CAP_MINUTES, BG_TO_MIN);
+export const BG_HIGHLIGHT_PATH = arcBetween(
+  BG_R - 1.5,
+  BG_CAP_MINUTES,
+  BG_TO_MIN,
+);
 export const BG_FADE = {
   start: point(BG_R, 0),
-  end: point(BG_R, BG_TO_MIN)
+  end: point(BG_R, BG_TO_MIN),
 };
 
 /** Minutes (0-60, sens anti-horaire depuis 0) sous le pointeur, ou null au centre. */
-export function minutesAtPointer(svg: SVGSVGElement, event: PointerEvent): number | null {
+export function minutesAtPointer(
+  svg: SVGSVGElement,
+  event: PointerEvent,
+): number | null {
   const ctm = svg.getScreenCTM();
   if (!ctm) return null;
-  const pt = new DOMPoint(event.clientX, event.clientY).matrixTransform(ctm.inverse());
+  const pt = new DOMPoint(event.clientX, event.clientY).matrixTransform(
+    ctm.inverse(),
+  );
   const dx = pt.x - CX;
   const dy = pt.y - CY;
   if (Math.hypot(dx, dy) < 30) return null;

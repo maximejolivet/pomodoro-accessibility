@@ -107,7 +107,7 @@
  * de celle du `.bezel`.
  */
 .bezel::after {
-  content: "";
+  content: '';
   position: absolute;
   left: -4.585%;
   right: -4.585%;
@@ -160,7 +160,7 @@
 
 .face::after {
   display: none;
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;

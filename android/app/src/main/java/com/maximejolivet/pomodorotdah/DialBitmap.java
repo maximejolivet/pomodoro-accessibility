@@ -31,8 +31,18 @@ final class DialBitmap {
 
     /** De 0-5 min (rouge) à 55-60 min (magenta). */
     private static final String[] SEGMENTS = {
-        "#d63f4f", "#e5593a", "#ef7d2d", "#f3a52b", "#f0c52f", "#c3cd36",
-        "#56b27b", "#5d9fb6", "#5d6db3", "#5a55a3", "#6c4b9c", "#b24f97"
+        "#d63f4f",
+        "#e5593a",
+        "#ef7d2d",
+        "#f3a52b",
+        "#f0c52f",
+        "#c3cd36",
+        "#56b27b",
+        "#5d9fb6",
+        "#5d6db3",
+        "#5a55a3",
+        "#6c4b9c",
+        "#b24f97",
     };
 
     private DialBitmap() {}
@@ -41,7 +51,13 @@ final class DialBitmap {
      * @param units ce que le cadran montre, de 0 à 60
      * @param px    côté du bitmap en pixels
      */
-    static Bitmap render(double units, int color, boolean dark, String secondsLabel, int px) {
+    static Bitmap render(
+        double units,
+        int color,
+        boolean dark,
+        String secondsLabel,
+        int px
+    ) {
         Bitmap bitmap = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bitmap);
         float scale = px / SIZE;
@@ -72,10 +88,16 @@ final class DialBitmap {
 
             // Le plateau central, plein, avec la lumière prise en haut à gauche.
             Paint plate = new Paint(Paint.ANTI_ALIAS_FLAG);
-            plate.setShader(new RadialGradient(
-                CX, CY - RING_INNER * 0.2f, RING_INNER * 1.3f,
-                new int[] { lighten(color), color }, null, Shader.TileMode.CLAMP
-            ));
+            plate.setShader(
+                new RadialGradient(
+                    CX,
+                    CY - RING_INNER * 0.2f,
+                    RING_INNER * 1.3f,
+                    new int[] { lighten(color), color },
+                    null,
+                    Shader.TileMode.CLAMP
+                )
+            );
             canvas.drawPath(sector(RING_INNER, units), plate);
         }
 
@@ -107,7 +129,12 @@ final class DialBitmap {
         canvas.save();
         canvas.translate(CX, CY);
         canvas.rotate((float) (-units * 6));
-        canvas.drawRoundRect(new RectF(-14, -160.5f, 14, -153.5f), 3.5f, 3.5f, fill);
+        canvas.drawRoundRect(
+            new RectF(-14, -160.5f, 14, -153.5f),
+            3.5f,
+            3.5f,
+            fill
+        );
         canvas.restore();
 
         // Les graduations chiffrées, 0 à 55.
@@ -128,7 +155,12 @@ final class DialBitmap {
             text.setColor(muted);
             text.setTextSize(21);
             text.setFakeBoldText(true);
-            canvas.drawText(secondsLabel.toUpperCase(), CX, CY + 66 + baseline, text);
+            canvas.drawText(
+                secondsLabel.toUpperCase(),
+                CX,
+                CY + 66 + baseline,
+                text
+            );
         }
 
         // Le bouton central : joint sombre, index, capuchon nacré.
@@ -142,11 +174,20 @@ final class DialBitmap {
         canvas.restore();
 
         Paint knob = new Paint(Paint.ANTI_ALIAS_FLAG);
-        knob.setShader(new RadialGradient(
-            CX - 6, CY - 9, 34,
-            new int[] { Color.parseColor("#e4f2f6"), Color.parseColor("#b3d4dd"), Color.parseColor("#8db5c0") },
-            new float[] { 0f, 0.55f, 1f }, Shader.TileMode.CLAMP
-        ));
+        knob.setShader(
+            new RadialGradient(
+                CX - 6,
+                CY - 9,
+                34,
+                new int[] {
+                    Color.parseColor("#e4f2f6"),
+                    Color.parseColor("#b3d4dd"),
+                    Color.parseColor("#8db5c0"),
+                },
+                new float[] { 0f, 0.55f, 1f },
+                Shader.TileMode.CLAMP
+            )
+        );
         canvas.drawCircle(CX, CY, 26, knob);
 
         fill.setColor(Color.WHITE);
@@ -158,8 +199,11 @@ final class DialBitmap {
 
     /** Point à un rayon donné, pour une valeur de 0 à 60 (anti-horaire depuis le haut). */
     private static float[] point(float r, double units) {
-        double rad = -units * 6 * Math.PI / 180;
-        return new float[] { CX + (float) (r * Math.sin(rad)), CY - (float) (r * Math.cos(rad)) };
+        double rad = (-units * 6 * Math.PI) / 180;
+        return new float[] {
+            CX + (float) (r * Math.sin(rad)),
+            CY - (float) (r * Math.cos(rad)),
+        };
     }
 
     /** Secteur plein de 0 jusqu'à `units`, comme `sectorPath`. */
@@ -181,8 +225,18 @@ final class DialBitmap {
     /** Un des douze segments de l'anneau, comme `annulusPath`. */
     private static Path segment(double from, double to) {
         Path path = new Path();
-        RectF outer = new RectF(CX - RING_OUTER, CY - RING_OUTER, CX + RING_OUTER, CY + RING_OUTER);
-        RectF inner = new RectF(CX - RING_INNER, CY - RING_INNER, CX + RING_INNER, CY + RING_INNER);
+        RectF outer = new RectF(
+            CX - RING_OUTER,
+            CY - RING_OUTER,
+            CX + RING_OUTER,
+            CY + RING_OUTER
+        );
+        RectF inner = new RectF(
+            CX - RING_INNER,
+            CY - RING_INNER,
+            CX + RING_INNER,
+            CY + RING_INNER
+        );
         float start = (float) (-90 - from * 6);
         float sweep = (float) (-(to - from) * 6);
         float[] a = point(RING_OUTER, from);

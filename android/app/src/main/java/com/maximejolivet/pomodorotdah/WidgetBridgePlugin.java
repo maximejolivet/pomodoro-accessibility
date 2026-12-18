@@ -1,7 +1,6 @@
 package com.maximejolivet.pomodorotdah;
 
 import android.content.Context;
-
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
@@ -23,7 +22,8 @@ public class WidgetBridgePlugin extends Plugin {
             return;
         }
         Context context = getContext();
-        context.getSharedPreferences(WidgetState.PREFS, Context.MODE_PRIVATE)
+        context
+            .getSharedPreferences(WidgetState.PREFS, Context.MODE_PRIVATE)
             .edit()
             .putString(WidgetState.KEY, json)
             .apply();

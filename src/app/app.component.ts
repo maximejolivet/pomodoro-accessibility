@@ -14,8 +14,8 @@ import { PreferencesService } from './core/services/preferences.service';
   templateUrl: './app.component.html',
   host: {
     '[class.dark]': 'prefs.darkMode()',
-    '[class.opendyslexic-mode]': 'prefs.opendyslexic()'
-  }
+    '[class.opendyslexic-mode]': 'prefs.opendyslexic()',
+  },
 })
 export class AppComponent {
   protected readonly prefs = inject(PreferencesService);

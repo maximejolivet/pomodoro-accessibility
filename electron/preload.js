@@ -4,9 +4,10 @@ const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('electronAPI', {
   platform: process.platform,
   notifications: {
-    schedule: (alerts, withSound) => ipcRenderer.invoke('notif:schedule', alerts, withSound),
+    schedule: (alerts, withSound) =>
+      ipcRenderer.invoke('notif:schedule', alerts, withSound),
     cancelAll: () => ipcRenderer.invoke('notif:cancelAll'),
-    onAppState: callback => {
+    onAppState: (callback) => {
       ipcRenderer.on('app:state', (_event, isActive) => callback(isActive));
     },
   },

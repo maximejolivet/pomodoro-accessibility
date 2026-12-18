@@ -15,9 +15,13 @@ export class AppStateService {
   constructor() {
     const electron = electronApi();
     if (electron) {
-      electron.notifications.onAppState(isActive => this.changes.next(isActive));
+      electron.notifications.onAppState((isActive) =>
+        this.changes.next(isActive),
+      );
       return;
     }
-    App.addListener('appStateChange', ({ isActive }) => this.changes.next(isActive));
+    App.addListener('appStateChange', ({ isActive }) =>
+      this.changes.next(isActive),
+    );
   }
 }

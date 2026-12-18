@@ -43,7 +43,11 @@ export function writeFlag(key: string, on: boolean): void {
 }
 
 /** Préférence à choix multiple : une valeur inconnue (version précédente, stockage bricolé) est ignorée. */
-export function readOption<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
+export function readOption<T extends string>(
+  key: string,
+  allowed: readonly T[],
+  fallback: T,
+): T {
   const raw = readPref(key);
   return allowed.includes(raw as T) ? (raw as T) : fallback;
 }

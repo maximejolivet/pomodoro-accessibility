@@ -1,7 +1,11 @@
 import { Injectable, signal } from '@angular/core';
 import { PRESET_COLORS } from '../constants/preset.constants';
 import {
-  DEFAULT_ROUTINES, MAX_ROUNDS, MAX_STEP_SECONDS, MIN_STEP_SECONDS, STEP_ICONS
+  DEFAULT_ROUTINES,
+  MAX_ROUNDS,
+  MAX_STEP_SECONDS,
+  MIN_STEP_SECONDS,
+  STEP_ICONS,
 } from '../constants/routine.constants';
 import { readJson, writeJson } from '../helpers/storage';
 import type { Routine, RoutineStep } from '../models/routine.model';
@@ -20,25 +24,39 @@ export class RoutineService {
   readonly routines = signal<Routine[]>(this.load());
 
   byId(id: string | null | undefined): Routine | undefined {
-    return this.routines().find(r => r.id === id);
+    return this.routines().find((r) => r.id === id);
   }
 
   save(routine: Routine): void {
     const list = this.routines();
-    const exists = list.some(r => r.id === routine.id);
-    this.update(exists ? list.map(r => (r.id === routine.id ? routine : r)) : [...list, routine]);
+    const exists = list.some((r) => r.id === routine.id);
+    this.update(
+      exists
+        ? list.map((r) => (r.id === routine.id ? routine : r))
+        : [...list, routine],
+    );
   }
 
   remove(id: string): void {
-    this.update(this.routines().filter(r => r.id !== id));
+    this.update(this.routines().filter((r) => r.id !== id));
   }
 
   restoreDefaults(): void {
-    this.update(DEFAULT_ROUTINES.map(r => ({ ...r, steps: r.steps.map(s => ({ ...s })) })));
+    this.update(
+      DEFAULT_ROUTINES.map((r) => ({
+        ...r,
+        steps: r.steps.map((s) => ({ ...s })),
+      })),
+    );
   }
 
   newRoutine(): Routine {
-    return { id: `routine-${Date.now().toString(36)}`, name: '', icon: STEP_ICONS[0], steps: [this.newStep()] };
+    return {
+      id: `routine-${Date.now().toString(36)}`,
+      name: '',
+      icon: STEP_ICONS[0],
+      steps: [this.newStep()],
+    };
   }
 
   newStep(): RoutineStep {
@@ -48,7 +66,7 @@ export class RoutineService {
       icon: STEP_ICONS[Math.floor(Math.random() * STEP_ICONS.length)],
       seconds: 10 * 60,
       color: PRESET_COLORS[Math.floor(Math.random() * PRESET_COLORS.length)],
-      kind: 'focus'
+      kind: 'focus',
     };
   }
 
@@ -63,28 +81,45 @@ export class RoutineService {
    */
   private load(): Routine[] {
     const saved = readJson<Routine[] | null>(STORAGE_KEY, null);
-    if (!Array.isArray(saved)) return DEFAULT_ROUTINES.map(r => ({ ...r, steps: r.steps.map(s => ({ ...s })) }));
-    return saved
-      .filter(
-        r =>
-          r &&
-          typeof r.id === 'string' &&
-          Array.isArray(r.steps) &&
-          r.steps.length > 0 &&
-          r.steps.every(s => s && typeof s.id === 'string' && s.seconds > 0 && typeof s.color === 'string')
-      )
-      // Un champ `reminder` laissé par une version précédente est écarté au passage
-      .map(r => {
-        const { reminder: _legacyReminder, ...kept } = r as Routine & { reminder?: unknown };
-        return {
-          ...kept,
-          rounds: normalizeRounds(kept.rounds),
-          workout: kept.workout === true,
-          steps: kept.steps.map(step => ({
-            ...step,
-            seconds: Math.max(MIN_STEP_SECONDS, Math.min(MAX_STEP_SECONDS, Math.round(step.seconds)))
-          }))
-        };
-      });
+    if (!Array.isArray(saved))
+      return DEFAULT_ROUTINES.map((r) => ({
+        ...r,
+        steps: r.steps.map((s) => ({ ...s })),
+      }));
+    return (
+      saved
+        .filter(
+          (r) =>
+            r &&
+            typeof r.id === 'string' &&
+            Array.isArray(r.steps) &&
+            r.steps.length > 0 &&
+            r.steps.every(
+              (s) =>
+                s &&
+                typeof s.id === 'string' &&
+                s.seconds > 0 &&
+                typeof s.color === 'string',
+            ),
+        )
+        // Un champ `reminder` laissé par une version précédente est écarté au passage
+        .map((r) => {
+          const { reminder: _legacyReminder, ...kept } = r as Routine & {
+            reminder?: unknown;
+          };
+          return {
+            ...kept,
+            rounds: normalizeRounds(kept.rounds),
+            workout: kept.workout === true,
+            steps: kept.steps.map((step) => ({
+              ...step,
+              seconds: Math.max(
+                MIN_STEP_SECONDS,
+                Math.min(MAX_STEP_SECONDS, Math.round(step.seconds)),
+              ),
+            })),
+          };
+        })
+    );
   }
 }

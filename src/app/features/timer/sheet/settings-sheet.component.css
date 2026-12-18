@@ -41,7 +41,9 @@
   max-height: min(88dvh, 760px);
   transform: translate(-50%, 110%);
   visibility: hidden;
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.3s;
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s 0.3s;
 }
 
 .sheet.open {
@@ -133,10 +135,12 @@
 .tab.active {
   background: linear-gradient(180deg, var(--surface-hi), var(--surface-lo));
   color: var(--ink);
-  box-shadow: 0 2px 0 var(--surface-edge), 0 3px 6px rgba(0, 0, 0, 0.12);
+  box-shadow:
+    0 2px 0 var(--surface-edge),
+    0 3px 6px rgba(0, 0, 0, 0.12);
 }
 
-.sheet[role="dialog"] {
+.sheet[role='dialog'] {
   position: fixed;
   bottom: 0;
   inset-inline: 0;
@@ -151,12 +155,14 @@
   z-index: 1000;
 }
 
-.sheet[role="dialog"].open {
+.sheet[role='dialog'].open {
   transform: translateY(0);
 }
 
 @keyframes fade-in {
-  from { opacity: 0; }
+  from {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -166,12 +172,12 @@
   }
 
   /* En mode réduit-motion, pas de glissement */
-  .sheet[role="dialog"] {
+  .sheet[role='dialog'] {
     transition: none;
     transform: translateY(100%);
   }
 
-  .sheet[role="dialog"].open {
+  .sheet[role='dialog'].open {
     transform: translateY(0);
   }
 }

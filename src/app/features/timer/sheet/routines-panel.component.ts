@@ -1,14 +1,28 @@
-import { Component, ElementRef, EventEmitter, Output, computed, inject, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  Output,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PRESET_COLORS } from '../../../core/constants/preset.constants';
 import {
-  MAX_ROUNDS, MAX_STEPS, STEP_DURATIONS, STEP_ICONS
+  MAX_ROUNDS,
+  MAX_STEPS,
+  STEP_DURATIONS,
+  STEP_ICONS,
 } from '../../../core/constants/routine.constants';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import type { I18nKey } from '../../../core/i18n/i18n.model';
 import type { Routine, RoutineStep } from '../../../core/models/routine.model';
-import { routineRounds, routineTotalSeconds } from '../../../core/models/routine.model';
+import {
+  routineRounds,
+  routineTotalSeconds,
+} from '../../../core/models/routine.model';
 import { RoutineService } from '../../../core/services/routine.service';
 import { SessionService } from '../../../core/services/session.service';
 import { IconsService } from '../../../core/services/icons.service';
@@ -24,7 +38,7 @@ import type { RoutineDraft, RoutineStepDraft } from '../timer.model';
 /** Rapport de contraste WCAG entre deux couleurs RGB. */
 function contrast(a: number[], b: number[]): number {
   const luminance = (c: number[]) => {
-    const [r, g, b2] = c.map(v => {
+    const [r, g, b2] = c.map((v) => {
       const s = v / 255;
       return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
     });
@@ -39,7 +53,7 @@ function contrast(a: number[], b: number[]): number {
   standalone: true,
   imports: [CommonModule, FormsModule, IconComponent],
   templateUrl: './routines-panel.component.html',
-  styleUrl: './routines-panel.component.css'
+  styleUrl: './routines-panel.component.css',
 })
 export class RoutinesPanelComponent {
   private readonly host = inject(ElementRef<HTMLElement>);
@@ -65,7 +79,9 @@ export class RoutinesPanelComponent {
   /** Action destructive en attente de second appui. */
   readonly confirming = signal<'delete' | 'restore' | null>(null);
 
-  readonly activeRoutineId = computed(() => this.session.activeRoutine()?.id ?? null);
+  readonly activeRoutineId = computed(
+    () => this.session.activeRoutine()?.id ?? null,
+  );
 
   /**
    * Les sept jours, lundi d'abord, nommés par le navigateur : une lettre sur le bouton,
@@ -93,13 +109,20 @@ export class RoutinesPanelComponent {
   durationIndex(step: RoutineStepDraft): number {
     let best = 0;
     for (let i = 1; i < STEP_DURATIONS.length; i++) {
-      if (Math.abs(STEP_DURATIONS[i] - step.seconds) < Math.abs(STEP_DURATIONS[best] - step.seconds)) best = i;
+      if (
+        Math.abs(STEP_DURATIONS[i] - step.seconds) <
+        Math.abs(STEP_DURATIONS[best] - step.seconds)
+      )
+        best = i;
     }
     return best;
   }
 
   setDurationIndex(step: RoutineStepDraft, index: number): void {
-    step.seconds = STEP_DURATIONS[Math.max(0, Math.min(this.lastDuration, Math.round(index)))];
+    step.seconds =
+      STEP_DURATIONS[
+        Math.max(0, Math.min(this.lastDuration, Math.round(index)))
+      ];
   }
 
   durationLabel(seconds: number): string {
@@ -112,7 +135,9 @@ export class RoutinesPanelComponent {
 
   /** « Une seule fois » ou « 8 fois » : le nombre nu ne dirait pas de quoi il parle. */
   roundsLabel(rounds: number): string {
-    return rounds <= 1 ? this.i18n.t('routine.roundsOnce') : this.i18n.t('routine.roundsTimes', { n: rounds });
+    return rounds <= 1
+      ? this.i18n.t('routine.roundsOnce')
+      : this.i18n.t('routine.roundsTimes', { n: rounds });
   }
 
   /** Nom accessible de la carte : « Lancer Matin ». */
@@ -125,7 +150,7 @@ export class RoutinesPanelComponent {
     const rounds = routineRounds(routine);
     const summary = this.i18n.t('routine.summary', {
       n: routine.steps.length,
-      m: Math.round(routineTotalSeconds(routine) / 60)
+      m: Math.round(routineTotalSeconds(routine) / 60),
     });
     return rounds > 1 ? `${summary} · ×${rounds}` : summary;
   }
@@ -141,15 +166,18 @@ export class RoutinesPanelComponent {
    * pour que le blanc passe.
    */
   activeTone(hex: string): { bg: string; ink: string } {
-    const rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+    const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
     const white = [255, 255, 255];
     const ink = [27, 31, 35];
     if (contrast(rgb, white) >= 4.5) return { bg: hex, ink: '#fff' };
     if (contrast(rgb, ink) >= 4.5) return { bg: hex, ink: '#1b1f23' };
     for (let k = 0; k <= 1; k += 0.01) {
-      const shade = rgb.map(v => Math.round(v * (1 - k)));
+      const shade = rgb.map((v) => Math.round(v * (1 - k)));
       if (contrast(shade, white) >= 4.5) {
-        return { bg: '#' + shade.map(v => v.toString(16).padStart(2, '0')).join(''), ink: '#fff' };
+        return {
+          bg: '#' + shade.map((v) => v.toString(16).padStart(2, '0')).join(''),
+          ink: '#fff',
+        };
       }
     }
     return { bg: '#000000', ink: '#fff' };
@@ -166,7 +194,7 @@ export class RoutinesPanelComponent {
       '#5aa9c4': 'color.cyan',
       '#5d6db3': 'color.blue',
       '#b24f97': 'color.magenta',
-      '#56636a': 'color.gray'
+      '#56636a': 'color.gray',
     };
     const key = names[hex];
     return key ? this.i18n.t(key) : hex;
@@ -187,10 +215,10 @@ export class RoutinesPanelComponent {
       routine,
       name: this.routineName(routine),
       icon: routine.icon,
-      steps: routine.steps.map(step => this.toDraft(step)),
+      steps: routine.steps.map((step) => this.toDraft(step)),
       rounds: routineRounds(routine),
       workout: routine.workout === true,
-      isNew: false
+      isNew: false,
     });
   }
 
@@ -201,10 +229,10 @@ export class RoutinesPanelComponent {
       routine,
       name: '',
       icon: routine.icon,
-      steps: routine.steps.map(step => this.toDraft(step)),
+      steps: routine.steps.map((step) => this.toDraft(step)),
       rounds: 1,
       workout: false,
-      isNew: true
+      isNew: true,
     });
     this.openStep.set(routine.steps[0].id);
   }
@@ -217,7 +245,7 @@ export class RoutinesPanelComponent {
     this.routineService.restoreDefaults();
     this.session.syncRoutine(
       this.routineService.byId(this.activeRoutineId()) ?? null,
-      this.activeRoutineId() ?? ''
+      this.activeRoutineId() ?? '',
     );
     this.confirming.set(null);
   }
@@ -232,7 +260,7 @@ export class RoutinesPanelComponent {
   // ---------- Éditeur ----------
 
   toggleStep(id: string): void {
-    this.openStep.update(open => (open === id ? null : id));
+    this.openStep.update((open) => (open === id ? null : id));
     this.revealChosenIcons();
   }
 
@@ -271,18 +299,26 @@ export class RoutinesPanelComponent {
     if (!draft) return;
     const saved: Routine = {
       id: draft.routine.id,
-      ...this.label(draft.name, draft.routine.nameKey, this.i18n.t('routine.new')),
+      ...this.label(
+        draft.name,
+        draft.routine.nameKey,
+        this.i18n.t('routine.new'),
+      ),
       icon: draft.icon,
       rounds: Math.max(1, Math.min(MAX_ROUNDS, Math.round(draft.rounds))),
       workout: draft.workout,
-      steps: draft.steps.map(step => ({
+      steps: draft.steps.map((step) => ({
         id: step.id,
-        ...this.label(step.name, step.nameKey, this.i18n.t('routine.stepUntitled')),
+        ...this.label(
+          step.name,
+          step.nameKey,
+          this.i18n.t('routine.stepUntitled'),
+        ),
         icon: step.icon,
         seconds: step.seconds,
         color: step.color,
-        kind: step.kind
-      }))
+        kind: step.kind,
+      })),
     };
     this.routineService.save(saved);
     this.session.syncRoutine(saved, saved.id);
@@ -312,8 +348,12 @@ export class RoutinesPanelComponent {
   /** Nom par défaut inchangé : la traduction automatique est conservée. */
   private label(name: string, nameKey: I18nKey | undefined, fallback: string) {
     const trimmed = name.trim();
-    const keepKey = !!nameKey && (trimmed === '' || trimmed === this.i18n.t(nameKey));
-    return { name: keepKey ? '' : trimmed || fallback, nameKey: keepKey ? nameKey : undefined };
+    const keepKey =
+      !!nameKey && (trimmed === '' || trimmed === this.i18n.t(nameKey));
+    return {
+      name: keepKey ? '' : trimmed || fallback,
+      nameKey: keepKey ? nameKey : undefined,
+    };
   }
 
   /**
@@ -325,7 +365,9 @@ export class RoutinesPanelComponent {
       const host = this.host.nativeElement as HTMLElement;
       for (const grid of host.querySelectorAll<HTMLElement>('.icons')) {
         const chosen = grid.querySelector<HTMLElement>('.icon.active');
-        if (chosen) grid.scrollTop = chosen.offsetTop - (grid.clientHeight - chosen.clientHeight) / 2;
+        if (chosen)
+          grid.scrollTop =
+            chosen.offsetTop - (grid.clientHeight - chosen.clientHeight) / 2;
       }
     });
   }

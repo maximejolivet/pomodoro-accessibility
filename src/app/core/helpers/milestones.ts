@@ -1,5 +1,8 @@
 import {
-  FINAL_WARNING_MINUTES, LONG_SESSION_MINUTES, MILESTONES, type MilestoneTone
+  FINAL_WARNING_MINUTES,
+  LONG_SESSION_MINUTES,
+  MILESTONES,
+  type MilestoneTone,
 } from '../constants/timer.constants';
 
 /**
@@ -40,16 +43,20 @@ export interface Milestone {
  */
 export function milestonesFor(totalSeconds: number): Milestone[] {
   const total = totalSeconds / 60;
-  const marks = total > LONG_SESSION_MINUTES
-    ? [...MILESTONES]
-    : [Math.round(total / 2), Math.round(total / 4), FINAL_WARNING_MINUTES];
+  const marks =
+    total > LONG_SESSION_MINUTES
+      ? [...MILESTONES]
+      : [Math.round(total / 2), Math.round(total / 4), FINAL_WARNING_MINUTES];
 
   // Un palier doit tomber dans la session (une durée de 45 min n'est pas prévenue à 45),
   // et deux paliers arrondis au même nombre de minutes n'en font qu'un
   const kept = [...new Set(marks)]
-    .filter(minutes => minutes >= FINAL_WARNING_MINUTES && minutes < total)
+    .filter((minutes) => minutes >= FINAL_WARNING_MINUTES && minutes < total)
     .sort((a, b) => b - a);
 
   // Les timbres sont pris par la fin : avec deux paliers, ce sont les deux plus insistants
-  return kept.map((minutes, i) => ({ minutes, tone: MILESTONES[MILESTONES.length - kept.length + i] }));
+  return kept.map((minutes, i) => ({
+    minutes,
+    tone: MILESTONES[MILESTONES.length - kept.length + i],
+  }));
 }

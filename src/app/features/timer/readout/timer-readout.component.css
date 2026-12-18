@@ -145,12 +145,12 @@
   transform: translateY(2px);
 }
 
-.step[aria-disabled="true"] {
+.step[aria-disabled='true'] {
   opacity: 0.45;
   cursor: default;
 }
 
-.step[aria-disabled="true"]:active {
+.step[aria-disabled='true']:active {
   transform: none;
 }
 

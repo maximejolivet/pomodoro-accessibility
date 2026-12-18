@@ -13,7 +13,6 @@ import android.os.SystemClock;
 import android.util.TypedValue;
 import android.view.View;
 import android.widget.RemoteViews;
-
 import java.util.Locale;
 
 /**
@@ -26,7 +25,8 @@ import java.util.Locale;
  */
 public class PomodoroWidgetProvider extends AppWidgetProvider {
 
-    static final String ACTION_TICK = "com.maximejolivet.pomodorotdah.WIDGET_TICK";
+    static final String ACTION_TICK =
+        "com.maximejolivet.pomodorotdah.WIDGET_TICK";
 
     /** Le bitmap voyage par IPC : au-delà, la transaction casse. 320 px suffisent largement. */
     private static final int MAX_DIAL_PX = 320;
@@ -38,7 +38,12 @@ public class PomodoroWidgetProvider extends AppWidgetProvider {
     }
 
     @Override
-    public void onAppWidgetOptionsChanged(Context context, AppWidgetManager manager, int id, android.os.Bundle options) {
+    public void onAppWidgetOptionsChanged(
+        Context context,
+        AppWidgetManager manager,
+        int id,
+        android.os.Bundle options
+    ) {
         render(context, manager, id);
     }
 
@@ -56,28 +61,52 @@ public class PomodoroWidgetProvider extends AppWidgetProvider {
     /** Appelé par le pont quand l'app écrit un nouvel état, et à chaque battement. */
     static void updateAll(Context context) {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
-        int[] ids = manager.getAppWidgetIds(new ComponentName(context, PomodoroWidgetProvider.class));
+        int[] ids = manager.getAppWidgetIds(
+            new ComponentName(context, PomodoroWidgetProvider.class)
+        );
         for (int id : ids) render(context, manager, id);
         scheduleTick(context);
     }
 
-    private static void render(Context context, AppWidgetManager manager, int id) {
+    private static void render(
+        Context context,
+        AppWidgetManager manager,
+        int id
+    ) {
         WidgetState state = WidgetState.load(context);
         android.os.Bundle options = manager.getAppWidgetOptions(id);
-        int widthDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 110);
-        int heightDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110);
+        int widthDp = options.getInt(
+            AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH,
+            110
+        );
+        int heightDp = options.getInt(
+            AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT,
+            110
+        );
 
-        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_pomodoro);
+        RemoteViews views = new RemoteViews(
+            context.getPackageName(),
+            R.layout.widget_pomodoro
+        );
 
-        views.setInt(R.id.widget_root, "setBackgroundResource",
-            state.dark ? R.drawable.widget_bg_dark : R.drawable.widget_bg_light);
+        views.setInt(
+            R.id.widget_root,
+            "setBackgroundResource",
+            state.dark ? R.drawable.widget_bg_dark : R.drawable.widget_bg_light
+        );
 
         // Le cadran prend le plus petit côté disponible, le temps se pose dessous.
         int sideDp = Math.min(widthDp, heightDp);
-        int px = Math.min(MAX_DIAL_PX, Math.max(96, dpToPx(context, sideDp - 40)));
+        int px = Math.min(
+            MAX_DIAL_PX,
+            Math.max(96, dpToPx(context, sideDp - 40))
+        );
         Bitmap dial = DialBitmap.render(
-            state.dialUnits(), state.color, state.dark,
-            state.inSeconds ? state.labelSecShort : null, px
+            state.dialUnits(),
+            state.color,
+            state.dark,
+            state.inSeconds ? state.labelSecShort : null,
+            px
         );
         views.setImageViewBitmap(R.id.widget_dial, dial);
 
@@ -86,7 +115,9 @@ public class PomodoroWidgetProvider extends AppWidgetProvider {
 
         // Le chronomètre ne sert qu'au décompte en cours : lui seul avance tout seul.
         if (state.isRunning()) {
-            long base = SystemClock.elapsedRealtime() + (state.endAt - System.currentTimeMillis());
+            long base =
+                SystemClock.elapsedRealtime() +
+                (state.endAt - System.currentTimeMillis());
             views.setChronometer(R.id.widget_time, base, null, true);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                 views.setChronometerCountDown(R.id.widget_time, true);
@@ -95,20 +126,35 @@ public class PomodoroWidgetProvider extends AppWidgetProvider {
             views.setViewVisibility(R.id.widget_time_static, View.GONE);
             views.setTextColor(R.id.widget_time, ink);
         } else {
-            views.setChronometer(R.id.widget_time, SystemClock.elapsedRealtime(), null, false);
+            views.setChronometer(
+                R.id.widget_time,
+                SystemClock.elapsedRealtime(),
+                null,
+                false
+            );
             views.setViewVisibility(R.id.widget_time, View.GONE);
             views.setViewVisibility(R.id.widget_time_static, View.VISIBLE);
-            views.setTextViewText(R.id.widget_time_static, formatSeconds(state.secondsLeft()));
-            views.setTextColor(R.id.widget_time_static, state.isPaused() ? muted : ink);
+            views.setTextViewText(
+                R.id.widget_time_static,
+                formatSeconds(state.secondsLeft())
+            );
+            views.setTextColor(
+                R.id.widget_time_static,
+                state.isPaused() ? muted : ink
+            );
         }
 
         // Toucher le widget ouvre l'app, et rien d'autre : il montre, il ne commande pas.
-        Intent open = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
+        Intent open = context
+            .getPackageManager()
+            .getLaunchIntentForPackage(context.getPackageName());
         if (open != null) {
             int flags = PendingIntent.FLAG_UPDATE_CURRENT;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) flags |= PendingIntent.FLAG_IMMUTABLE;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) flags |=
+                PendingIntent.FLAG_IMMUTABLE;
             views.setOnClickPendingIntent(
-                R.id.widget_root, PendingIntent.getActivity(context, 0, open, flags)
+                R.id.widget_root,
+                PendingIntent.getActivity(context, 0, open, flags)
             );
         }
 
@@ -121,7 +167,9 @@ public class PomodoroWidgetProvider extends AppWidgetProvider {
      */
     private static void scheduleTick(Context context) {
         WidgetState state = WidgetState.load(context);
-        AlarmManager alarms = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        AlarmManager alarms = (AlarmManager) context.getSystemService(
+            Context.ALARM_SERVICE
+        );
         if (alarms == null) return;
         PendingIntent pending = tickIntent(context);
 
@@ -138,7 +186,10 @@ public class PomodoroWidgetProvider extends AppWidgetProvider {
 
         // Alarme exacte quand le système l'accorde, sinon une alarme ordinaire : le cadran
         // retardera un peu, il ne s'arrêtera pas.
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms.canScheduleExactAlarms()) {
+        if (
+            Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
+            alarms.canScheduleExactAlarms()
+        ) {
             alarms.setExact(AlarmManager.RTC, at, pending);
         } else {
             alarms.set(AlarmManager.RTC, at, pending);
@@ -146,14 +197,20 @@ public class PomodoroWidgetProvider extends AppWidgetProvider {
     }
 
     private static void cancelTick(Context context) {
-        AlarmManager alarms = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        AlarmManager alarms = (AlarmManager) context.getSystemService(
+            Context.ALARM_SERVICE
+        );
         if (alarms != null) alarms.cancel(tickIntent(context));
     }
 
     private static PendingIntent tickIntent(Context context) {
-        Intent intent = new Intent(context, PomodoroWidgetProvider.class).setAction(ACTION_TICK);
+        Intent intent = new Intent(
+            context,
+            PomodoroWidgetProvider.class
+        ).setAction(ACTION_TICK);
         int flags = PendingIntent.FLAG_UPDATE_CURRENT;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) flags |= PendingIntent.FLAG_IMMUTABLE;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) flags |=
+            PendingIntent.FLAG_IMMUTABLE;
         return PendingIntent.getBroadcast(context, 0, intent, flags);
     }
 
@@ -164,7 +221,9 @@ public class PomodoroWidgetProvider extends AppWidgetProvider {
 
     private static int dpToPx(Context context, int dp) {
         return (int) TypedValue.applyDimension(
-            TypedValue.COMPLEX_UNIT_DIP, dp, context.getResources().getDisplayMetrics()
+            TypedValue.COMPLEX_UNIT_DIP,
+            dp,
+            context.getResources().getDisplayMetrics()
         );
     }
 }

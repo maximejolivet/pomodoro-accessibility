@@ -21,7 +21,7 @@ export const LANGUAGES: { code: Lang; label: string }[] = [
   { code: 'it', label: 'Italiano' },
   { code: 'pt', label: 'Português' },
   { code: 'ar', label: 'العربية' },
-  { code: 'ja', label: '日本語' }
+  { code: 'ja', label: '日本語' },
 ];
 
 /**

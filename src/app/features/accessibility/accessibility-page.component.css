@@ -27,10 +27,8 @@
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   /* Sous la barre d'état sur iOS : le lien « retour » y est sinon impossible à toucher */
-  padding:
-    max(16px, env(safe-area-inset-top))
-    max(20px, env(safe-area-inset-right))
-    16px
+  padding: max(16px, env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right)) 16px
     max(20px, env(safe-area-inset-left));
   z-index: 10;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -159,7 +157,9 @@
   border-radius: 12px;
   border-inline-start: 4px solid var(--border);
   background: var(--surface);
-  transition: box-shadow 200ms, border-color 200ms;
+  transition:
+    box-shadow 200ms,
+    border-color 200ms;
 }
 
 .mode:hover {
@@ -203,7 +203,7 @@
 }
 
 .mode-list li:before {
-  content: "→";
+  content: '→';
   position: absolute;
   inset-inline-start: 0;
   color: var(--primary);
@@ -300,7 +300,9 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
-  transition: box-shadow 200ms, border-color 200ms;
+  transition:
+    box-shadow 200ms,
+    border-color 200ms;
 }
 
 .profile-item:hover {
@@ -568,10 +570,8 @@
 @media (max-width: 480px) {
   /* Plus serré, mais la barre d'état de l'iPhone reste réservée : sinon le lien retour passe dessous. */
   .accessibility-header {
-    padding:
-      max(12px, env(safe-area-inset-top))
-      max(16px, env(safe-area-inset-right))
-      12px
+    padding: max(12px, env(safe-area-inset-top))
+      max(16px, env(safe-area-inset-right)) 12px
       max(16px, env(safe-area-inset-left));
   }
 
@@ -788,7 +788,7 @@
 }
 
 .decl-list li::before {
-  content: "→";
+  content: '→';
   position: absolute;
   inset-inline-start: 0;
   color: var(--primary);

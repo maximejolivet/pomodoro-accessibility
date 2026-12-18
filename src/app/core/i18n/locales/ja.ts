@@ -17,7 +17,7 @@ export const ja: Dictionary = {
   'state.extra': '延長',
   'mode.custom': 'カスタム',
   'mode.extra': '+5分',
-  'cycle': 'サイクル {n}/{total}',
+  cycle: 'サイクル {n}/{total}',
 
   'action.start': '開始',
   'action.pause': '一時停止',
@@ -28,7 +28,8 @@ export const ja: Dictionary = {
   'action.minus': '1分減らす',
   'action.plus': '1分増やす',
   'action.dialName': '時間',
-  'action.dialHint': 'ダイヤルをなぞる、または矢印キーや − と + ボタンで分を調整。タップで開始または一時停止',
+  'action.dialHint':
+    'ダイヤルをなぞる、または矢印キーや − と + ボタンで分を調整。タップで開始または一時停止',
   'action.accessibilityInfo': 'RGAA 4.1 のアクセシビリティ文書を見る',
   'action.accessibilityShort': 'RGAA アクセシビリティ',
 
@@ -130,9 +131,11 @@ export const ja: Dictionary = {
   'routine.counted': '今日の集中時間に含める',
   'routine.countedHint': '歯みがきのときは切っておき、勉強のときは入れておく',
   'routine.workout': 'トレーニング',
-  'routine.workoutHint': 'ページの色がステップの色になり、ストップウォッチが大きくなる',
+  'routine.workoutHint':
+    'ページの色がステップの色になり、ストップウォッチが大きくなる',
   'routine.rounds': '周回',
-  'routine.roundsHint': 'ステップの並びを何度も繰り返す。トレーニングやインターバル学習に',
+  'routine.roundsHint':
+    'ステップの並びを何度も繰り返す。トレーニングやインターバル学習に',
   'routine.roundsOnce': '1回だけ',
   'routine.roundsTimes': '{n} 回',
   'routine.round': '{total} 周中 {n} 周目',
@@ -173,14 +176,17 @@ export const ja: Dictionary = {
   'tutorial.goTo': 'ステップ {n} へ',
 
   'tutorial.1.title': '時間が見える',
-  'tutorial.1.text': '色のついた円盤は、時間が過ぎるにつれて小さくなります。ひと目見るだけで十分です。読む必要も、計算する必要もありません。',
+  'tutorial.1.text':
+    '色のついた円盤は、時間が過ぎるにつれて小さくなります。ひと目見るだけで十分です。読む必要も、計算する必要もありません。',
   'tutorial.2.title': '時間を決める',
   'tutorial.2.text': 'ダイヤルを指でなぞるか、− と + をタップします。',
   'tutorial.3.title': '開始と休憩',
   'tutorial.3.text': 'ダイヤルか ▶ をタップします。↺ でリセットします。',
   'tutorial.4.title': 'モードとルーティン',
-  'tutorial.4.text': '⚙︎ で、作業や休憩のモード、またはルーティンを選びます。ルーティンは、絵つきのステップが自動で続いていく流れです。',
+  'tutorial.4.text':
+    '⚙︎ で、作業や休憩のモード、またはルーティンを選びます。ルーティンは、絵つきのステップが自動で続いていく流れです。',
   'tutorial.5.title': 'あなたに合った知らせ方',
-  'tutorial.5.text': '3つの合図で終わりが近いことを知らせます。音、スマホでは振動、色の光、または音声です。すべて ⚙︎ で設定できます。',
-  'notif.channel.end': 'タイマー終了'
+  'tutorial.5.text':
+    '3つの合図で終わりが近いことを知らせます。音、スマホでは振動、色の光、または音声です。すべて ⚙︎ で設定できます。',
+  'notif.channel.end': 'タイマー終了',
 };
