@@ -13,8 +13,8 @@ Items are picked up as described in the [Kanban](docs/10_KANBAN.md); the require
 Things the automated checks cannot confirm. See the open questions of the
 [project brief](docs/01_PROJECT_BRIEF.md) and the native setup in the [TRD](docs/04_TRD.md).
 
-- [ ] `cap open android` still opens the IDE now that `open` is overridden to v11
-      (`package.json` → `overrides`). It works through `require(esm)`, which needs Node 24 or newer.
+- [ ] `cap open android` still opens the IDE. The `open` override was removed from `package.json` → `overrides`
+      (only `minimatch` and `tar` remain); check it on Node 24 or newer.
 - [ ] The dial on a real phone and a real tablet: the case was widened to 8 px from the screen edges, its
       height is capped by the screen, and the control buttons were shrunk to 72 / 52 px.
 - [ ] The mode name chip (`.readout-mode`) in every theme and every colour of the modes.
@@ -32,10 +32,11 @@ The versions in use are listed in the [TRD](docs/04_TRD.md).
       [#14](https://github.com/maximejolivet/pomodoro-accessibility/pull/14)).
 - [ ] **Dependabot alerts** are disabled on the repository (the API answers 403): enable them to get the
       alerts that `npm audit` cannot see.
-- [ ] **GitHub Actions**: add `permissions: contents: read` to `a11y.yml`, pin the actions by SHA, and add a
-      `.github/dependabot.yml` for the `github-actions` ecosystem.
-- [ ] **Deprecated Angular packages**: `@angular/animations` (move to `animate.enter` / `animate.leave`) and
-      `@angular/platform-browser-dynamic` (import from `@angular/platform-browser`).
+- [x] **GitHub Actions**: `permissions: contents: read` set on `a11y.yml` and `format.yml`. Dependabot is not
+      needed for the `github-actions` ecosystem: Renovate already covers it (`renovate.json`).
+- [ ] **GitHub Actions**: pin the actions by SHA (Renovate can do it with its `helpers:pinGitHubActionDigests` preset).
+- [ ] **Deprecated Angular packages**: `@angular/animations` (move to `animate.enter` / `animate.leave`). Remove
+      `@angular/platform-browser-dynamic`: nothing in `src/` imports it, but removing it changes the lockfile.
 - [ ] Major upgrades, one at a time, each with a full test run: Electron 45, TypeScript 7, `uuid` 14
       (also drop the `overrides` entry), Gradle and the Android Gradle plugin 9, Node 26
       (`engines`, `.nvmrc` and the CI workflow change together).
