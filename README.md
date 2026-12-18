@@ -7,6 +7,8 @@
 **Un minuteur visuel pour l'autisme, le TDAH, les troubles DYS et les autres profils neurodivergents.**
 On voit le temps qui reste au lieu de le lire.
 
+<div align="center">
+
 ![TDAH](https://img.shields.io/badge/TDAH-friendly-8b6fd6)
 ![Autisme](https://img.shields.io/badge/autisme-friendly-5d9fb6)
 ![Neurodivergent](https://img.shields.io/badge/neurodivergent-friendly-56b27b)
@@ -199,7 +201,6 @@ Récupère la dernière version sur la [page des releases](https://github.com/ma
   <img src="docs/screenshot-routine.png" alt="Routine du matin en cours, avec la bande de ses quatre étapes" width="260">
   &nbsp;&nbsp;
   <img src="docs/screenshot-modes.png" alt="Éditeur de mode" width="260">
-  &nbsp;&nbsp;
 </p>
 
 ## Les sons
