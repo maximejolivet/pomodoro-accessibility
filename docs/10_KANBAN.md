@@ -52,7 +52,7 @@ Une carte passe en **Terminé** quand :
 
 ## Règles de circulation
 
-- **Commits** au format sémantique : `type(scope): emoji description`, en anglais, sans point final.
+- **Commits** au format sémantique : `type(scope): emoji description`, en français, sans point final.
 - **Branches** : le travail se fait sur `develop` ; une pull request `develop` → `main` livre un lot de changements.
 - **Cartes bloquées** : elles restent dans leur colonne avec la raison du blocage.
 - **Décisions à prendre** : elles sont soumises au porteur du projet dès qu'une carte en dépend. Elles ne sont pas tranchées dans une carte.
@@ -135,7 +135,7 @@ A card moves to **Done** when:
 
 ## Flow rules
 
-- **Commits** in the semantic format: `type(scope): emoji description`, in English, with no final full stop.
+- **Commits** in the semantic format: `type(scope): emoji description`, in French, with no final full stop.
 - **Branches**: work happens on `develop`; a `develop` → `main` pull request ships a batch of changes.
 - **Blocked cards**: they stay in their column with the reason for the block.
 - **Decisions to make**: they go to the project owner as soon as a card depends on them. They are not settled inside a card.
