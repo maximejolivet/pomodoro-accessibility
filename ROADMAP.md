@@ -30,7 +30,7 @@ The versions in use are listed in the [TRD](docs/04_TRD.md).
 - [ ] **Renovate config migration**: let Renovate open its migration PR for `renovate.json`.
 - [x] Merge the open Gradle updates ([#13](https://github.com/maximejolivet/pomodoro-accessibility/pull/13),
       [#14](https://github.com/maximejolivet/pomodoro-accessibility/pull/14)).
-- [ ] **Dependabot alerts** are disabled on the repository (the API answers 403): enable them to get the
+- [ ] **Dependabot alerts** are disabled on the repository (the vulnerability-alerts API answers 404): enable them to get the
       alerts that `npm audit` cannot see.
 - [x] **GitHub Actions**: `permissions: contents: read` set on `a11y.yml` and `format.yml`. Dependabot is not
       needed for the `github-actions` ecosystem: Renovate already covers it (`renovate.json`).
