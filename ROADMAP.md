@@ -53,7 +53,7 @@ The versions in use are listed in the [TRD](docs/04_TRD.md).
 How the checks run, and what they cover, is in the [TRD](docs/04_TRD.md) ("Quality and tests").
 
 - [ ] There are no unit tests: `ng test` has nothing to run. The only suite is Playwright
-      (`npm run test:a11y`, 61 tests). Start with the session service, where the timing rules live.
+      (`npm run test:a11y`, 58 tests). Start with the session service, where the timing rules live.
 - [x] The two "voile d'amorçage" tests described the animated boot screen removed on 2 October (`#boot`,
       `.boot-ring`) and passed because nothing was there. They now cover the boot logo (`.boot-logo`): it
       goes away once the app is ready, pulses, and stops under `prefers-reduced-motion`.
