@@ -14,7 +14,10 @@ const started = performance.now();
 bootstrapApplication(AppComponent, appConfig)
   .catch((err) => console.error(err))
   .finally(() => {
-    const remaining = Math.max(0, SPLASH_MIN_MS - (performance.now() - started));
+    const remaining = Math.max(
+      0,
+      SPLASH_MIN_MS - (performance.now() - started),
+    );
     setTimeout(() => {
       document.documentElement.classList.remove('booting');
       const boot = document.getElementById('boot');

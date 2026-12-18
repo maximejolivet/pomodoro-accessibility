@@ -8,10 +8,38 @@ import type { IconName } from '../services/icons.service';
  * Le choix couvre le quotidien, l'école et le travail, dans cet ordre.
  */
 export const STEP_ICONS: readonly IconName[] = [
-  'sunrise', 'bed', 'shower', 'toothbrush', 'shirt', 'fork', 'cup', 'backpack',
-  'jacket', 'bus', 'medicine', 'cleaning', 'laundry', 'shopping', 'dog', 'book',
-  'pencil', 'bookshelf', 'calculator', 'art', 'music', 'wrench', 'brain', 'computer',
-  'email', 'phone', 'folder', 'run', 'yoga', 'gym', 'moon', 'clock'
+  'sunrise',
+  'bed',
+  'shower',
+  'toothbrush',
+  'shirt',
+  'fork',
+  'cup',
+  'backpack',
+  'jacket',
+  'bus',
+  'medicine',
+  'cleaning',
+  'laundry',
+  'shopping',
+  'dog',
+  'book',
+  'pencil',
+  'bookshelf',
+  'calculator',
+  'art',
+  'music',
+  'wrench',
+  'brain',
+  'computer',
+  'email',
+  'phone',
+  'folder',
+  'run',
+  'yoga',
+  'gym',
+  'moon',
+  'clock',
 ];
 
 /**
@@ -25,7 +53,7 @@ export const STEP_ICONS: readonly IconName[] = [
  */
 export const STEP_DURATIONS: readonly number[] = [
   ...Array.from({ length: 11 }, (_, i) => (i + 1) * 5),
-  ...Array.from({ length: 60 }, (_, i) => (i + 1) * 60)
+  ...Array.from({ length: 60 }, (_, i) => (i + 1) * 60),
 ];
 
 export const MIN_STEP_SECONDS = STEP_DURATIONS[0];
@@ -50,11 +78,51 @@ export const DEFAULT_ROUTINES: Routine[] = [
     nameKey: 'routine.morning',
     icon: 'sunrise',
     steps: [
-      { id: 'morning-shower', name: '', nameKey: 'routine.morning.shower', icon: 'shower', seconds: 10 * 60, color: '#5aa9c4', kind: 'break' },
-      { id: 'morning-breakfast', name: '', nameKey: 'routine.morning.breakfast', icon: 'fork', seconds: 20 * 60, color: '#f3a52b', kind: 'break' },
-      { id: 'morning-teeth', name: '', nameKey: 'routine.morning.teeth', icon: 'toothbrush', seconds: 3 * 60, color: '#56b27b', kind: 'break' },
-      { id: 'morning-dress', name: '', nameKey: 'routine.morning.dress', icon: 'shirt', seconds: 5 * 60, color: '#8b6fd6', kind: 'break' },
-      { id: 'morning-bag', name: '', nameKey: 'routine.morning.bag', icon: 'backpack', seconds: 5 * 60, color: '#ef7d2d', kind: 'break' }
-    ]
-  }
+      {
+        id: 'morning-shower',
+        name: '',
+        nameKey: 'routine.morning.shower',
+        icon: 'shower',
+        seconds: 10 * 60,
+        color: '#5aa9c4',
+        kind: 'break',
+      },
+      {
+        id: 'morning-breakfast',
+        name: '',
+        nameKey: 'routine.morning.breakfast',
+        icon: 'fork',
+        seconds: 20 * 60,
+        color: '#f3a52b',
+        kind: 'break',
+      },
+      {
+        id: 'morning-teeth',
+        name: '',
+        nameKey: 'routine.morning.teeth',
+        icon: 'toothbrush',
+        seconds: 3 * 60,
+        color: '#56b27b',
+        kind: 'break',
+      },
+      {
+        id: 'morning-dress',
+        name: '',
+        nameKey: 'routine.morning.dress',
+        icon: 'shirt',
+        seconds: 5 * 60,
+        color: '#8b6fd6',
+        kind: 'break',
+      },
+      {
+        id: 'morning-bag',
+        name: '',
+        nameKey: 'routine.morning.bag',
+        icon: 'backpack',
+        seconds: 5 * 60,
+        color: '#ef7d2d',
+        kind: 'break',
+      },
+    ],
+  },
 ];

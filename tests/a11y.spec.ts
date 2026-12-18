@@ -1,7 +1,20 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Browser, type Locator, type Page } from '@playwright/test';
+import {
+  expect,
+  test,
+  type Browser,
+  type Locator,
+  type Page,
+} from '@playwright/test';
 
-const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
+const WCAG = [
+  'wcag2a',
+  'wcag2aa',
+  'wcag21a',
+  'wcag21aa',
+  'wcag22aa',
+  'best-practice',
+];
 
 /** Attend que l'app soit rendue : les routes sont chargées à la demande. */
 async function ready(page: Page) {
@@ -18,9 +31,12 @@ async function openSheet(page: Page) {
 async function setMinutes(page: Page, minutes: number) {
   await page.locator('.face').focus();
   await page.keyboard.press('Home');
-  for (let i = 0; i < Math.floor(minutes / 5); i++) await page.keyboard.press('PageDown');
+  for (let i = 0; i < Math.floor(minutes / 5); i++)
+    await page.keyboard.press('PageDown');
   for (let i = 0; i < minutes % 5; i++) await page.keyboard.press('ArrowRight');
-  await expect(page.locator('.readout-time')).toHaveText(`${String(minutes).padStart(2, '0')}:00`);
+  await expect(page.locator('.readout-time')).toHaveText(
+    `${String(minutes).padStart(2, '0')}:00`,
+  );
 }
 
 /**
@@ -28,19 +44,38 @@ async function setMinutes(page: Page, minutes: number) {
  * d'effort, 10 s de repos, six tours. `workout` le fait passer la page en sport.
  */
 async function armTabata(page: Page, workout = true) {
-  await page.addInitScript(on => {
+  await page.addInitScript((on) => {
     localStorage.setItem('pomodoro-tdah.lang', 'fr');
-    localStorage.setItem('pomodoro-tdah.routines', JSON.stringify([{
-      id: 'tabata',
-      name: 'Tabata',
-      icon: '💪',
-      rounds: 6,
-      workout: on,
-      steps: [
-        { id: 'tabata-work', name: 'Effort', icon: '🏃', seconds: 20, color: '#d63f4f', kind: 'focus' },
-        { id: 'tabata-rest', name: 'Repos', icon: '🧘', seconds: 10, color: '#56b27b', kind: 'break' }
-      ]
-    }]));
+    localStorage.setItem(
+      'pomodoro-tdah.routines',
+      JSON.stringify([
+        {
+          id: 'tabata',
+          name: 'Tabata',
+          icon: '💪',
+          rounds: 6,
+          workout: on,
+          steps: [
+            {
+              id: 'tabata-work',
+              name: 'Effort',
+              icon: '🏃',
+              seconds: 20,
+              color: '#d63f4f',
+              kind: 'focus',
+            },
+            {
+              id: 'tabata-rest',
+              name: 'Repos',
+              icon: '🧘',
+              seconds: 10,
+              color: '#56b27b',
+              kind: 'break',
+            },
+          ],
+        },
+      ]),
+    );
     localStorage.setItem('pomodoro-tdah.routine', 'tabata');
   }, workout);
 }
@@ -51,7 +86,9 @@ async function armTabata(page: Page, workout = true) {
  * retirent avec `showTutorial`.
  */
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('pomodoro-tdah.tutorial-seen', 'on'));
+  await page.addInitScript(() =>
+    localStorage.setItem('pomodoro-tdah.tutorial-seen', 'on'),
+  );
 });
 
 /**
@@ -60,7 +97,7 @@ test.beforeEach(async ({ page }) => {
  * navigation, et le tutoriel reviendrait après un rechargement censé prouver le contraire.
  */
 async function showTutorial(page: Page, lang = 'fr') {
-  await page.addInitScript(l => {
+  await page.addInitScript((l) => {
     localStorage.setItem('pomodoro-tdah.lang', l);
     if (sessionStorage.getItem('first-load')) return;
     sessionStorage.setItem('first-load', 'done');
@@ -69,15 +106,23 @@ async function showTutorial(page: Page, lang = 'fr') {
 }
 
 async function violations(page: Page) {
-  const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
-  return violations.map(v => `${v.id} (${v.impact}) × ${v.nodes.length} - ${v.nodes[0].failureSummary}`);
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(WCAG)
+    .analyze();
+  return violations.map(
+    (v) =>
+      `${v.id} (${v.impact}) × ${v.nodes.length} - ${v.nodes[0].failureSummary}`,
+  );
 }
 
 test.describe('axe-core', () => {
   for (const theme of ['light', 'dark'] as const) {
     test(`accueil, thème ${theme}`, async ({ page }) => {
       await page.goto('/');
-      await page.evaluate(t => localStorage.setItem('pomodoro-tdah.theme', t), theme);
+      await page.evaluate(
+        (t) => localStorage.setItem('pomodoro-tdah.theme', t),
+        theme,
+      );
       await page.reload();
       await ready(page);
       expect(await violations(page)).toEqual([]);
@@ -85,7 +130,10 @@ test.describe('axe-core', () => {
 
     test(`panneau de réglages, thème ${theme}`, async ({ page }) => {
       await page.goto('/');
-      await page.evaluate(t => localStorage.setItem('pomodoro-tdah.theme', t), theme);
+      await page.evaluate(
+        (t) => localStorage.setItem('pomodoro-tdah.theme', t),
+        theme,
+      );
       await page.reload();
       await ready(page);
       await openSheet(page);
@@ -96,7 +144,7 @@ test.describe('axe-core', () => {
     });
   }
 
-  test("éditeur de mode, état de confirmation", async ({ page }) => {
+  test('éditeur de mode, état de confirmation', async ({ page }) => {
     await page.goto('/');
     await ready(page);
     await openSheet(page);
@@ -108,7 +156,9 @@ test.describe('axe-core', () => {
     expect(await violations(page)).toEqual([]);
   });
 
-  test('page accessibilité, et en arabe (même sens de lecture)', async ({ page }) => {
+  test('page accessibilité, et en arabe (même sens de lecture)', async ({
+    page,
+  }) => {
     await page.goto('/accessibility');
     await ready(page);
     expect(await violations(page)).toEqual([]);
@@ -121,7 +171,9 @@ test.describe('axe-core', () => {
 });
 
 test.describe('clavier', () => {
-  test('le cadran se règle aux flèches, Page ↑/↓, Début et Fin', async ({ page }) => {
+  test('le cadran se règle aux flèches, Page ↑/↓, Début et Fin', async ({
+    page,
+  }) => {
     await page.goto('/');
     await ready(page);
     await page.locator('.face').focus();
@@ -150,14 +202,18 @@ test.describe('clavier', () => {
       const where = await page.evaluate(() => {
         const el = document.activeElement;
         if (!el || el === document.body) return 'body';
-        return el.closest('.sheet') ? 'sheet' : `${el.tagName}.${(el.className || '').toString().split(' ')[0]}`;
+        return el.closest('.sheet')
+          ? 'sheet'
+          : `${el.tagName}.${(el.className || '').toString().split(' ')[0]}`;
       });
       if (where !== 'sheet' && where !== 'body') outside.push(where);
     }
     expect(outside, 'aucun arrêt de tabulation derrière la modale').toEqual([]);
   });
 
-  test('Échap ferme le panneau et rend le focus au bouton qui l’a ouvert', async ({ page }) => {
+  test('Échap ferme le panneau et rend le focus au bouton qui l’a ouvert', async ({
+    page,
+  }) => {
     await page.goto('/');
     await ready(page);
     await openSheet(page);
@@ -166,13 +222,18 @@ test.describe('clavier', () => {
     await expect(page.locator('.controls button').last()).toBeFocused();
   });
 
-  test('les flèches changent d’onglet depuis la liste d’onglets', async ({ page }) => {
+  test('les flèches changent d’onglet depuis la liste d’onglets', async ({
+    page,
+  }) => {
     await page.goto('/');
     await ready(page);
     await openSheet(page);
     await expect(page.locator('.tab.active')).toBeFocused();
     await page.keyboard.press('ArrowRight');
-    await expect(page.locator('.tab.active')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('.tab.active')).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
     await expect(page.locator('#panel-settings')).toBeVisible();
     await page.keyboard.press('ArrowLeft');
     await expect(page.locator('#panel-modes')).toBeVisible();
@@ -183,7 +244,9 @@ test.describe('réglage sans glisser (WCAG 2.5.7)', () => {
   const minus = (page: Page) => page.locator('.step').first();
   const plus = (page: Page) => page.locator('.step').last();
 
-  test('les boutons − et + règlent la durée en un seul appui', async ({ page }) => {
+  test('les boutons − et + règlent la durée en un seul appui', async ({
+    page,
+  }) => {
     await page.goto('/');
     await ready(page);
     const time = page.locator('.readout-time');
@@ -196,7 +259,9 @@ test.describe('réglage sans glisser (WCAG 2.5.7)', () => {
     await expect(time).toHaveText('25:00');
   });
 
-  test('ils s’activent aussi au clavier et annoncent la nouvelle durée', async ({ page }) => {
+  test('ils s’activent aussi au clavier et annoncent la nouvelle durée', async ({
+    page,
+  }) => {
     await page.goto('/');
     await page.evaluate(() => localStorage.setItem('pomodoro-tdah.lang', 'fr'));
     await page.reload();
@@ -248,7 +313,9 @@ test.describe('sémantique du cadran', () => {
     const dial = page.getByRole('slider');
     // Le nom est un nom, pas le mode d'emploi : celui-ci est une description
     await expect(dial).toHaveAccessibleName('Durée');
-    await expect(dial).toHaveAccessibleDescription(/glisser.*flèches.*démarrer/i);
+    await expect(dial).toHaveAccessibleDescription(
+      /glisser.*flèches.*démarrer/i,
+    );
     await expect(dial).toHaveAttribute('aria-valuetext', /^\d+ minutes$/);
     await expect(dial).toHaveAttribute('aria-valuenow', '25');
 
@@ -260,18 +327,25 @@ test.describe('sémantique du cadran', () => {
 });
 
 test.describe('mise en page', () => {
-  test('aucun défilement horizontal à 320 px (WCAG 1.4.10)', async ({ page }) => {
+  test('aucun défilement horizontal à 320 px (WCAG 1.4.10)', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     for (const url of ['/', '/accessibility']) {
       await page.goto(url);
       await ready(page);
-      const overflow = await page.evaluate(() =>
-        document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      const overflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      );
       expect(overflow, `débordement sur ${url}`).toBe(0);
     }
   });
 
-  test('texte agrandi à 200 %, sans défilement horizontal (WCAG 1.4.4)', async ({ page }) => {
+  test('texte agrandi à 200 %, sans défilement horizontal (WCAG 1.4.4)', async ({
+    page,
+  }) => {
     for (const url of ['/', '/accessibility']) {
       await page.goto(url);
       await ready(page);
@@ -279,38 +353,69 @@ test.describe('mise en page', () => {
       // sinon l'héritage se compose et la page explose.
       await page.evaluate(() => {
         const els = [...document.querySelectorAll('*')];
-        const sizes = els.map(el => parseFloat(getComputedStyle(el).fontSize));
+        const sizes = els.map((el) =>
+          parseFloat(getComputedStyle(el).fontSize),
+        );
         els.forEach((el, i) => {
-          if (sizes[i]) el.style.setProperty('font-size', `${sizes[i] * 2}px`, 'important');
+          if (sizes[i])
+            el.style.setProperty('font-size', `${sizes[i] * 2}px`, 'important');
         });
       });
-      const overflow = await page.evaluate(() =>
-        document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      const overflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      );
       expect(overflow, `débordement sur ${url} à 200 %`).toBe(0);
     }
   });
 
-  test("l'espacement du texte ne tronque rien (WCAG 1.4.12)", async ({ page }) => {
+  test("l'espacement du texte ne tronque rien (WCAG 1.4.12)", async ({
+    page,
+  }) => {
     await page.goto('/accessibility');
     await ready(page);
-    await page.addStyleTag({ content: `*, *::before, *::after {
+    await page.addStyleTag({
+      content: `*, *::before, *::after {
       line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }
-      p { margin-bottom: 2em !important; }` });
-    const truncated = await page.evaluate(() => [...document.querySelectorAll('main *')]
-      .filter(el => el.children.length === 0 && el.textContent?.trim() && !el.closest('.sr-only') && !el.classList.contains('sr-only'))
-      .filter(el => {
-        const cs = getComputedStyle(el);
-        const hidden = cs.overflow === 'hidden' || cs.overflowY === 'hidden' || cs.textOverflow === 'ellipsis';
-        return hidden && (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2);
-      })
-      .map(el => `${el.tagName}.${(el.className || '').toString().split(' ')[0]}`));
+      p { margin-bottom: 2em !important; }`,
+    });
+    const truncated = await page.evaluate(() =>
+      [...document.querySelectorAll('main *')]
+        .filter(
+          (el) =>
+            el.children.length === 0 &&
+            el.textContent?.trim() &&
+            !el.closest('.sr-only') &&
+            !el.classList.contains('sr-only'),
+        )
+        .filter((el) => {
+          const cs = getComputedStyle(el);
+          const hidden =
+            cs.overflow === 'hidden' ||
+            cs.overflowY === 'hidden' ||
+            cs.textOverflow === 'ellipsis';
+          return (
+            hidden &&
+            (el.scrollHeight > el.clientHeight + 2 ||
+              el.scrollWidth > el.clientWidth + 2)
+          );
+        })
+        .map(
+          (el) =>
+            `${el.tagName}.${(el.className || '').toString().split(' ')[0]}`,
+        ),
+    );
     expect(truncated).toEqual([]);
   });
 });
 
 test.describe('contraste des composants (WCAG 1.4.11)', () => {
   const luminance = ([r, g, b]: number[]) => {
-    const f = (c: number) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+    const f = (c: number) => {
+      c /= 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    };
     return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
   };
   const ratio = (a: number[], b: number[]) => {
@@ -326,37 +431,56 @@ test.describe('contraste des composants (WCAG 1.4.11)', () => {
     const box = await target.boundingBox();
     if (!box) throw new Error('élément introuvable');
     const m = 10;
-    const png = (await page.screenshot({ clip: {
-      x: Math.round(box.x - m), y: Math.round(box.y - m),
-      width: Math.round(box.width + 2 * m), height: Math.round(box.height + 2 * m)
-    } })).toString('base64');
+    const png = (
+      await page.screenshot({
+        clip: {
+          x: Math.round(box.x - m),
+          y: Math.round(box.y - m),
+          width: Math.round(box.width + 2 * m),
+          height: Math.round(box.height + 2 * m),
+        },
+      })
+    ).toString('base64');
 
     const reader = await browser.newPage();
-    const { bg, inside } = await reader.evaluate(async ({ data, m }) => {
-      const img = new Image();
-      img.src = 'data:image/png;base64,' + data;
-      await img.decode();
-      const canvas = document.createElement('canvas');
-      canvas.width = img.width;
-      canvas.height = img.height;
-      const ctx = canvas.getContext('2d')!;
-      ctx.drawImage(img, 0, 0);
-      const d = ctx.getImageData(0, 0, img.width, img.height).data;
-      const at = (x: number, y: number) => [d[(y * img.width + x) * 4], d[(y * img.width + x) * 4 + 1], d[(y * img.width + x) * 4 + 2]];
-      const pixels: number[][] = [];
-      for (let y = m + 1; y < img.height - m - 1; y++)
-        for (let x = m + 1; x < img.width - m - 1; x++) pixels.push(at(x, y));
-      return { bg: at(1, 1), inside: pixels };
-    }, { data: png, m });
+    const { bg, inside } = await reader.evaluate(
+      async ({ data, m }) => {
+        const img = new Image();
+        img.src = 'data:image/png;base64,' + data;
+        await img.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext('2d')!;
+        ctx.drawImage(img, 0, 0);
+        const d = ctx.getImageData(0, 0, img.width, img.height).data;
+        const at = (x: number, y: number) => [
+          d[(y * img.width + x) * 4],
+          d[(y * img.width + x) * 4 + 1],
+          d[(y * img.width + x) * 4 + 2],
+        ];
+        const pixels: number[][] = [];
+        for (let y = m + 1; y < img.height - m - 1; y++)
+          for (let x = m + 1; x < img.width - m - 1; x++) pixels.push(at(x, y));
+        return { bg: at(1, 1), inside: pixels };
+      },
+      { data: png, m },
+    );
     await reader.close();
 
     return inside.reduce((best, px) => Math.max(best, ratio(px, bg)), 0);
   }
 
   for (const theme of ['light', 'dark'] as const) {
-    test(`les interrupteurs restent identifiables, thème ${theme}`, async ({ page, browser }) => {
+    test(`les interrupteurs restent identifiables, thème ${theme}`, async ({
+      page,
+      browser,
+    }) => {
       await page.goto('/');
-      await page.evaluate(t => localStorage.setItem('pomodoro-tdah.theme', t), theme);
+      await page.evaluate(
+        (t) => localStorage.setItem('pomodoro-tdah.theme', t),
+        theme,
+      );
       await page.reload();
       await ready(page);
       await openSheet(page);
@@ -371,7 +495,10 @@ test.describe('contraste des composants (WCAG 1.4.11)', () => {
       for (let i = 0; i < count; i++) {
         const contrast = await maxContrast(browser, page, switches.nth(i));
         const state = (await switches.nth(i).isChecked()) ? 'allumé' : 'éteint';
-        expect(contrast, `interrupteur ${state} n° ${i + 1}`).toBeGreaterThanOrEqual(3);
+        expect(
+          contrast,
+          `interrupteur ${state} n° ${i + 1}`,
+        ).toBeGreaterThanOrEqual(3);
       }
     });
   }
@@ -380,7 +507,7 @@ test.describe('contraste des composants (WCAG 1.4.11)', () => {
 test.describe('annonce vocale', () => {
   /** Enregistre ce que l'app demande à la synthèse : rien n'est prononcé pendant le test. */
   async function captureSpeech(page: Page, mode?: 'milestones' | 'minutes') {
-    await page.addInitScript(m => {
+    await page.addInitScript((m) => {
       (window as any).__spoken = [];
       SpeechSynthesis.prototype.speak = function (u: SpeechSynthesisUtterance) {
         (window as any).__spoken.push({ text: u.text, lang: u.lang });
@@ -400,26 +527,34 @@ test.describe('annonce vocale', () => {
   }
 
   const spoken = (page: Page) =>
-    page.evaluate(() => (window as any).__spoken as { text: string; lang: string }[]);
+    page.evaluate(
+      () => (window as any).__spoken as { text: string; lang: string }[],
+    );
 
-  test('le décompte dit chaque minute, puis la fin et ce qui suit', async ({ page }) => {
+  test('le décompte dit chaque minute, puis la fin et ce qui suit', async ({
+    page,
+  }) => {
     await captureSpeech(page, 'minutes');
     await startCountdown(page, 2);
     // Rien au démarrage : la durée réglée vient d'être lue, la répéter n'apporte rien
     expect(await spoken(page)).toEqual([]);
 
     await page.clock.runFor(61_000);
-    expect(await spoken(page)).toEqual([{ text: "Plus qu'une minute", lang: 'fr' }]);
+    expect(await spoken(page)).toEqual([
+      { text: "Plus qu'une minute", lang: 'fr' },
+    ]);
 
     // À la fin, une seule phrase dit aussi la suite : deux voix se couperaient l'une l'autre
     await page.clock.runFor(61_000);
     expect(await spoken(page)).toEqual([
       { text: "Plus qu'une minute", lang: 'fr' },
-      { text: 'Temps écoulé. +5 min pour terminer.', lang: 'fr' }
+      { text: 'Temps écoulé. +5 min pour terminer.', lang: 'fr' },
     ]);
   });
 
-  test('en mode Paliers, seuls les paliers de la session se disent', async ({ page }) => {
+  test('en mode Paliers, seuls les paliers de la session se disent', async ({
+    page,
+  }) => {
     // Six minutes d'horloge simulée, six cents ticks : le décompte est bavard
     test.setTimeout(90_000);
     await captureSpeech(page, 'milestones');
@@ -427,7 +562,7 @@ test.describe('annonce vocale', () => {
 
     // Une minute ordinaire ne dit rien : c'est ce qui distingue « Paliers » de « Chaque minute »
     await page.clock.runFor(61_000);
-    expect(await spoken(page), 'la 5e minute n\'est pas un palier').toEqual([]);
+    expect(await spoken(page), "la 5e minute n'est pas un palier").toEqual([]);
 
     // Les paliers, eux, sont calculés sur la durée réglée : la moitié, le dernier quart,
     // puis la dernière minute. Des paliers fixes à 45 / 30 / 15 ne préviendraient jamais
@@ -435,15 +570,17 @@ test.describe('annonce vocale', () => {
     await page.clock.runFor(2 * 60_000);
     await page.clock.runFor(60_000);
     await page.clock.runFor(60_000);
-    expect((await spoken(page)).map(s => s.text)).toEqual([
+    expect((await spoken(page)).map((s) => s.text)).toEqual([
       'Plus que 3 minutes',
       'Plus que 2 minutes',
-      "Plus qu'une minute"
+      "Plus qu'une minute",
     ]);
 
     // La fin, elle, se dit dans tous les modes
     await page.clock.runFor(61_000);
-    expect((await spoken(page)).at(-1)?.text).toBe('Temps écoulé. +5 min pour terminer.');
+    expect((await spoken(page)).at(-1)?.text).toBe(
+      'Temps écoulé. +5 min pour terminer.',
+    );
   });
 });
 
@@ -455,7 +592,9 @@ test.describe('alerte visuelle', () => {
     await page.locator('#tab-settings').click();
   }
 
-  test('la fin allume l’éclat puis laisse un bandeau qui ne disparaît pas', async ({ page }) => {
+  test('la fin allume l’éclat puis laisse un bandeau qui ne disparaît pas', async ({
+    page,
+  }) => {
     await page.addInitScript(() => {
       localStorage.setItem('pomodoro-tdah.lang', 'fr');
       localStorage.setItem('pomodoro-tdah.visual-alert', 'soft');
@@ -495,10 +634,31 @@ test.describe('routines', () => {
     name: 'Matin',
     icon: '🌅',
     steps: [
-      { id: 's1', name: 'Habillage', icon: '👕', seconds: 60, color: '#8b6fd6', kind: 'focus' },
-      { id: 's2', name: 'Repas', icon: '🥣', seconds: 60, color: '#56b27b', kind: 'break' },
-      { id: 's3', name: 'Dents', icon: '🪥', seconds: 60, color: '#5aa9c4', kind: 'break' }
-    ]
+      {
+        id: 's1',
+        name: 'Habillage',
+        icon: '👕',
+        seconds: 60,
+        color: '#8b6fd6',
+        kind: 'focus',
+      },
+      {
+        id: 's2',
+        name: 'Repas',
+        icon: '🥣',
+        seconds: 60,
+        color: '#56b27b',
+        kind: 'break',
+      },
+      {
+        id: 's3',
+        name: 'Dents',
+        icon: '🪥',
+        seconds: 60,
+        color: '#5aa9c4',
+        kind: 'break',
+      },
+    ],
   };
 
   async function seed(page: Page, spoken = false) {
@@ -510,19 +670,23 @@ test.describe('routines', () => {
         if (capture) {
           (window as any).__spoken = [];
           localStorage.setItem('pomodoro-tdah.speech', 'milestones');
-          SpeechSynthesis.prototype.speak = function (u: SpeechSynthesisUtterance) {
+          SpeechSynthesis.prototype.speak = function (
+            u: SpeechSynthesisUtterance,
+          ) {
             (window as any).__spoken.push(u.text);
           };
         }
       },
-      [JSON.stringify([ROUTINE]), spoken] as const
+      [JSON.stringify([ROUTINE]), spoken] as const,
     );
   }
 
   /** Tablette et bureau : l'onglet est au milieu de la barre. Le téléphone le pose en haut. */
   const WIDE = { width: 820, height: 1180 };
 
-  test('sur téléphone, l’onglet est en haut ; sur tablette, il reste au milieu, avec l’icône et le nom de la routine', async ({ page }) => {
+  test('sur téléphone, l’onglet est en haut ; sur tablette, il reste au milieu, avec l’icône et le nom de la routine', async ({
+    page,
+  }) => {
     await seed(page);
     await page.goto('/');
     await ready(page);
@@ -543,9 +707,12 @@ test.describe('routines', () => {
     await page.locator('.routine-rail').click();
     await chips(page).nth(n).click();
   };
-  const said = (page: Page) => page.evaluate(() => (window as any).__spoken as string[]);
+  const said = (page: Page) =>
+    page.evaluate(() => (window as any).__spoken as string[]);
 
-  test('la bande situe chaque étape, et axe-core n’y trouve rien', async ({ page }) => {
+  test('la bande situe chaque étape, et axe-core n’y trouve rien', async ({
+    page,
+  }) => {
     await seed(page);
     await page.goto('/');
     await ready(page);
@@ -560,7 +727,9 @@ test.describe('routines', () => {
     expect(await violations(page)).toEqual([]);
   });
 
-  test('une étape est un bouton : on y va directement, dans les deux sens', async ({ page }) => {
+  test('une étape est un bouton : on y va directement, dans les deux sens', async ({
+    page,
+  }) => {
     await page.setViewportSize(WIDE);
     await seed(page);
     await page.goto('/');
@@ -579,7 +748,9 @@ test.describe('routines', () => {
     await expect(page.locator('.details-steps li.done')).toHaveCount(0);
   });
 
-  test('une étape finie enchaîne sur la suivante, qui est annoncée', async ({ page }) => {
+  test('une étape finie enchaîne sur la suivante, qui est annoncée', async ({
+    page,
+  }) => {
     await seed(page, true);
     await page.clock.install();
     await page.goto('/');
@@ -597,7 +768,9 @@ test.describe('routines', () => {
     await expect(page.locator('.readout-mode')).toHaveText('Dents');
   });
 
-  test('la dernière étape terminée coche toute la routine et le dit', async ({ page }) => {
+  test('la dernière étape terminée coche toute la routine et le dit', async ({
+    page,
+  }) => {
     await page.setViewportSize(WIDE);
     await seed(page, true);
     await page.clock.install();
@@ -609,9 +782,15 @@ test.describe('routines', () => {
     await page.clock.runFor(61_000);
 
     await expect(page.locator('.details-steps li.done')).toHaveCount(3);
-    await expect(page.locator('.detail-row[aria-current="step"]')).toHaveCount(0);
-    expect(await said(page)).toEqual(['Temps écoulé. Routine terminée : Matin']);
-    await expect(page.locator('#a11y-announcements')).toHaveText('Routine terminée : Matin');
+    await expect(page.locator('.detail-row[aria-current="step"]')).toHaveCount(
+      0,
+    );
+    expect(await said(page)).toEqual([
+      'Temps écoulé. Routine terminée : Matin',
+    ]);
+    await expect(page.locator('#a11y-announcements')).toHaveText(
+      'Routine terminée : Matin',
+    );
   });
 
   test('quitter la routine rend le cadran au mode choisi', async ({ page }) => {
@@ -632,21 +811,30 @@ test.describe('routines', () => {
     await page.goto('/');
     await ready(page);
     await page.locator('.routine-rail').click();
-    for (const target of [chips(page).first(), page.getByRole('button', { name: /quitter la routine/i })]) {
+    for (const target of [
+      chips(page).first(),
+      page.getByRole('button', { name: /quitter la routine/i }),
+    ]) {
       const box = await target.boundingBox();
       expect(box!.height).toBeGreaterThanOrEqual(44);
     }
   });
 
-  test('l’éditeur de routine se tient, étape dépliée comprise', async ({ page }) => {
+  test('l’éditeur de routine se tient, étape dépliée comprise', async ({
+    page,
+  }) => {
     await page.setViewportSize(WIDE);
     await seed(page);
     await page.goto('/');
     await ready(page);
     await openSheet(page);
 
-    await page.getByRole('button', { name: 'Modifier la routine Matin' }).click();
-    await expect(page.getByRole('button', { name: 'Ajouter une étape' })).toBeVisible();
+    await page
+      .getByRole('button', { name: 'Modifier la routine Matin' })
+      .click();
+    await expect(
+      page.getByRole('button', { name: 'Ajouter une étape' }),
+    ).toBeVisible();
     // L'éditeur prend tout l'onglet : la liste des modes s'efface le temps de l'édition
     await expect(page.locator('.preset')).toHaveCount(0);
     expect(await violations(page), 'éditeur replié').toEqual([]);
@@ -668,10 +856,13 @@ test.describe('routines', () => {
 });
 
 test.describe("tutoriel d'accueil", () => {
-  const dialog = (page: Page) => page.getByRole('dialog', { name: 'Bienvenue' });
+  const dialog = (page: Page) =>
+    page.getByRole('dialog', { name: 'Bienvenue' });
   const next = (page: Page) => page.getByRole('button', { name: 'Suivant' });
-  const previous = (page: Page) => page.getByRole('button', { name: 'Précédent' });
-  const dots = (page: Page) => page.getByRole('group', { name: 'Bienvenue' }).getByRole('button');
+  const previous = (page: Page) =>
+    page.getByRole('button', { name: 'Précédent' });
+  const dots = (page: Page) =>
+    page.getByRole('group', { name: 'Bienvenue' }).getByRole('button');
 
   /**
    * Attend que la bande ait fini de glisser. Sans cette attente, axe-core mesure la vue
@@ -684,7 +875,12 @@ test.describe("tutoriel d'accueil", () => {
       const slide = document.querySelector('.tutorial .slide:not([inert])');
       const viewport = document.querySelector('.tutorial .viewport');
       if (!slide || !viewport) return false;
-      return Math.abs(slide.getBoundingClientRect().left - viewport.getBoundingClientRect().left) < 1;
+      return (
+        Math.abs(
+          slide.getBoundingClientRect().left -
+            viewport.getBoundingClientRect().left,
+        ) < 1
+      );
     });
   }
 
@@ -699,7 +895,10 @@ test.describe("tutoriel d'accueil", () => {
     test(`axe-core n'y trouve rien, thème ${theme}`, async ({ page }) => {
       // Le thème est posé avant le premier rendu : un rechargement ferait du lancement
       // suivant un lancement ordinaire, sans tutoriel
-      await page.addInitScript(t => localStorage.setItem('pomodoro-tdah.theme', t), theme);
+      await page.addInitScript(
+        (t) => localStorage.setItem('pomodoro-tdah.theme', t),
+        theme,
+      );
       await open(page);
       await expect(dialog(page)).toBeVisible();
       await settled(page);
@@ -717,11 +916,15 @@ test.describe("tutoriel d'accueil", () => {
     await expect(page.getByRole('dialog', { name: 'أهلًا بك' })).toBeVisible();
     // La deuxième vue doit être lisible : un décalage pris à l'envers laisserait le vide
     await page.getByRole('button', { name: 'التالي' }).click();
-    await expect(page.locator('.slide:not([inert]) .slide-title')).toHaveText('ضبط المدة');
+    await expect(page.locator('.slide:not([inert]) .slide-title')).toHaveText(
+      'ضبط المدة',
+    );
     expect(await violations(page)).toEqual([]);
   });
 
-  test('il se traverse au clavier, sans jamais quitter la modale', async ({ page }) => {
+  test('il se traverse au clavier, sans jamais quitter la modale', async ({
+    page,
+  }) => {
     await open(page);
 
     // Pas de focus imposé à l'ouverture (b8118fa) : on le pose sur « Suivant », qui y reste
@@ -730,21 +933,31 @@ test.describe("tutoriel d'accueil", () => {
     await expect(next(page)).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(next(page)).toBeFocused();
-    await expect(page.locator('.slide:not([inert]) .slide-title')).toHaveText('Régler la durée');
+    await expect(page.locator('.slide:not([inert]) .slide-title')).toHaveText(
+      'Régler la durée',
+    );
 
     // Les flèches avancent et reculent
     await page.keyboard.press('ArrowRight');
-    await expect(page.locator('.slide:not([inert]) .slide-title')).toHaveText('Démarrer, faire une pause');
+    await expect(page.locator('.slide:not([inert]) .slide-title')).toHaveText(
+      'Démarrer, faire une pause',
+    );
     await page.keyboard.press('ArrowLeft');
-    await expect(page.locator('.slide:not([inert]) .slide-title')).toHaveText('Régler la durée');
+    await expect(page.locator('.slide:not([inert]) .slide-title')).toHaveText(
+      'Régler la durée',
+    );
 
     // Derrière, la page est inerte : la tabulation ne peut pas en sortir (WCAG 2.1.2)
     await expect(page.locator('.stage-content')).toHaveAttribute('inert', '');
     for (let i = 0; i < 12; i++) await page.keyboard.press('Tab');
-    expect(await page.evaluate(() => !!document.activeElement?.closest('.tutorial'))).toBe(true);
+    expect(
+      await page.evaluate(() => !!document.activeElement?.closest('.tutorial')),
+    ).toBe(true);
   });
 
-  test('la dernière vue termine, et le focus revient sur Démarrer', async ({ page }) => {
+  test('la dernière vue termine, et le focus revient sur Démarrer', async ({
+    page,
+  }) => {
     await open(page);
     for (let i = 0; i < 4; i++) await next(page).click();
 
@@ -755,10 +968,15 @@ test.describe("tutoriel d'accueil", () => {
 
     await expect(dialog(page)).toHaveCount(0);
     await expect(page.getByRole('button', { name: /démarrer/i })).toBeFocused();
-    await expect(page.locator('.stage-content')).not.toHaveAttribute('inert', '');
+    await expect(page.locator('.stage-content')).not.toHaveAttribute(
+      'inert',
+      '',
+    );
   });
 
-  test('seules les vues à l’écran sont lues, et les points y mènent', async ({ page }) => {
+  test('seules les vues à l’écran sont lues, et les points y mènent', async ({
+    page,
+  }) => {
     await open(page);
 
     // Quatre vues sur cinq sont hors du champ : ni la tabulation ni le lecteur d'écran
@@ -773,20 +991,31 @@ test.describe("tutoriel d'accueil", () => {
     // Les cibles se visent, même d'une main qui tremble (WCAG 2.5.8)
     for (const target of [points.first(), next(page), previous(page)]) {
       const box = await target.boundingBox();
-      expect(box!.height, await target.getAttribute('aria-label') ?? '').toBeGreaterThanOrEqual(44);
+      expect(
+        box!.height,
+        (await target.getAttribute('aria-label')) ?? '',
+      ).toBeGreaterThanOrEqual(44);
     }
 
     // Et chaque point mène directement à sa vue
     await points.nth(4).click();
     await expect(points.nth(4)).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('.slide:not([inert]) .slide-title')).toHaveText('Être prévenu à ta façon');
+    await expect(page.locator('.slide:not([inert]) .slide-title')).toHaveText(
+      'Être prévenu à ta façon',
+    );
   });
 
-  test('« Passer » le referme, et il ne revient pas tout seul', async ({ page }) => {
+  test('« Passer » le referme, et il ne revient pas tout seul', async ({
+    page,
+  }) => {
     await open(page);
     await page.getByRole('button', { name: 'Passer' }).click();
     await expect(dialog(page)).toHaveCount(0);
-    expect(await page.evaluate(() => localStorage.getItem('pomodoro-tdah.tutorial-seen'))).toBe('on');
+    expect(
+      await page.evaluate(() =>
+        localStorage.getItem('pomodoro-tdah.tutorial-seen'),
+      ),
+    ).toBe('on');
 
     // Au lancement suivant, le minuteur est là tout de suite
     await page.reload();
@@ -813,17 +1042,34 @@ test.describe('secondes et tours', () => {
     icon: '💪',
     rounds: 2,
     steps: [
-      { id: 'work', name: 'Effort', icon: '🏃', seconds: 5, color: '#d63f4f', kind: 'focus' },
-      { id: 'rest', name: 'Repos', icon: '🧘', seconds: 5, color: '#56b27b', kind: 'break' }
-    ]
+      {
+        id: 'work',
+        name: 'Effort',
+        icon: '🏃',
+        seconds: 5,
+        color: '#d63f4f',
+        kind: 'focus',
+      },
+      {
+        id: 'rest',
+        name: 'Repos',
+        icon: '🧘',
+        seconds: 5,
+        color: '#56b27b',
+        kind: 'break',
+      },
+    ],
   };
 
   async function seedTabata(page: Page) {
-    await page.addInitScript(routine => {
-      localStorage.setItem('pomodoro-tdah.lang', 'fr');
-      localStorage.setItem('pomodoro-tdah.routines', routine as string);
-      localStorage.setItem('pomodoro-tdah.routine', 'tabata');
-    }, JSON.stringify([TABATA]));
+    await page.addInitScript(
+      (routine) => {
+        localStorage.setItem('pomodoro-tdah.lang', 'fr');
+        localStorage.setItem('pomodoro-tdah.routines', routine as string);
+        localStorage.setItem('pomodoro-tdah.routine', 'tabata');
+      },
+      JSON.stringify([TABATA]),
+    );
   }
 
   const chips = (page: Page) => page.locator('.detail-row');
@@ -833,7 +1079,9 @@ test.describe('secondes et tours', () => {
     await chips(page).nth(n).click();
   };
 
-  test('une étape peut durer quelques secondes, et le dire', async ({ page }) => {
+  test('une étape peut durer quelques secondes, et le dire', async ({
+    page,
+  }) => {
     await seedTabata(page);
     await page.goto('/');
     await ready(page);
@@ -842,19 +1090,27 @@ test.describe('secondes et tours', () => {
     await expect(page.locator('.readout-time')).toHaveText('00:05');
     await expect(chips(page).first()).toContainText('Effort');
     await expect(chips(page).first()).toContainText('en cours');
-    await expect(chips(page).first().locator('.detail-meta')).toHaveText('5 secondes');
+    await expect(chips(page).first().locator('.detail-meta')).toHaveText(
+      '5 secondes',
+    );
   });
 
-  test('la durée se règle au clavier, d’une seconde à une heure', async ({ page }) => {
+  test('la durée se règle au clavier, d’une seconde à une heure', async ({
+    page,
+  }) => {
     await seedTabata(page);
     await page.goto('/');
     await ready(page);
     await openSheet(page);
-    await page.getByRole('button', { name: 'Modifier la routine Tabata' }).click();
+    await page
+      .getByRole('button', { name: 'Modifier la routine Tabata' })
+      .click();
     await page.getByRole('button', { name: 'Modifier Effort' }).click();
 
     // Dans le panneau : le cadran porte lui aussi le nom « Durée »
-    const duration = page.locator('.sheet').getByRole('slider', { name: /Durée/ });
+    const duration = page
+      .locator('.sheet')
+      .getByRole('slider', { name: /Durée/ });
     await duration.focus();
     // Le pas vaut 5 s en bas de l'échelle : c'est là que se règlent les exercices
     await page.keyboard.press('Home');
@@ -873,19 +1129,25 @@ test.describe('secondes et tours', () => {
 
     await page.getByRole('button', { name: 'Enregistrer' }).click();
     const saved = await page.evaluate(() =>
-      JSON.parse(localStorage.getItem('pomodoro-tdah.routines') ?? '[]')
+      JSON.parse(localStorage.getItem('pomodoro-tdah.routines') ?? '[]'),
     );
     expect(saved[0].steps[0].seconds).toBe(55);
   });
 
-  test('les tours se règlent, et le panneau reste valide pour axe-core', async ({ page }) => {
+  test('les tours se règlent, et le panneau reste valide pour axe-core', async ({
+    page,
+  }) => {
     await seedTabata(page);
     await page.goto('/');
     await ready(page);
     await openSheet(page);
-    await page.getByRole('button', { name: 'Modifier la routine Tabata' }).click();
+    await page
+      .getByRole('button', { name: 'Modifier la routine Tabata' })
+      .click();
 
-    const rounds = page.locator('.sheet').getByRole('slider', { name: /Tours/ });
+    const rounds = page
+      .locator('.sheet')
+      .getByRole('slider', { name: /Tours/ });
     await expect(rounds).toHaveAttribute('aria-valuetext', '2 fois');
     await rounds.focus();
     // « Une seule fois » plutôt que « 1 fois » : le nombre nu ne dirait pas de quoi il parle
@@ -897,14 +1159,18 @@ test.describe('secondes et tours', () => {
 
     await page.getByRole('button', { name: 'Enregistrer' }).click();
     const saved = await page.evaluate(() =>
-      JSON.parse(localStorage.getItem('pomodoro-tdah.routines') ?? '[]')
+      JSON.parse(localStorage.getItem('pomodoro-tdah.routines') ?? '[]'),
     );
     expect(saved[0].rounds).toBe(6);
     // La carte annonce le temps total, tours compris, et le nombre de tours
-    await expect(page.getByRole('button', { name: /Lancer Tabata/ })).toContainText('×6');
+    await expect(
+      page.getByRole('button', { name: /Lancer Tabata/ }),
+    ).toContainText('×6');
   });
 
-  test('la routine rejoue ses étapes, et dit à quel tour elle en est', async ({ page }) => {
+  test('la routine rejoue ses étapes, et dit à quel tour elle en est', async ({
+    page,
+  }) => {
     await seedTabata(page);
     await page.clock.install();
     await page.goto('/');
@@ -924,19 +1190,25 @@ test.describe('secondes et tours', () => {
     await expect(page.locator('.readout-mode')).toHaveText('Effort');
     await expect(page.locator('.cycle')).toHaveText(/Tour 2 sur 2/);
     await expect(chips(page).first()).toHaveAttribute('aria-current', 'step');
-    await expect(page.locator('#a11y-announcements')).toContainText('Tour 2 sur 2');
+    await expect(page.locator('#a11y-announcements')).toContainText(
+      'Tour 2 sur 2',
+    );
 
     // Le dernier tour fini, la routine est terminée : elle ne repart pas à l'infini
     await page.clock.runFor(10_200);
     await expect(page.locator('.details-steps li.done')).toHaveCount(2);
-    await expect(page.locator('#a11y-announcements')).toHaveText('Routine terminée : Tabata');
+    await expect(page.locator('#a11y-announcements')).toHaveText(
+      'Routine terminée : Tabata',
+    );
   });
 });
 
 test.describe('mode sport', () => {
   const dial = (page: Page) => page.locator('.face');
 
-  test('le cadran passe en secondes sous la minute, et le dit', async ({ page }) => {
+  test('le cadran passe en secondes sous la minute, et le dit', async ({
+    page,
+  }) => {
     await armTabata(page);
     await page.goto('/');
     await ready(page);
@@ -948,7 +1220,9 @@ test.describe('mode sport', () => {
     await expect(page.locator('.unit')).toHaveText('sec');
     expect(await violations(page), 'thème clair').toEqual([]);
 
-    await page.evaluate(() => localStorage.setItem('pomodoro-tdah.theme', 'dark'));
+    await page.evaluate(() =>
+      localStorage.setItem('pomodoro-tdah.theme', 'dark'),
+    );
     await page.reload();
     await ready(page);
     await expect(page.locator('.unit')).toHaveText('sec');
@@ -960,15 +1234,23 @@ test.describe('mode sport', () => {
     expect(veil!.width / face!.width, 'largeur du disque').toBeGreaterThan(0.3);
   });
 
-  test('en secondes, le cadran ne se règle plus mais démarre toujours', async ({ page }) => {
+  test('en secondes, le cadran ne se règle plus mais démarre toujours', async ({
+    page,
+  }) => {
     await armTabata(page);
     await page.goto('/');
     await ready(page);
 
     // Le réglage travaille en minutes : il donnerait une durée sans rapport avec l'affichage
     await expect(dial(page)).toHaveAttribute('aria-readonly', 'true');
-    await expect(page.locator('.step').first()).toHaveAttribute('aria-disabled', 'true');
-    await expect(page.locator('.step').last()).toHaveAttribute('aria-disabled', 'true');
+    await expect(page.locator('.step').first()).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
+    await expect(page.locator('.step').last()).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
 
     await dial(page).focus();
     await page.keyboard.press('ArrowRight');
@@ -981,7 +1263,9 @@ test.describe('mode sport', () => {
   });
 
   test('un mode ordinaire garde la graduation en minutes', async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('pomodoro-tdah.lang', 'fr'));
+    await page.addInitScript(() =>
+      localStorage.setItem('pomodoro-tdah.lang', 'fr'),
+    );
     await page.goto('/');
     await ready(page);
 
@@ -990,7 +1274,9 @@ test.describe('mode sport', () => {
     await expect(page.locator('.unit')).toHaveCount(0);
   });
 
-  test('les trois dernières secondes se comptent, et la suite est annoncée', async ({ page }) => {
+  test('les trois dernières secondes se comptent, et la suite est annoncée', async ({
+    page,
+  }) => {
     await armTabata(page);
     await page.addInitScript(() => {
       localStorage.setItem('pomodoro-tdah.speech', 'milestones');
@@ -1006,13 +1292,15 @@ test.describe('mode sport', () => {
 
     // À cinq secondes de la fin, la suite est dite : on prépare le geste sans lire l'écran
     await page.clock.runFor(15_100);
-    expect(await page.evaluate(() => (window as any).__spoken as string[])).toEqual(['Ensuite : Repos']);
+    expect(
+      await page.evaluate(() => (window as any).__spoken as string[]),
+    ).toEqual(['Ensuite : Repos']);
 
     // Puis le chiffre, à chaque seconde
     await page.clock.runFor(4_000);
-    expect(await page.evaluate(() => (window as any).__spoken as string[])).toEqual([
-      'Ensuite : Repos', '3', '2', '1'
-    ]);
+    expect(
+      await page.evaluate(() => (window as any).__spoken as string[]),
+    ).toEqual(['Ensuite : Repos', '3', '2', '1']);
 
     // La fin enchaîne sur le repos
     await page.clock.runFor(3_000);
@@ -1020,9 +1308,14 @@ test.describe('mode sport', () => {
   });
 
   for (const theme of ['light', 'dark'] as const) {
-    test(`la carte de la routine chargée reste lisible, thème ${theme}`, async ({ page }) => {
+    test(`la carte de la routine chargée reste lisible, thème ${theme}`, async ({
+      page,
+    }) => {
       await armTabata(page);
-      await page.addInitScript(t => localStorage.setItem('pomodoro-tdah.theme', t), theme);
+      await page.addInitScript(
+        (t) => localStorage.setItem('pomodoro-tdah.theme', t),
+        theme,
+      );
       await page.goto('/');
       await ready(page);
       await openSheet(page);
@@ -1051,24 +1344,27 @@ test.describe('mode sport', () => {
 
     // Une minute reste une minute : aucun chiffre du décompte n'est dit, seule la fin l'est
     await page.clock.runFor(63_000);
-    expect(await page.evaluate(() => (window as any).__spoken as string[])).toEqual([
-      'Temps écoulé. +5 min pour terminer.'
-    ]);
+    expect(
+      await page.evaluate(() => (window as any).__spoken as string[]),
+    ).toEqual(['Temps écoulé. +5 min pour terminer.']);
   });
 });
 
 test.describe('mode sport (design)', () => {
-  test('la page prend la couleur de l’étape, et la rend au changement de phase', async ({ page }) => {
+  test('la page prend la couleur de l’étape, et la rend au changement de phase', async ({
+    page,
+  }) => {
     await armTabata(page);
     await page.clock.install();
     await page.goto('/');
     await ready(page);
 
     const stage = page.locator('.stage');
-    const tint = () => stage.evaluate(el => ({
-      color: getComputedStyle(el).getPropertyValue('--sport-c').trim(),
-      background: getComputedStyle(el).backgroundImage
-    }));
+    const tint = () =>
+      stage.evaluate((el) => ({
+        color: getComputedStyle(el).getPropertyValue('--sport-c').trim(),
+        background: getComputedStyle(el).backgroundImage,
+      }));
 
     await expect(stage).toHaveClass(/sport/);
     const effort = await tint();
@@ -1080,13 +1376,20 @@ test.describe('mode sport (design)', () => {
     await expect(page.locator('.readout-mode')).toHaveText('Repos');
     const repos = await tint();
     expect(repos.color).toBe('#56b27b');
-    expect(repos.background, 'le fond a repeint').not.toEqual(effort.background);
+    expect(repos.background, 'le fond a repeint').not.toEqual(
+      effort.background,
+    );
   });
 
   for (const theme of ['light', 'dark'] as const) {
-    test(`le fond teinté ne casse aucun contraste, thème ${theme}`, async ({ page }) => {
+    test(`le fond teinté ne casse aucun contraste, thème ${theme}`, async ({
+      page,
+    }) => {
       await armTabata(page);
-      await page.addInitScript(t => localStorage.setItem('pomodoro-tdah.theme', t), theme);
+      await page.addInitScript(
+        (t) => localStorage.setItem('pomodoro-tdah.theme', t),
+        theme,
+      );
       await page.goto('/');
       await ready(page);
 
@@ -1096,12 +1399,16 @@ test.describe('mode sport (design)', () => {
     });
   }
 
-  test('l’interrupteur « Entraînement » se règle et s’enregistre', async ({ page }) => {
+  test('l’interrupteur « Entraînement » se règle et s’enregistre', async ({
+    page,
+  }) => {
     await armTabata(page);
     await page.goto('/');
     await ready(page);
     await openSheet(page);
-    await page.getByRole('button', { name: 'Modifier la routine Tabata' }).click();
+    await page
+      .getByRole('button', { name: 'Modifier la routine Tabata' })
+      .click();
 
     const workout = page.getByRole('switch', { name: /Entraînement/ });
     await expect(workout).toBeChecked();
@@ -1111,9 +1418,11 @@ test.describe('mode sport (design)', () => {
     // Décoché, la page revient à son fond ordinaire sans recharger
     await expect(page.locator('.stage')).not.toHaveClass(/sport/);
     const saved = await page.evaluate(() =>
-      JSON.parse(localStorage.getItem('pomodoro-tdah.routines') ?? '[]')
+      JSON.parse(localStorage.getItem('pomodoro-tdah.routines') ?? '[]'),
     );
-    expect(saved.find((r: { id: string }) => r.id === 'tabata').workout).toBe(false);
+    expect(saved.find((r: { id: string }) => r.id === 'tabata').workout).toBe(
+      false,
+    );
   });
 });
 
@@ -1130,9 +1439,11 @@ test.describe('écran de démarrage', () => {
     await expect(page.locator('.boot-logo')).toHaveCount(0);
   });
 
-  test('le logo pulse, et se fige sous prefers-reduced-motion', async ({ page }) => {
+  test('le logo pulse, et se fige sous prefers-reduced-motion', async ({
+    page,
+  }) => {
     // Sans le script principal, Angular ne remplace jamais le contenu : le logo reste
-    await page.route('**/main*.js', route => route.abort());
+    await page.route('**/main*.js', (route) => route.abort());
     const animationName = () =>
       page.evaluate(() => {
         const logo = document.querySelector('.boot-logo svg');
@@ -1151,13 +1462,20 @@ test.describe('écran de démarrage', () => {
 test.describe('focus non masqué (WCAG 2.4.11)', () => {
   // L'en-tête de la page accessibilité reste collé en haut : un élément amené en focus
   // ne doit jamais se retrouver entièrement dessous.
-  for (const [width, height] of [[375, 812], [320, 640]] as const) {
-    test(`chaque lien et bouton du contenu est visible sous l'en-tête, ${width}×${height}`, async ({ page }) => {
+  for (const [width, height] of [
+    [375, 812],
+    [320, 640],
+  ] as const) {
+    test(`chaque lien et bouton du contenu est visible sous l'en-tête, ${width}×${height}`, async ({
+      page,
+    }) => {
       await page.setViewportSize({ width, height });
       await page.goto('/accessibility');
       await ready(page);
 
-      const targets = page.locator('.accessibility-container a[href], .accessibility-container button');
+      const targets = page.locator(
+        '.accessibility-container a[href], .accessibility-container button',
+      );
       const count = await targets.count();
       expect(count).toBeGreaterThan(0);
 
@@ -1166,14 +1484,29 @@ test.describe('focus non masqué (WCAG 2.4.11)', () => {
       // là que l'en-tête collant le cache. On part donc du bas de page pour chaque élément.
       for (let i = count - 1; i >= 0; i--) {
         const target = targets.nth(i);
-        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+        await page.evaluate(() =>
+          window.scrollTo(0, document.documentElement.scrollHeight),
+        );
         await target.focus();
-        const result = await page.evaluate(el => {
-          const header = document.querySelector('.accessibility-header')!.getBoundingClientRect();
-          const box = el.getBoundingClientRect();
-          return { top: box.top, bottom: box.bottom, headerBottom: header.bottom, text: (el.textContent ?? '').trim().slice(0, 40) };
-        }, await target.elementHandle());
-        if (result.top < result.headerBottom - 0.5) hidden.push(`${result.text} (haut ${Math.round(result.top)} < en-tête ${Math.round(result.headerBottom)})`);
+        const result = await page.evaluate(
+          (el) => {
+            const header = document
+              .querySelector('.accessibility-header')!
+              .getBoundingClientRect();
+            const box = el.getBoundingClientRect();
+            return {
+              top: box.top,
+              bottom: box.bottom,
+              headerBottom: header.bottom,
+              text: (el.textContent ?? '').trim().slice(0, 40),
+            };
+          },
+          await target.elementHandle(),
+        );
+        if (result.top < result.headerBottom - 0.5)
+          hidden.push(
+            `${result.text} (haut ${Math.round(result.top)} < en-tête ${Math.round(result.headerBottom)})`,
+          );
       }
       expect(hidden).toEqual([]);
     });

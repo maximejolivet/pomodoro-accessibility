@@ -76,7 +76,13 @@ export interface A11yText {
   notSubjectTitle: string;
   notSubjectText: string;
   establishedTitle: string;
-  declLabels: { date: string; tech: string; env: string; tools: string; pages: string };
+  declLabels: {
+    date: string;
+    tech: string;
+    env: string;
+    tools: string;
+    pages: string;
+  };
   declTech: string;
   declEnv: string;
   declTools: string;
@@ -106,9 +112,9 @@ const LOADERS: Record<Lang, () => Promise<{ text: A11yText }>> = {
   it: () => import('./texts/it'),
   pt: () => import('./texts/pt'),
   ar: () => import('./texts/ar'),
-  ja: () => import('./texts/ja')
+  ja: () => import('./texts/ja'),
 };
 
 export function loadA11yText(lang: Lang): Promise<A11yText> {
-  return LOADERS[lang]().then(m => m.text);
+  return LOADERS[lang]().then((m) => m.text);
 }

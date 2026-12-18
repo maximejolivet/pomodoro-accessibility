@@ -1,53 +1,66 @@
 <ng-container *ngIf="!draft(); else editor">
   <ng-container *ngIf="!routineEditing()">
-  <label class="duration">
-    <span class="duration-head">
-      <span>{{ i18n.t('settings.duration') }}</span>
-      <strong>{{ durationSeconds / 60 | number: '1.0-0' }} min</strong>
-    </span>
-    <input
-      type="range"
-      min="1"
-      [max]="maxMinutes"
-      step="1"
-      [value]="durationSeconds / 60"
-      [attr.aria-valuetext]="(durationSeconds / 60 | number: '1.0-0') + ' ' + i18n.t('unit.minutes')"
-      [style.--pct]="(durationSeconds / 60 - 1) / (maxMinutes - 1) * 100 + '%'"
-      (input)="setDurationMinutes($any($event.target).valueAsNumber)"
-    />
-  </label>
+    <label class="duration">
+      <span class="duration-head">
+        <span>{{ i18n.t('settings.duration') }}</span>
+        <strong>{{ durationSeconds / 60 | number: '1.0-0' }} min</strong>
+      </span>
+      <input
+        type="range"
+        min="1"
+        [max]="maxMinutes"
+        step="1"
+        [value]="durationSeconds / 60"
+        [attr.aria-valuetext]="
+          (durationSeconds / 60 | number: '1.0-0') +
+          ' ' +
+          i18n.t('unit.minutes')
+        "
+        [style.--pct]="
+          ((durationSeconds / 60 - 1) / (maxMinutes - 1)) * 100 + '%'
+        "
+        (input)="setDurationMinutes($any($event.target).valueAsNumber)"
+      />
+    </label>
 
-  <div class="presets">
-    <div
-      *ngFor="let preset of presetService.presets()"
-      class="preset-cell"
-      [style.--c]="preset.color"
-    >
-      <button
-        type="button"
-        class="btn3d preset"
-        [class.active]="selectedPreset.id === preset.id"
-        (click)="selectPreset(preset); closeSheet.emit()"
+    <div class="presets">
+      <div
+        *ngFor="let preset of presetService.presets()"
+        class="preset-cell"
+        [style.--c]="preset.color"
       >
-        <span class="preset-dot"></span>
-        <span class="preset-name">{{ presetName(preset) }}</span>
-        <span class="preset-time">{{ preset.seconds / 60 }} min · {{ kindLabel(preset.kind) }}</span>
-      </button>
-      <button
-        type="button"
-        class="preset-edit"
-        (click)="editPreset(preset)"
-        [attr.aria-label]="i18n.t('preset.edit', { name: presetName(preset) })"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4" /></svg>
+        <button
+          type="button"
+          class="btn3d preset"
+          [class.active]="selectedPreset.id === preset.id"
+          (click)="selectPreset(preset); closeSheet.emit()"
+        >
+          <span class="preset-dot"></span>
+          <span class="preset-name">{{ presetName(preset) }}</span>
+          <span class="preset-time"
+            >{{ preset.seconds / 60 }} min · {{ kindLabel(preset.kind) }}</span
+          >
+        </button>
+        <button
+          type="button"
+          class="preset-edit"
+          (click)="editPreset(preset)"
+          [attr.aria-label]="
+            i18n.t('preset.edit', { name: presetName(preset) })
+          "
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4" />
+          </svg>
+        </button>
+      </div>
+      <button type="button" class="preset-add" (click)="newPreset()">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        {{ i18n.t('preset.new') }}
       </button>
     </div>
-    <button type="button" class="preset-add" (click)="newPreset()">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-      {{ i18n.t('preset.new') }}
-    </button>
-  </div>
-
   </ng-container>
 
   <!-- Les routines : une suite d'étapes, là où un mode n'est qu'une durée. -->
@@ -58,10 +71,21 @@
 </ng-container>
 
 <ng-template #editor>
-  <form class="editor" *ngIf="draft() as d" (ngSubmit)="saveDraft()" [style.--c]="d.color">
+  <form
+    class="editor"
+    *ngIf="draft() as d"
+    (ngSubmit)="saveDraft()"
+    [style.--c]="d.color"
+  >
     <label class="field">
       <span>{{ i18n.t('preset.name') }}</span>
-      <input type="text" name="name" maxlength="24" [(ngModel)]="d.name" [placeholder]="i18n.t('preset.new')" />
+      <input
+        type="text"
+        name="name"
+        maxlength="24"
+        [(ngModel)]="d.name"
+        [placeholder]="i18n.t('preset.new')"
+      />
     </label>
 
     <label class="duration">
@@ -77,7 +101,7 @@
         step="1"
         [(ngModel)]="d.minutes"
         [attr.aria-valuetext]="d.minutes + ' ' + i18n.t('unit.minutes')"
-        [style.--pct]="(d.minutes - 1) / (maxMinutes - 1) * 100 + '%'"
+        [style.--pct]="((d.minutes - 1) / (maxMinutes - 1)) * 100 + '%'"
       />
     </label>
 
@@ -90,7 +114,9 @@
           [class.active]="d.kind === k"
           [attr.aria-pressed]="d.kind === k"
           (click)="d.kind = k"
-        >{{ kindLabel(k) }}</button>
+        >
+          {{ kindLabel(k) }}
+        </button>
       </div>
     </div>
 
@@ -118,12 +144,24 @@
         (click)="deleteDraft()"
       >
         <span aria-live="polite" aria-atomic="true">
-          {{ confirming() === 'delete' ? i18n.t('preset.confirm') : i18n.t('preset.delete') }}
+          {{
+            confirming() === 'delete'
+              ? i18n.t('preset.confirm')
+              : i18n.t('preset.delete')
+          }}
         </span>
       </button>
       <span class="spacer"></span>
-      <button type="button" class="btn3d btn-text btn-neutral" (click)="draft.set(null)">{{ i18n.t('preset.cancel') }}</button>
-      <button type="submit" class="btn3d btn-text">{{ i18n.t('preset.save') }}</button>
+      <button
+        type="button"
+        class="btn3d btn-text btn-neutral"
+        (click)="draft.set(null)"
+      >
+        {{ i18n.t('preset.cancel') }}
+      </button>
+      <button type="submit" class="btn3d btn-text">
+        {{ i18n.t('preset.save') }}
+      </button>
     </div>
   </form>
 </ng-template>

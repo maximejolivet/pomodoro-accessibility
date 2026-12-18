@@ -21,18 +21,17 @@
   width: min(380px, 88vw);
   height: 100vh;
   height: 100dvh;
-  padding:
-    max(18px, env(safe-area-inset-top))
-    20px
-    max(18px, env(safe-area-inset-bottom))
-    max(20px, env(safe-area-inset-left));
+  padding: max(18px, env(safe-area-inset-top)) 20px
+    max(18px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
   box-sizing: border-box;
   border-radius: 0 24px 24px 0;
   background: var(--surface-hi);
   box-shadow: 8px 0 32px rgba(25, 55, 65, 0.25);
   transform: translateX(-102%);
   visibility: hidden;
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.3s;
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s 0.3s;
 }
 
 .details.open {

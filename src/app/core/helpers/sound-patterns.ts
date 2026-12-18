@@ -46,7 +46,7 @@ const endMelody: Note[] = [
   // Phrase 4: Resolution Sol-Mi-Do (retour au calme, satisfaction)
   { freq: 392.0, at: 7.0, dur: 0.6, gain: 0.4, wave: 'sine' },
   { freq: 329.63, at: 7.7, dur: 0.6, gain: 0.38, wave: 'sine' },
-  { freq: 261.63, at: 8.4, dur: 1.2, gain: 0.4, wave: 'sine' }
+  { freq: 261.63, at: 8.4, dur: 1.2, gain: 0.4, wave: 'sine' },
 ];
 
 export const SOUND_PATTERNS: Record<SoundId, SoundPattern> = {
@@ -54,26 +54,26 @@ export const SOUND_PATTERNS: Record<SoundId, SoundPattern> = {
   milestone45: {
     notes: [
       { freq: 440, at: 0, dur: 0.3, gain: 0.38, wave: 'sine' },
-      { freq: 440, at: 0.35, dur: 0.3, gain: 0.35, wave: 'sine' }
-    ]
+      { freq: 440, at: 0.35, dur: 0.3, gain: 0.35, wave: 'sine' },
+    ],
   },
   // 30 min : deux bips montants (moyen urgent)
   milestone30: {
     notes: [
       { freq: 600, at: 0, dur: 0.25, gain: 0.4, wave: 'sine' },
-      { freq: 800, at: 0.3, dur: 0.35, gain: 0.42, wave: 'sine' }
-    ]
+      { freq: 800, at: 0.3, dur: 0.35, gain: 0.42, wave: 'sine' },
+    ],
   },
   // 15 min : trois bips aigus rapides (très urgent!) - tonalité carrée pour plus d'impact
   milestone15: {
     notes: [
       { freq: 900, at: 0, dur: 0.2, gain: 0.38, wave: 'square' },
       { freq: 1000, at: 0.25, dur: 0.2, gain: 0.38, wave: 'square' },
-      { freq: 1100, at: 0.5, dur: 0.3, gain: 0.4, wave: 'square' }
-    ]
+      { freq: 1100, at: 0.5, dur: 0.3, gain: 0.4, wave: 'square' },
+    ],
   },
   // Fin : mélodie agréable Do-Mi-Sol-Do (accord majeur optimiste)
-  end: { notes: endMelody }
+  end: { notes: endMelody },
 };
 
 /**
@@ -83,7 +83,9 @@ export const SOUND_PATTERNS: Record<SoundId, SoundPattern> = {
  */
 export const CUE_PATTERNS = {
   // Une note brève et sèche, assez haute pour passer par-dessus un souffle d'effort
-  tick: { notes: [{ freq: 880, at: 0, dur: 0.12, gain: 0.3, wave: 'sine' as Wave }] }
+  tick: {
+    notes: [{ freq: 880, at: 0, dur: 0.12, gain: 0.3, wave: 'sine' as Wave }],
+  },
 } satisfies Record<string, SoundPattern>;
 
 /** Noms des fichiers (minuscules et _ : contrainte des ressources Android `res/raw`). */
@@ -91,7 +93,7 @@ export const SOUND_FILES: Record<SoundId, string> = {
   milestone45: 'milestone_45.wav',
   milestone30: 'milestone_30.wav',
   milestone15: 'milestone_15.wav',
-  end: 'session_end.wav'
+  end: 'session_end.wav',
 };
 
 /**
@@ -122,7 +124,13 @@ export function voices(pattern: SoundPattern): Note[] {
   for (const n of pattern.notes) {
     list.push({ ...n });
     if (pattern.bell) {
-      list.push({ freq: n.freq * 2.76, at: n.at, dur: n.dur * 0.5, gain: n.gain * 0.25, wave: 'sine' });
+      list.push({
+        freq: n.freq * 2.76,
+        at: n.at,
+        dur: n.dur * 0.5,
+        gain: n.gain * 0.25,
+        wave: 'sine',
+      });
     }
   }
   return list;
@@ -151,11 +159,14 @@ function oscillator(wave: Wave, phase: number): number {
 
 /** Durée totale du motif, résonance de la dernière note comprise. */
 function duration(list: Note[]): number {
-  return Math.max(...list.map(v => v.at + v.dur)) + 0.1;
+  return Math.max(...list.map((v) => v.at + v.dur)) + 0.1;
 }
 
 /** Somme des voix, sans mise à niveau : le signal brut, tel que les gains des notes le décrivent. */
-function renderSamples(pattern: SoundPattern, sampleRate: number): Float32Array {
+function renderSamples(
+  pattern: SoundPattern,
+  sampleRate: number,
+): Float32Array {
   const list = voices(pattern);
   const count = Math.ceil(duration(list) * sampleRate);
   const samples = new Float32Array(count);
@@ -184,7 +195,8 @@ export function level(pattern: SoundPattern): number {
   if (known !== undefined) return known;
 
   let peak = 0;
-  for (const s of renderSamples(pattern, SAMPLE_RATE)) peak = Math.max(peak, Math.abs(s));
+  for (const s of renderSamples(pattern, SAMPLE_RATE))
+    peak = Math.max(peak, Math.abs(s));
   // Un motif muet (le silence des notifications sans son) n'a pas de crête à porter
   const factor = peak > 0 ? PEAK_TARGET / peak : 1;
   levels.set(pattern, factor);
@@ -192,7 +204,10 @@ export function level(pattern: SoundPattern): number {
 }
 
 /** Rend un motif en fichier WAV PCM 16 bits mono. */
-export function renderWav(pattern: SoundPattern, sampleRate = SAMPLE_RATE): Uint8Array {
+export function renderWav(
+  pattern: SoundPattern,
+  sampleRate = SAMPLE_RATE,
+): Uint8Array {
   const samples = renderSamples(pattern, sampleRate);
   const gain = level(pattern);
   const count = samples.length;
@@ -201,15 +216,16 @@ export function renderWav(pattern: SoundPattern, sampleRate = SAMPLE_RATE): Uint
   const buffer = new ArrayBuffer(44 + dataSize);
   const view = new DataView(buffer);
   const writeText = (offset: number, text: string) => {
-    for (let i = 0; i < text.length; i++) view.setUint8(offset + i, text.charCodeAt(i));
+    for (let i = 0; i < text.length; i++)
+      view.setUint8(offset + i, text.charCodeAt(i));
   };
   writeText(0, 'RIFF');
   view.setUint32(4, 36 + dataSize, true);
   writeText(8, 'WAVE');
   writeText(12, 'fmt ');
   view.setUint32(16, 16, true);
-  view.setUint16(20, 1, true);            // PCM
-  view.setUint16(22, 1, true);            // mono
+  view.setUint16(20, 1, true); // PCM
+  view.setUint16(22, 1, true); // mono
   view.setUint32(24, sampleRate, true);
   view.setUint32(28, sampleRate * 2, true);
   view.setUint16(32, 2, true);

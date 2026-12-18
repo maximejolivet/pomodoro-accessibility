@@ -1,4 +1,11 @@
-import { Component, ElementRef, EventEmitter, Output, ViewChild, inject } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  Output,
+  ViewChild,
+  inject,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MAX_MINUTES } from '../../../core/constants/timer.constants';
 import { I18nService } from '../../../core/i18n/i18n.service';
@@ -7,16 +14,33 @@ import { SessionService } from '../../../core/services/session.service';
 import { TimerReadoutComponent } from '../readout/timer-readout.component';
 import { TimerControlsComponent } from '../controls/timer-controls.component';
 import {
-  BG_ARC_PATH, BG_FADE, BG_FILL_PATH, BG_HIGHLIGHT_PATH, CX, CY, DIAL_LABELS, DIAL_SEGMENTS,
-  DIAL_SEPARATORS, DIAL_TICKS, DIAL_TRANSFORM, DISK_R, RING_INNER, SEGMENT_COLORS, minutesAtPointer,
-  point, sectorPath
+  BG_ARC_PATH,
+  BG_FADE,
+  BG_FILL_PATH,
+  BG_HIGHLIGHT_PATH,
+  CX,
+  CY,
+  DIAL_LABELS,
+  DIAL_SEGMENTS,
+  DIAL_SEPARATORS,
+  DIAL_TICKS,
+  DIAL_TRANSFORM,
+  DISK_R,
+  RING_INNER,
+  SEGMENT_COLORS,
+  minutesAtPointer,
+  point,
+  sectorPath,
 } from '../dial-geometry';
 
 /** Rapport de contraste WCAG entre deux couleurs hexadécimales. */
 function contrastRatio(a: string, b: string): number {
   const lum = (hex: string) => {
-    const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
-      .map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+    const c = [1, 3, 5]
+      .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((v) =>
+        v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4),
+      );
     return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
   };
   const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
@@ -43,12 +67,12 @@ const DRAG_THRESHOLD_PX = 6;
   standalone: true,
   imports: [CommonModule, TimerReadoutComponent, TimerControlsComponent],
   templateUrl: './timer-dial.component.html',
-  styleUrl: './timer-dial.component.css'
+  styleUrl: './timer-dial.component.css',
 })
 export class TimerDialComponent {
   @ViewChild(TimerControlsComponent) private controls?: TimerControlsComponent;
 
-  Math = Math;  // Expose Math to templates
+  Math = Math; // Expose Math to templates
   readonly session = inject(SessionService);
   /** Relayé depuis les commandes du boîtier : ouvre les réglages. */
   @Output() readonly openSettings = new EventEmitter<void>();
@@ -73,7 +97,8 @@ export class TimerDialComponent {
   private dragStart: { x: number; y: number; id: number } | null = null;
   private dragMinutes = 0;
   private suppressClick = false;
-  private reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  private reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    .matches;
 
   get selectedPreset(): Preset {
     return this.session.selectedPreset();
@@ -129,14 +154,15 @@ export class TimerDialComponent {
     const distance = Math.min(
       Math.abs(units - value),
       Math.abs(units - value - 60),
-      Math.abs(units - value + 60)
+      Math.abs(units - value + 60),
     );
     return distance < 2.5;
   }
 
   /** Encre ou blanc, selon celui qui contraste le plus avec la tranche sous l'aiguille. */
   get tabTextColor(): string {
-    return contrastRatio('#ffffff', this.tabColor) >= contrastRatio('#2f3336', this.tabColor)
+    return contrastRatio('#ffffff', this.tabColor) >=
+      contrastRatio('#2f3336', this.tabColor)
       ? '#ffffff'
       : '#2f3336';
   }
@@ -160,7 +186,10 @@ export class TimerDialComponent {
     const total = Math.min(60, Math.max(0, this.displayUnits));
     const arcs: { d: string; color: string }[] = [];
     for (let m = 0; m < total; m += 1) {
-      arcs.push({ d: progressArc(m, Math.min(total, m + 1)), color: this.tabColor });
+      arcs.push({
+        d: progressArc(m, Math.min(total, m + 1)),
+        color: this.tabColor,
+      });
     }
     return arcs;
   }
@@ -200,7 +229,11 @@ export class TimerDialComponent {
 
   onDragStart(event: PointerEvent): void {
     if (event.button !== 0 || this.settingLocked) return;
-    this.dragStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
+    this.dragStart = {
+      x: event.clientX,
+      y: event.clientY,
+      id: event.pointerId,
+    };
     this.dragMinutes = this.displayMinutes;
     this.suppressClick = false;
   }
@@ -209,7 +242,10 @@ export class TimerDialComponent {
     if (!this.dragStart || event.pointerId !== this.dragStart.id) return;
 
     if (!this.isDragging) {
-      const moved = Math.hypot(event.clientX - this.dragStart.x, event.clientY - this.dragStart.y);
+      const moved = Math.hypot(
+        event.clientX - this.dragStart.x,
+        event.clientY - this.dragStart.y,
+      );
       if (moved < DRAG_THRESHOLD_PX) return;
       this.session.dragging.set(true);
       (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);

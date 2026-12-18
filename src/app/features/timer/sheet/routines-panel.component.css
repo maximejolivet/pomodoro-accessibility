@@ -186,7 +186,7 @@
   cursor: pointer;
 }
 
-.routine-add[aria-disabled="true"] {
+.routine-add[aria-disabled='true'] {
   opacity: 0.45;
   cursor: default;
 }
@@ -344,7 +344,7 @@
   transition: transform 0.15s ease;
 }
 
-.step-open[aria-expanded="true"] .step-chevron {
+.step-open[aria-expanded='true'] .step-chevron {
   transform: rotate(180deg);
 }
 
@@ -365,7 +365,7 @@
   color: var(--danger);
 }
 
-.step-move[aria-disabled="true"] {
+.step-move[aria-disabled='true'] {
   opacity: 0.35;
   cursor: default;
 }

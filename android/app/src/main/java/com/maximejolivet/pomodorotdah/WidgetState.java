@@ -3,7 +3,6 @@ package com.maximejolivet.pomodorotdah;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Color;
-
 import org.json.JSONObject;
 
 /**
@@ -39,14 +38,21 @@ final class WidgetState {
         inSeconds = "seconds".equals(timer.optString("dialUnit", "minutes"));
         double paused = timer.optDouble("remainingSeconds", Double.NaN);
         double dial = timer.optDouble("dialSeconds", Double.NaN);
-        dialSeconds = !Double.isNaN(paused) ? paused : (Double.isNaN(dial) ? 0 : dial);
+        dialSeconds = !Double.isNaN(paused)
+            ? paused
+            : Double.isNaN(dial)
+              ? 0
+              : dial;
         labelSecShort = labels.optString("secShort", "s");
         dark = json.optBoolean("dark", false);
     }
 
     /** L'état enregistré, ou un aperçu quand l'app n'a encore rien écrit (galerie de widgets). */
     static WidgetState load(Context context) {
-        SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        SharedPreferences prefs = context.getSharedPreferences(
+            PREFS,
+            Context.MODE_PRIVATE
+        );
         String json = prefs.getString(KEY, null);
         if (json != null) {
             try {
@@ -56,11 +62,13 @@ final class WidgetState {
             }
         }
         try {
-            return new WidgetState(new JSONObject(
-                "{\"timer\":{\"state\":\"idle\",\"color\":\"#8b6fd6\","
-                    + "\"dialUnit\":\"minutes\",\"dialSeconds\":1500},"
-                    + "\"labels\":{\"secShort\":\"s\"},\"dark\":false}"
-            ));
+            return new WidgetState(
+                new JSONObject(
+                    "{\"timer\":{\"state\":\"idle\",\"color\":\"#8b6fd6\"," +
+                        "\"dialUnit\":\"minutes\",\"dialSeconds\":1500}," +
+                        "\"labels\":{\"secShort\":\"s\"},\"dark\":false}"
+                )
+            );
         } catch (Exception e) {
             throw new IllegalStateException(e);
         }

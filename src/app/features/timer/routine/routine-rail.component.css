@@ -127,7 +127,9 @@
 }
 
 .routine-rail:hover .rail-tab {
-  box-shadow: 4px 0 16px rgba(25, 55, 65, 0.18), inset 3px 0 0 var(--bar);
+  box-shadow:
+    4px 0 16px rgba(25, 55, 65, 0.18),
+    inset 3px 0 0 var(--bar);
 }
 
 .routine-rail:focus-visible .rail-tab {

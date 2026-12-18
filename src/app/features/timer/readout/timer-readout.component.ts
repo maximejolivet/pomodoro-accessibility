@@ -21,7 +21,7 @@ const HOLD_INTERVAL_MS = 110;
   standalone: true,
   imports: [CommonModule],
   templateUrl: './timer-readout.component.html',
-  styleUrl: './timer-readout.component.css'
+  styleUrl: './timer-readout.component.css',
 })
 export class TimerReadoutComponent implements OnDestroy {
   private readonly session = inject(SessionService);
@@ -42,7 +42,9 @@ export class TimerReadoutComponent implements OnDestroy {
 
   readonly cycleDone = computed(() => {
     const routine = this.session.activeRoutine();
-    return routine ? this.session.routineRound() - 1 : this.session.focusRounds() % LONG_BREAK_EVERY;
+    return routine
+      ? this.session.routineRound() - 1
+      : this.session.focusRounds() % LONG_BREAK_EVERY;
   });
 
   private holdTimer: ReturnType<typeof setTimeout> | null = null;

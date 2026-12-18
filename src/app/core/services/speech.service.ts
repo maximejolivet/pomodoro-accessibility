@@ -17,7 +17,10 @@ export class SpeechService {
 
   /** Faux sur les navigateurs sans synthèse : le réglage est alors masqué plutôt qu'inerte. */
   get available(): boolean {
-    return typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined';
+    return (
+      typeof speechSynthesis !== 'undefined' &&
+      typeof SpeechSynthesisUtterance !== 'undefined'
+    );
   }
 
   /** Dit le texte dans la langue de l'interface, en coupant l'annonce précédente. */
@@ -56,6 +59,8 @@ export class SpeechService {
       this.voices = speechSynthesis.getVoices() ?? [];
     }
     const prefix = lang.toLowerCase();
-    return this.voices.find(v => v.lang.toLowerCase().startsWith(prefix)) ?? null;
+    return (
+      this.voices.find((v) => v.lang.toLowerCase().startsWith(prefix)) ?? null
+    );
   }
 }

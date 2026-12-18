@@ -1,4 +1,12 @@
-import { Component, Injector, ViewChild, afterNextRender, computed, inject, signal } from '@angular/core';
+import {
+  Component,
+  Injector,
+  ViewChild,
+  afterNextRender,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { I18nService } from '../../core/i18n/i18n.service';
@@ -30,10 +38,10 @@ import { FlagComponent } from '../../shared/components/flag/flag.component';
     RoutineDetailsComponent,
     SettingsSheetComponent,
     TutorialComponent,
-    FlagComponent
+    FlagComponent,
   ],
   templateUrl: './timer-page.component.html',
-  styleUrl: './timer-page.component.css'
+  styleUrl: './timer-page.component.css',
 })
 export class TimerPageComponent {
   readonly session = inject(SessionService);
@@ -48,7 +56,7 @@ export class TimerPageComponent {
    * Sans lui, une personne sourde qui regardait ailleurs ne saurait pas que c'est fini.
    */
   readonly showEndBanner = computed(
-    () => this.session.finished() && this.prefs.visualAlert() !== 'off'
+    () => this.session.finished() && this.prefs.visualAlert() !== 'off',
   );
 
   /**
@@ -64,8 +72,12 @@ export class TimerPageComponent {
   /** Nom du sélecteur : « Langue : Français », ou « Langue : Auto (Français) ». */
   pickerTitle(): string {
     const choice = this.i18n.choice();
-    const current = this.languages.find(l => l.code === this.i18n.lang())?.label ?? '';
-    const shown = choice === 'auto' ? `${this.i18n.t('settings.languageAuto')} (${current})` : current;
+    const current =
+      this.languages.find((l) => l.code === this.i18n.lang())?.label ?? '';
+    const shown =
+      choice === 'auto'
+        ? `${this.i18n.t('settings.languageAuto')} (${current})`
+        : current;
     return `${this.i18n.t('settings.language')} : ${shown}`;
   }
 
@@ -73,7 +85,7 @@ export class TimerPageComponent {
   readonly langOpen = signal(false);
 
   toggleLang(): void {
-    this.langOpen.update(open => !open);
+    this.langOpen.update((open) => !open);
   }
 
   closeLang(): void {
@@ -97,13 +109,17 @@ export class TimerPageComponent {
     // Sauf si le panneau s'est fermé pour laisser place au tutoriel, qui prend le focus
     if (this.showTutorial()) return;
     // La page ne sort de `inert` qu'au rendu : un focus immédiat serait ignoré
-    afterNextRender(() => this.dial?.focusSettingsButton(), { injector: this.injector });
+    afterNextRender(() => this.dial?.focusSettingsButton(), {
+      injector: this.injector,
+    });
   }
 
   /** Vu, passé ou revu : dans les trois cas il ne se remontrera pas tout seul. */
   onTutorialClosed(): void {
     this.prefs.setTutorialSeen(true);
     // La page ne sort de `inert` qu'au rendu : on attend qu'il soit fait pour donner le focus
-    afterNextRender(() => this.dial?.focusMainButton(), { injector: this.injector });
+    afterNextRender(() => this.dial?.focusMainButton(), {
+      injector: this.injector,
+    });
   }
 }

@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Output, inject, signal, viewChild } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Output,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PRESET_COLORS } from '../../../core/constants/preset.constants';
@@ -17,7 +24,7 @@ import { RoutinesPanelComponent } from './routines-panel.component';
   standalone: true,
   imports: [CommonModule, FormsModule, RoutinesPanelComponent],
   templateUrl: './modes-tab.component.html',
-  styleUrl: './modes-tab.component.css'
+  styleUrl: './modes-tab.component.css',
 })
 export class ModesTabComponent {
   private readonly session = inject(SessionService);
@@ -65,7 +72,7 @@ export class ModesTabComponent {
       '#5aa9c4': 'color.cyan',
       '#5d6db3': 'color.blue',
       '#b24f97': 'color.magenta',
-      '#56636a': 'color.gray'
+      '#56636a': 'color.gray',
     };
     const key = colorNames[hex];
     return key ? this.i18n.t(key) : hex;
@@ -95,14 +102,21 @@ export class ModesTabComponent {
       minutes: Math.round(preset.seconds / 60),
       color: preset.color,
       kind: preset.kind,
-      isNew: false
+      isNew: false,
     });
   }
 
   newPreset(): void {
     const preset = this.presetService.newPreset();
     this.confirming.set(null);
-    this.draft.set({ preset, name: '', minutes: preset.seconds / 60, color: preset.color, kind: preset.kind, isNew: true });
+    this.draft.set({
+      preset,
+      name: '',
+      minutes: preset.seconds / 60,
+      color: preset.color,
+      kind: preset.kind,
+      isNew: true,
+    });
   }
 
   saveDraft(): void {
@@ -111,14 +125,16 @@ export class ModesTabComponent {
     const name = d.name.trim();
     const original = d.preset;
     // Nom par défaut inchangé : on garde la traduction automatique
-    const keepKey = !!original.nameKey && (name === '' || name === this.i18n.t(original.nameKey));
+    const keepKey =
+      !!original.nameKey &&
+      (name === '' || name === this.i18n.t(original.nameKey));
     const saved: Preset = {
       id: original.id,
       name: keepKey ? '' : name || this.i18n.t('preset.new'),
       nameKey: keepKey ? original.nameKey : undefined,
       seconds: Math.max(1, Math.min(MAX_MINUTES, Math.round(d.minutes))) * 60,
       color: d.color,
-      kind: d.kind
+      kind: d.kind,
     };
     this.presetService.save(saved);
     this.session.syncDurationWith(saved);

@@ -1,8 +1,23 @@
-import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
+import {
+  Injectable,
+  computed,
+  effect,
+  inject,
+  signal,
+  untracked,
+} from '@angular/core';
 import { MIN_RECORDED_SECONDS } from '../constants/history.constants';
 import {
-  COUNTDOWN_FROM, CUE_MS, EXTRA_SECONDS, LATE_ALERT_SECONDS, LONG_BREAK_EVERY, MAX_MINUTES,
-  MILESTONES, MIN_MINUTES, NEXT_ANNOUNCE_SECONDS, SECONDS_DIAL_BELOW
+  COUNTDOWN_FROM,
+  CUE_MS,
+  EXTRA_SECONDS,
+  LATE_ALERT_SECONDS,
+  LONG_BREAK_EVERY,
+  MAX_MINUTES,
+  MILESTONES,
+  MIN_MINUTES,
+  NEXT_ANNOUNCE_SECONDS,
+  SECONDS_DIAL_BELOW,
 } from '../constants/timer.constants';
 import { milestonesFor, type Milestone } from '../helpers/milestones';
 import { readPref, writePref } from '../helpers/storage';
@@ -14,7 +29,11 @@ import type { SpeechMode, VisualAlert } from '../models/preferences.model';
 import type { VisualCue } from '../models/session.model';
 import type { Preset, PresetKind } from '../models/preset.model';
 import type { WidgetState } from '../models/widget-state.model';
-import { routineRounds, type Routine, type RoutineStep } from '../models/routine.model';
+import {
+  routineRounds,
+  type Routine,
+  type RoutineStep,
+} from '../models/routine.model';
 import type { ActiveSession } from '../models/session.model';
 import { HistoryService } from './history.service';
 import { NotificationService } from './notification.service';
@@ -57,7 +76,9 @@ export class SessionService {
    * routine est chargée, c'est son étape courante qui tient lieu de mode : le cadran,
    * l'historique et le widget n'ont rien à savoir des routines.
    */
-  readonly activeRoutine = signal<Routine | null>(this.routineService.byId(readPref('routine')) ?? null);
+  readonly activeRoutine = signal<Routine | null>(
+    this.routineService.byId(readPref('routine')) ?? null,
+  );
   readonly routineIndex = signal(0);
   /** Dernière étape terminée : la bande reste affichée, toutes les étapes cochées. */
   readonly routineDone = signal(false);
@@ -72,7 +93,9 @@ export class SessionService {
 
   readonly selectedPreset = computed<Preset>(
     () =>
-      this.currentStep() ?? this.presetService.byId(this.selectedPresetId()) ?? this.presetService.presets()[0]
+      this.currentStep() ??
+      this.presetService.byId(this.selectedPresetId()) ??
+      this.presetService.presets()[0],
   );
 
   /** Durée réglée (secondes), utilisée au démarrage. */
@@ -96,10 +119,14 @@ export class SessionService {
 
   /** Secondes affichées sur le cadran : temps restant, ou durée réglée au repos. */
   readonly displaySeconds = computed(() =>
-    this.isRunning() || this.isPaused() ? this.timeLeft() : this.durationSeconds()
+    this.isRunning() || this.isPaused()
+      ? this.timeLeft()
+      : this.durationSeconds(),
   );
 
-  readonly displayMinutes = computed(() => Math.min(60, this.displaySeconds() / 60));
+  readonly displayMinutes = computed(() =>
+    Math.min(60, this.displaySeconds() / 60),
+  );
 
   /**
    * Unité du cadran. Une étape d'entraînement dure vingt secondes : sur une graduation
@@ -108,12 +135,16 @@ export class SessionService {
    * changerait d'unité dans la dernière minute d'un Pomodoro.
    */
   readonly dialUnit = computed<'seconds' | 'minutes'>(() =>
-    this.durationSeconds() > 0 && this.durationSeconds() < SECONDS_DIAL_BELOW ? 'seconds' : 'minutes'
+    this.durationSeconds() > 0 && this.durationSeconds() < SECONDS_DIAL_BELOW
+      ? 'seconds'
+      : 'minutes',
   );
 
   /** Ce que le cadran gradue, toujours de 0 à 60 : des secondes ou des minutes. */
   readonly displayUnits = computed(() =>
-    this.dialUnit() === 'seconds' ? this.displaySeconds() : this.displayMinutes()
+    this.dialUnit() === 'seconds'
+      ? this.displaySeconds()
+      : this.displayMinutes(),
   );
 
   /**
@@ -144,7 +175,8 @@ export class SessionService {
   });
 
   readonly stateLabel = computed(() => {
-    if (this.isRunning()) return this.i18n.t(this.inExtra() ? 'state.extra' : 'state.running');
+    if (this.isRunning())
+      return this.i18n.t(this.inExtra() ? 'state.extra' : 'state.running');
     if (this.isPaused()) return this.i18n.t('state.paused');
     return this.i18n.t(this.finished() ? 'state.finished' : 'state.ready');
   });
@@ -158,15 +190,26 @@ export class SessionService {
     const routine = this.activeRoutine();
     if (routine) {
       const total = routineRounds(routine);
-      return total > 1 ? this.i18n.t('routine.round', { n: this.routineRound(), total }) : null;
+      return total > 1
+        ? this.i18n.t('routine.round', { n: this.routineRound(), total })
+        : null;
     }
     const kind = this.session()?.kind ?? this.selectedPreset().kind;
     if (!this.prefs.autoChain() || kind !== 'focus') return null;
-    return this.i18n.t('cycle', { n: (this.focusRounds() % LONG_BREAK_EVERY) + 1, total: LONG_BREAK_EVERY });
+    return this.i18n.t('cycle', {
+      n: (this.focusRounds() % LONG_BREAK_EVERY) + 1,
+      total: LONG_BREAK_EVERY,
+    });
   });
 
   readonly mainActionLabel = computed(() =>
-    this.i18n.t(this.isRunning() ? 'action.pause' : this.isPaused() ? 'action.resume' : 'action.start')
+    this.i18n.t(
+      this.isRunning()
+        ? 'action.pause'
+        : this.isPaused()
+          ? 'action.resume'
+          : 'action.start',
+    ),
   );
 
   private readonly session = signal<ActiveSession | null>(null);
@@ -184,7 +227,9 @@ export class SessionService {
    * session à jalonner. C'est aussi ce que faisaient déjà les notifications.
    */
   private readonly milestones = computed<Milestone[]>(() =>
-    this.inExtra() ? [] : milestonesFor(this.session()?.plannedSeconds ?? this.durationSeconds())
+    this.inExtra()
+      ? []
+      : milestonesFor(this.session()?.plannedSeconds ?? this.durationSeconds()),
   );
 
   constructor() {
@@ -197,17 +242,17 @@ export class SessionService {
       milestone30: this.i18n.t('notif.channel.milestone', { n: 2 }),
       milestone15: this.i18n.t('notif.channel.milestone', { n: 3 }),
       end: this.i18n.t('notif.channel.end'),
-      quiet: this.i18n.t('app.name')
+      quiet: this.i18n.t('app.name'),
     });
 
-    this.timer.timeLeft$.subscribe(t => {
+    this.timer.timeLeft$.subscribe((t) => {
       this.checkMilestones(this.timeLeft(), t);
       this.checkCountdown(this.timeLeft(), t);
       this.speakRemaining(this.timeLeft(), t);
       this.timeLeft.set(t);
     });
-    this.timer.finished$.subscribe(lateBy => this.onFinished(lateBy));
-    this.timer.isRunning$.subscribe(running => {
+    this.timer.finished$.subscribe((lateBy) => this.onFinished(lateBy));
+    this.timer.isRunning$.subscribe((running) => {
       this.isRunning.set(running);
       this.syncWidget();
     });
@@ -224,7 +269,7 @@ export class SessionService {
     });
 
     // Téléphone verrouillé / app en arrière-plan : notifications locales ; au retour, on les annule
-    this.appState.isActive$.subscribe(isActive => {
+    this.appState.isActive$.subscribe((isActive) => {
       if (isActive) {
         this.notifications.cancelAll();
         this.history.refreshDay();
@@ -240,7 +285,9 @@ export class SessionService {
   }
 
   routineName(routine: Routine): string {
-    return routine.name || (routine.nameKey ? this.i18n.t(routine.nameKey) : '');
+    return (
+      routine.name || (routine.nameKey ? this.i18n.t(routine.nameKey) : '')
+    );
   }
 
   // ---------- Commandes ----------
@@ -263,7 +310,11 @@ export class SessionService {
       this.inExtra.set(false);
       this.routineDone.set(false);
       this.startSession(this.selectedPreset(), this.durationSeconds());
-      this.announce(this.i18n.t('state.running') + ', ' + formatTime(this.durationSeconds()));
+      this.announce(
+        this.i18n.t('state.running') +
+          ', ' +
+          formatTime(this.durationSeconds()),
+      );
     }
     if (this.isRunning()) {
       this.notifications.ensurePermission();
@@ -285,7 +336,7 @@ export class SessionService {
     this.manualChange = false;
   }
 
-    selectPreset(preset: Preset): void {
+  selectPreset(preset: Preset): void {
     this.leaveRoutine();
     this.setSelectedPreset(preset);
     this.durationSeconds.set(preset.seconds);
@@ -332,7 +383,7 @@ export class SessionService {
       n: index + 1,
       total: routine.steps.length,
       name: this.presetName(step),
-      d: this.durationLabel(step.seconds)
+      d: this.durationLabel(step.seconds),
     });
   }
 
@@ -342,9 +393,14 @@ export class SessionService {
    */
   durationLabel(seconds: number): string {
     const { value, unit } = durationParts(seconds);
-    const key = unit === 'seconds'
-      ? (value === 1 ? 'unit.second' : 'unit.seconds')
-      : (value === 1 ? 'unit.minute' : 'unit.minutes');
+    const key =
+      unit === 'seconds'
+        ? value === 1
+          ? 'unit.second'
+          : 'unit.seconds'
+        : value === 1
+          ? 'unit.minute'
+          : 'unit.minutes';
     return `${value} ${this.i18n.t(key)}`;
   }
 
@@ -364,7 +420,9 @@ export class SessionService {
     const routine = this.activeRoutine();
     if (!routine) return;
     this.routineDone.set(false);
-    this.routineIndex.set(Math.max(0, Math.min(routine.steps.length - 1, index)));
+    this.routineIndex.set(
+      Math.max(0, Math.min(routine.steps.length - 1, index)),
+    );
     this.durationSeconds.set(this.currentStep()?.seconds ?? 0);
     this.resetTimer();
     this.announce(this.stepLabel(this.routineIndex()));
@@ -409,7 +467,10 @@ export class SessionService {
   stepMinutes(delta: number, speak = false): void {
     if (this.settingLocked()) return;
     // Un décompte tombe rarement sur une minute ronde : on part de l'entier situé du bon côté
-    const from = delta < 0 ? Math.ceil(this.displayMinutes()) : Math.floor(this.displayMinutes());
+    const from =
+      delta < 0
+        ? Math.ceil(this.displayMinutes())
+        : Math.floor(this.displayMinutes());
     const minutes = Math.max(MIN_MINUTES, Math.min(MAX_MINUTES, from + delta));
     this.setMinutes(minutes);
     if (speak) {
@@ -442,7 +503,9 @@ export class SessionService {
     const index = Math.min(this.routineIndex(), routine.steps.length - 1);
     this.routineIndex.set(index);
     // Les tours ont pu être réduits pendant l'édition : on ne reste pas au tour 8 sur 3
-    this.routineRound.set(Math.min(this.routineRound(), routineRounds(routine)));
+    this.routineRound.set(
+      Math.min(this.routineRound(), routineRounds(routine)),
+    );
     if (!this.session()) {
       this.durationSeconds.set(routine.steps[index].seconds);
     }
@@ -506,7 +569,7 @@ export class SessionService {
       plannedSeconds: lateBy ? preset.seconds : seconds,
       startedAt: now - lateBy * 1000,
       activeMs: lateBy * 1000,
-      runningSince: now
+      runningSince: now,
     });
     if (preset.kind === 'focus') this.lastFocusPresetId = preset.id;
     this.timer.start(seconds);
@@ -536,9 +599,9 @@ export class SessionService {
       activeSeconds,
       startedAt: s.startedAt,
       endedAt: Date.now() - lateBy * 1000,
-      completed
+      completed,
     });
-    if (completed && s.kind === 'focus') this.focusRounds.update(n => n + 1);
+    if (completed && s.kind === 'focus') this.focusRounds.update((n) => n + 1);
     if (completed && s.kind === 'longBreak') this.focusRounds.set(0);
   }
 
@@ -549,21 +612,31 @@ export class SessionService {
   private stepAfter(
     routine: Routine,
     index: number,
-    round: number
+    round: number,
   ): { step: RoutineStep; index: number; round: number } | undefined {
     const next = index + 1;
-    if (next < routine.steps.length) return { step: routine.steps[next], index: next, round };
+    if (next < routine.steps.length)
+      return { step: routine.steps[next], index: next, round };
     if (round >= routineRounds(routine)) return undefined;
     return { step: routine.steps[0], index: 0, round: round + 1 };
   }
 
   /** Mode suivant dans le cycle travail → pause (longue toutes les N sessions) → travail. */
-  private nextInChain(kind: PresetKind, roundsAfter: number): Preset | undefined {
+  private nextInChain(
+    kind: PresetKind,
+    roundsAfter: number,
+  ): Preset | undefined {
     if (kind === 'focus') {
       const long = roundsAfter > 0 && roundsAfter % LONG_BREAK_EVERY === 0;
-      return (long && this.presetService.firstOfKind('longBreak')) || this.presetService.firstOfKind('break');
+      return (
+        (long && this.presetService.firstOfKind('longBreak')) ||
+        this.presetService.firstOfKind('break')
+      );
     }
-    return this.presetService.byId(this.lastFocusPresetId) ?? this.presetService.firstOfKind('focus');
+    return (
+      this.presetService.byId(this.lastFocusPresetId) ??
+      this.presetService.firstOfKind('focus')
+    );
   }
 
   /** Alerte de palier quand le décompte passe sous l'un des paliers de la session. */
@@ -593,13 +666,28 @@ export class SessionService {
    * effort sans regarder l'écran, et de savoir ce qui vient sans l'avoir lu.
    */
   private checkCountdown(previous: number, current: number): void {
-    if (!this.shortStep() || !this.isRunning() || this.dragging() || this.manualChange) return;
+    if (
+      !this.shortStep() ||
+      !this.isRunning() ||
+      this.dragging() ||
+      this.manualChange
+    )
+      return;
 
     // La suite d'abord : elle demande une phrase, qui doit être finie avant les tics
     const routine = this.activeRoutine();
-    if (routine && previous > NEXT_ANNOUNCE_SECONDS && current <= NEXT_ANNOUNCE_SECONDS) {
-      const next = this.stepAfter(routine, this.routineIndex(), this.routineRound())?.step;
-      if (next) this.say(this.i18n.t('speech.next', { name: this.presetName(next) }));
+    if (
+      routine &&
+      previous > NEXT_ANNOUNCE_SECONDS &&
+      current <= NEXT_ANNOUNCE_SECONDS
+    ) {
+      const next = this.stepAfter(
+        routine,
+        this.routineIndex(),
+        this.routineRound(),
+      )?.step;
+      if (next)
+        this.say(this.i18n.t('speech.next', { name: this.presetName(next) }));
       return;
     }
 
@@ -621,14 +709,22 @@ export class SessionService {
     if (fresh) {
       this.sound.end();
       this.showCue('end');
-      this.notifications.notifyWeb(this.i18n.t('notif.endTitle'), this.i18n.t('notif.endBody'));
+      this.notifications.notifyWeb(
+        this.i18n.t('notif.endTitle'),
+        this.i18n.t('notif.endBody'),
+      );
     }
     const kind = this.session()?.kind ?? this.selectedPreset().kind;
     const routine = this.activeRoutine();
 
     // Pas de prolongation dans une routine : ce qui a été annoncé doit arriver à l'heure
     // dite, et cinq minutes de plus décaleraient toutes les étapes suivantes.
-    if (this.prefs.autoExtra() && !this.inExtra() && kind === 'focus' && !routine) {
+    if (
+      this.prefs.autoExtra() &&
+      !this.inExtra() &&
+      kind === 'focus' &&
+      !routine
+    ) {
       // La prolongation part de l'heure de fin réelle, même si l'app était en arrière-plan
       const extraLeft = EXTRA_SECONDS - lateBy;
       if (extraLeft > 0) {
@@ -636,7 +732,9 @@ export class SessionService {
         this.timer.start(extraLeft);
         this.announce(this.i18n.t('mode.extra'));
         if (fresh) {
-          this.sayEnd(this.i18n.t('notif.endBodyExtra', { m: EXTRA_SECONDS / 60 }));
+          this.sayEnd(
+            this.i18n.t('notif.endBodyExtra', { m: EXTRA_SECONDS / 60 }),
+          );
         }
         return;
       }
@@ -647,7 +745,9 @@ export class SessionService {
     this.endSession(true, lateBy);
 
     // Une routine s'enchaîne d'elle-même : c'est sa définition, pas l'option « enchaîner »
-    let ahead = routine ? this.stepAfter(routine, this.routineIndex(), this.routineRound()) : undefined;
+    let ahead = routine
+      ? this.stepAfter(routine, this.routineIndex(), this.routineRound())
+      : undefined;
     const roundBefore = this.routineRound();
     // Le retard peut avaler des étapes entières (téléphone verrouillé pendant tout un
     // palier) : elles sont passées, on regarde la suivante, sans marquer la routine finie
@@ -687,7 +787,9 @@ export class SessionService {
     if (routine) {
       // Toutes les étapes cochées : la bande le montre, l'annonce le dit
       this.routineDone.set(true);
-      const done = this.i18n.t('routine.finished', { name: this.routineName(routine) });
+      const done = this.i18n.t('routine.finished', {
+        name: this.routineName(routine),
+      });
       this.announce(done);
       if (fresh) this.sayEnd(done);
       return;
@@ -700,7 +802,8 @@ export class SessionService {
   private scheduleAlerts(): void {
     const endAt = this.timer.endTime;
     if (endAt === null) return;
-    const t = (key: I18nKey, params?: Record<string, string | number>) => this.i18n.t(key, params);
+    const t = (key: I18nKey, params?: Record<string, string | number>) =>
+      this.i18n.t(key, params);
     const kind = this.session()?.kind ?? this.selectedPreset().kind;
     const alerts: Alert[] = [];
 
@@ -710,32 +813,44 @@ export class SessionService {
         at: endAt - minutes * 60_000,
         title: this.milestoneText(minutes),
         body: t('notif.milestoneBody'),
-        sound: `milestone${tone}`
+        sound: `milestone${tone}`,
       });
     }
 
     const routine = this.activeRoutine();
-    const willExtend = this.prefs.autoExtra() && !this.inExtra() && kind === 'focus' && !routine;
-    const roundsAfter = kind === 'focus' ? this.focusRounds() + 1 : this.focusRounds();
+    const willExtend =
+      this.prefs.autoExtra() && !this.inExtra() && kind === 'focus' && !routine;
+    const roundsAfter =
+      kind === 'focus' ? this.focusRounds() + 1 : this.focusRounds();
     const next = routine
       ? this.stepAfter(routine, this.routineIndex(), this.routineRound())?.step
       : this.prefs.autoChain()
         ? this.nextInChain(kind, roundsAfter)
         : undefined;
-    const afterBody = next ? t('notif.nextBody', { name: this.presetName(next) }) : t('notif.endBody');
+    const afterBody = next
+      ? t('notif.nextBody', { name: this.presetName(next) })
+      : t('notif.endBody');
 
     alerts.push({
       id: 1,
       at: endAt,
       title: t('notif.endTitle'),
-      body: willExtend ? t('notif.endBodyExtra', { m: EXTRA_SECONDS / 60 }) : afterBody,
-      sound: 'end'
+      body: willExtend
+        ? t('notif.endBodyExtra', { m: EXTRA_SECONDS / 60 })
+        : afterBody,
+      sound: 'end',
     });
 
     let chainStart = endAt;
     if (willExtend) {
       chainStart = endAt + EXTRA_SECONDS * 1000;
-      alerts.push({ id: 2, at: chainStart, title: t('notif.extraEndTitle'), body: afterBody, sound: 'end' });
+      alerts.push({
+        id: 2,
+        at: chainStart,
+        title: t('notif.extraEndTitle'),
+        body: afterBody,
+        sound: 'end',
+      });
     }
     if (next) {
       alerts.push({
@@ -743,7 +858,7 @@ export class SessionService {
         at: chainStart + next.seconds * 1000,
         title: t('notif.endTitle'),
         body: t('notif.endBody'),
-        sound: 'end'
+        sound: 'end',
       });
     }
 
@@ -757,7 +872,8 @@ export class SessionService {
    */
   private syncWidget(): void {
     const endAt = this.timer.endTime;
-    const state = endAt !== null ? 'running' : this.isPaused() ? 'paused' : 'idle';
+    const state =
+      endAt !== null ? 'running' : this.isPaused() ? 'paused' : 'idle';
     const t = (key: I18nKey) => this.i18n.t(key);
     const snapshot: WidgetState = {
       dayStart: this.history.dayStart(),
@@ -768,9 +884,10 @@ export class SessionService {
         name: this.modeName(),
         color: this.session()?.color ?? this.selectedPreset().color,
         endAt: endAt ?? undefined,
-        remainingSeconds: state === 'paused' ? Math.round(this.timeLeft()) : undefined,
+        remainingSeconds:
+          state === 'paused' ? Math.round(this.timeLeft()) : undefined,
         dialUnit: this.dialUnit(),
-        dialSeconds: Math.round(this.displaySeconds())
+        dialSeconds: Math.round(this.displaySeconds()),
       },
       labels: {
         today: t('stats.focus'),
@@ -778,10 +895,10 @@ export class SessionService {
         paused: t('state.paused'),
         ready: this.stateLabel(),
         finished: t('state.finished'),
-        secShort: t('unit.secShort')
+        secShort: t('unit.secShort'),
       },
       rtl: this.i18n.dir() === 'rtl',
-      dark: this.prefs.darkMode()
+      dark: this.prefs.darkMode(),
     };
     this.widget.update(snapshot);
     this.live.update(snapshot);
@@ -818,7 +935,11 @@ export class SessionService {
     const at = Math.ceil(current / 60) * 60;
     const minutes = at / 60;
     if (minutes < 1 || previous <= at) return;
-    if (mode === 'milestones' && !this.milestones().some(m => m.minutes === minutes)) return;
+    if (
+      mode === 'milestones' &&
+      !this.milestones().some((m) => m.minutes === minutes)
+    )
+      return;
 
     this.say(this.milestoneText(minutes));
   }

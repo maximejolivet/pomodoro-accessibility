@@ -1,4 +1,11 @@
-import { Component, ElementRef, EventEmitter, Output, ViewChild, inject } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  Output,
+  ViewChild,
+  inject,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import type { Preset } from '../../../core/models/preset.model';
@@ -10,7 +17,7 @@ import { SessionService } from '../../../core/services/session.service';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './timer-controls.component.html',
-  styleUrl: './timer-controls.component.css'
+  styleUrl: './timer-controls.component.css',
 })
 export class TimerControlsComponent {
   private readonly session = inject(SessionService);
@@ -18,7 +25,8 @@ export class TimerControlsComponent {
 
   @Output() readonly openSettings = new EventEmitter<void>();
 
-  @ViewChild('settingsButton') private settingsButton?: ElementRef<HTMLButtonElement>;
+  @ViewChild('settingsButton')
+  private settingsButton?: ElementRef<HTMLButtonElement>;
   @ViewChild('mainButton') private mainButton?: ElementRef<HTMLButtonElement>;
 
   get selectedPreset(): Preset {

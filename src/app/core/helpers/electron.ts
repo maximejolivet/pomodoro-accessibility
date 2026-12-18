@@ -20,5 +20,5 @@ declare global {
 
 /** Le pont Electron, ou `null` dans le navigateur et sur mobile. */
 export function electronApi(): ElectronApi | null {
-  return typeof window !== 'undefined' ? window.electronAPI ?? null : null;
+  return typeof window !== 'undefined' ? (window.electronAPI ?? null) : null;
 }

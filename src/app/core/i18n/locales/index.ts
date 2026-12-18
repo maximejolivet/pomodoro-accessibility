@@ -6,14 +6,14 @@ import type { Dictionary, Lang } from '../i18n.model';
  * principal.
  */
 const LOADERS: Record<Lang, () => Promise<Dictionary>> = {
-  fr: () => import('./fr').then(m => m.fr),
-  en: () => import('./en').then(m => m.en),
-  es: () => import('./es').then(m => m.es),
-  de: () => import('./de').then(m => m.de),
-  it: () => import('./it').then(m => m.it),
-  pt: () => import('./pt').then(m => m.pt),
-  ar: () => import('./ar').then(m => m.ar),
-  ja: () => import('./ja').then(m => m.ja)
+  fr: () => import('./fr').then((m) => m.fr),
+  en: () => import('./en').then((m) => m.en),
+  es: () => import('./es').then((m) => m.es),
+  de: () => import('./de').then((m) => m.de),
+  it: () => import('./it').then((m) => m.it),
+  pt: () => import('./pt').then((m) => m.pt),
+  ar: () => import('./ar').then((m) => m.ar),
+  ja: () => import('./ja').then((m) => m.ja),
 };
 
 export function loadDictionary(lang: Lang): Promise<Dictionary> {

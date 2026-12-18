@@ -26,10 +26,8 @@
   gap: 28px;
   /* Encoche et barre d'état : le boîtier ne se pose jamais dessous. Le haut réserve la bande
      du lien Accessibilité, en coin, à 48 px de cible + 12 px de retrait + 12 px d'air. */
-  padding:
-    max(72px, calc(env(safe-area-inset-top) + 56px))
-    max(16px, env(safe-area-inset-right))
-    max(16px, env(safe-area-inset-bottom))
+  padding: max(72px, calc(env(safe-area-inset-top) + 56px))
+    max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom))
     max(16px, env(safe-area-inset-left));
   background:
     radial-gradient(ellipse at 50% 30%, var(--bg-glow) 0%, transparent 60%),
@@ -78,11 +76,7 @@
    * Toujours à droite, dans toutes les langues, arabe compris : `right` physique et non
    * `inset-inline-end`, qui basculerait à gauche en `dir="rtl"`.
    */
-  right: max(
-    12px,
-    env(safe-area-inset-right),
-    env(safe-area-inset-left)
-  );
+  right: max(12px, env(safe-area-inset-right), env(safe-area-inset-left));
   top: max(12px, env(safe-area-inset-top));
   z-index: 100;
   display: inline-flex;
@@ -244,11 +238,7 @@
  */
 .lang-picker {
   position: absolute;
-  right: max(
-    12px,
-    env(safe-area-inset-right),
-    env(safe-area-inset-left)
-  );
+  right: max(12px, env(safe-area-inset-right), env(safe-area-inset-left));
   top: calc(max(12px, env(safe-area-inset-top)) + 48px + 8px);
   z-index: 100;
   direction: ltr;

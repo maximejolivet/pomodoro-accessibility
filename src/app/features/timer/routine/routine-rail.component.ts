@@ -14,8 +14,8 @@ const MIN_SEGMENT_PCT = 3;
  * on répartit à parts égales.
  */
 function segmentHeights(seconds: number[], total: number): number[] {
-  const pct = seconds.map(s => (s / total) * 100);
-  const short = pct.map(p => p < MIN_SEGMENT_PCT);
+  const pct = seconds.map((s) => (s / total) * 100);
+  const short = pct.map((p) => p < MIN_SEGMENT_PCT);
   const shortCount = short.filter(Boolean).length;
   const longSum = pct.reduce((sum, p, i) => (short[i] ? sum : sum + p), 0);
   const rest = 100 - shortCount * MIN_SEGMENT_PCT;
@@ -32,7 +32,7 @@ function segmentHeights(seconds: number[], total: number): number[] {
   standalone: true,
   imports: [CommonModule, IconComponent],
   templateUrl: './routine-rail.component.html',
-  styleUrl: './routine-rail.component.css'
+  styleUrl: './routine-rail.component.css',
 })
 export class RoutineRailComponent {
   readonly session = inject(SessionService);
@@ -47,29 +47,47 @@ export class RoutineRailComponent {
     const routine = this.session.activeRoutine();
     if (!routine) return null;
     const total = routine.steps.reduce((sum, s) => sum + s.seconds, 0) || 1;
-    const heights = segmentHeights(routine.steps.map(s => s.seconds), total);
+    const heights = segmentHeights(
+      routine.steps.map((s) => s.seconds),
+      total,
+    );
     const index = this.session.routineIndex();
     const finished = this.session.routineDone();
     // Avant le démarrage, le temps restant vaut 0 : sans cette garde, l'étape paraîtrait finie.
     const started = this.session.isRunning() || this.session.isPaused();
     const dur = this.session.durationSeconds();
-    const frac = finished ? 1 : started && dur > 0 ? Math.min(1, Math.max(0, 1 - this.session.timeLeft() / dur)) : 0;
+    const frac = finished
+      ? 1
+      : started && dur > 0
+        ? Math.min(1, Math.max(0, 1 - this.session.timeLeft() / dur))
+        : 0;
     let offset = 0;
     const segments = routine.steps.map((step, i) => {
-      const status = finished || i < index ? 'done' : i === index ? 'current' : 'todo';
-      const filled = status === 'done' ? 100 : status === 'current' ? frac * 100 : 0;
+      const status =
+        finished || i < index ? 'done' : i === index ? 'current' : 'todo';
+      const filled =
+        status === 'done' ? 100 : status === 'current' ? frac * 100 : 0;
       const height = heights[i];
-      const segment = { id: step.id, color: step.color, top: offset, height, status, filled };
+      const segment = {
+        id: step.id,
+        color: step.color,
+        top: offset,
+        height,
+        status,
+        filled,
+      };
       offset += height;
       return segment;
     });
     // L'étape en cours, à côté de l'onglet : rien une fois la routine terminée
-    const current = finished ? null : routine.steps[index] ?? null;
+    const current = finished ? null : (routine.steps[index] ?? null);
     return {
       segments,
       name: this.session.routineName(routine),
       icon: this.iconsService.resolveIcon(routine.icon),
-      task: current ? { name: this.session.presetName(current), color: current.color } : null
+      task: current
+        ? { name: this.session.presetName(current), color: current.color }
+        : null,
     };
   });
 

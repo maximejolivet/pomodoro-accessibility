@@ -18,7 +18,7 @@
 | Flux asynchrones      | RxJS                          | 7.8                            | Ticks du décompte                                             |
 | Styles                | Tailwind CSS + PostCSS        | 4 / 8                          | Utilitaires, jetons de thème                                  |
 | Natif                 | Capacitor                     | 8                              | Pont web ↔ Android                                      |
-| Bureau                | Electron                      | 44 / 26                        | Application macOS et Windows |
+| Bureau                | Electron                      | 44 / 26                        | Application macOS et Windows, lancement local (non distribuée) |
 | Widget Android        | Java, `AppWidgetProvider`     | Android 7+ (API 24)            | Widget d'écran d'accueil                                      |
 | Tests unitaires       | Karma + Jasmine               | 6 / 7                          | Outillage en place, **aucune spécification écrite à ce jour** |
 | Tests d'accessibilité | Playwright + axe-core         | 1.63 / 4.13                    | Non-régression RGAA / WCAG                                    |
@@ -130,7 +130,7 @@ Icônes et écrans de lancement des deux plateformes sont générés par `make i
 
 ### Application de bureau (Electron)
 
-L'application tourne aussi sur macOS et Windows, dans une fenêtre Electron (`electron/`) qui charge le build web (`dist/pomodoro-tdah/browser`).
+L'application tourne aussi sur macOS et Windows, dans une fenêtre Electron (`electron/`) qui charge le build web (`dist/pomodoro-tdah/browser`). Elle se lance en local depuis les sources (`make electron-dev`) : aucun binaire macOS ou Windows n'est produit ni distribué, la configuration `electron-builder` ayant été retirée. Seul l'APK Android est publié.
 
 - **Fenêtre** : 1100 × 800 par défaut, 360 × 600 au minimum. `contextIsolation` est actif et `nodeIntegration` coupé ; les liens externes s'ouvrent dans le navigateur par défaut.
 - **Passerelle** : `electron/preload.js` n'expose à la page que `window.electronAPI` : la plateforme et les fonctions de notification (programmer, tout annuler, changement d'état).
@@ -243,7 +243,7 @@ Lancer `make` seul affiche l'aide.
 | `make android`           | Ajoute la plateforme native (une seule fois)                                       |
 | `make open-android` | Sync puis ouvre Android Studio                                             |
 | `make electron-dev`                   | Build puis lance l'app Electron (macOS)                                            |
-| `make clean`                          | Supprime `dist/`, `www/`, `release/` et le cache Angular                                       |
+| `make clean`                          | Supprime `dist/`, `www/` et le cache Angular                                                   |
 
 La première exécution de `make test-a11y` demande le navigateur de test :
 `npx playwright install chromium`. Les mêmes tests tournent en CI à chaque push
@@ -254,8 +254,8 @@ La première exécution de `make test-a11y` demande le navigateur de test :
 ### Commandes
 
 Le `Makefile` est le point d'entrée (`make` seul affiche l'aide) : `install`, `dev`, `build`,
-`watch`, `test`, `sync`, `sounds`, `icon`, `android`, `open-android`, `clean`.
-Les scripts npm correspondants sont `start`, `build`, `watch`, `test`, `test:a11y`.
+`watch`, `test`, `sync`, `sounds`, `icons`, `ui-icons`, `android`, `open-android`, `electron-dev`, `clean`.
+Les scripts npm correspondants sont `start`, `build`, `watch`, `test`, `test:a11y`, `electron:dev`.
 
 ### Build web
 
@@ -368,7 +368,7 @@ alternative et améliorée) où les symboles sont déjà ceux de la personne.
 | Asynchronous streams | RxJS                          | 7.8                            | Countdown ticks                                        |
 | Styles               | Tailwind CSS + PostCSS        | 4 / 8                          | Utilities, theme tokens                                |
 | Native               | Capacitor                     | 8                              | Web ↔ Android bridge                             |
-| Desktop              | Electron                      | 44 / 26                        | macOS and Windows app |
+| Desktop              | Electron                      | 44 / 26                        | macOS and Windows app, local run (not distributed) |
 | Android widget       | Java, `AppWidgetProvider`     | Android 7+ (API 24)            | Home screen widget                                     |
 | Unit tests           | Karma + Jasmine               | 6 / 7                          | Tooling in place, **no specification written to date** |
 | Accessibility tests  | Playwright + axe-core         | 1.63 / 4.13                    | RGAA / WCAG regression testing                         |
@@ -471,7 +471,7 @@ from `resources/app-icon.svg` and `resources/app-icon-foreground.svg` - see "Mob
 
 ### Desktop app (Electron)
 
-The application also runs on macOS and Windows, in an Electron window (`electron/`) that loads the web build (`dist/pomodoro-tdah/browser`).
+The application also runs on macOS and Windows, in an Electron window (`electron/`) that loads the web build (`dist/pomodoro-tdah/browser`). It runs locally from the sources (`make electron-dev`): no macOS or Windows binary is built or distributed, since the `electron-builder` configuration was removed. Only the Android APK is released.
 
 - **Window**: 1100 × 800 by default, 360 × 600 at the least. `contextIsolation` is on and `nodeIntegration` off; external links open in the default browser.
 - **Bridge**: `electron/preload.js` exposes only `window.electronAPI` to the page: the platform and the notification functions (schedule, cancel all, app state).
@@ -579,7 +579,7 @@ Running `make` on its own shows the help.
 | `make android`           | Adds the native platform (once only)                                                    |
 | `make open-android` | Syncs, then opens Android Studio                                                |
 | `make electron-dev`                   | Builds then runs the Electron app (macOS)                                 |
-| `make clean`                          | Removes `dist/`, `www/`, `release/` and the Angular cache                                           |
+| `make clean`                          | Removes `dist/`, `www/` and the Angular cache                                                       |
 
 The first run of `make test-a11y` requires the test browser:
 `npx playwright install chromium`. The same tests run in CI on every push
@@ -590,8 +590,8 @@ The first run of `make test-a11y` requires the test browser:
 ### Commands
 
 The `Makefile` is the entry point (`make` on its own shows the help): `install`, `dev`, `build`, `watch`, `test`, `sync`,
-`sounds`, `icon`, `android`, `open-android`, `clean`. The matching npm scripts are `start`, `build`, `watch`,
-`test`, `test:a11y`.
+`sounds`, `icons`, `ui-icons`, `android`, `open-android`, `electron-dev`, `clean`. The matching npm scripts are `start`, `build`, `watch`,
+`test`, `test:a11y`, `electron:dev`.
 
 ### Web build
 

@@ -6,29 +6,36 @@ import { IconsService, IconName } from '../../../core/services/icons.service';
   selector: 'app-icon',
   standalone: true,
   imports: [CommonModule],
-  template: `<span [innerHTML]="iconSvg" [class]="'icon icon-' + name" [style.color]="iconColor" [attr.aria-hidden]="ariaHidden"></span>`,
-  styles: [`
-    :host {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
+  template: `<span
+    [innerHTML]="iconSvg"
+    [class]="'icon icon-' + name"
+    [style.color]="iconColor"
+    [attr.aria-hidden]="ariaHidden"
+  ></span>`,
+  styles: [
+    `
+      :host {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
 
-    .icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 1em;
-      height: 1em;
-      line-height: 1;
-      flex-shrink: 0;
-    }
+      .icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1em;
+        height: 1em;
+        line-height: 1;
+        flex-shrink: 0;
+      }
 
-    .icon svg {
-      width: 100%;
-      height: 100%;
-    }
-  `]
+      .icon svg {
+        width: 100%;
+        height: 100%;
+      }
+    `,
+  ],
 })
 export class IconComponent {
   @Input() name!: IconName;

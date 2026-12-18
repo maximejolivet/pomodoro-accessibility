@@ -1,6 +1,10 @@
 import { Injectable, computed, signal } from '@angular/core';
 import {
-  DEFAULT_GOAL_MINUTES, GOAL_MAX_MINUTES, GOAL_MIN_MINUTES, GOAL_STEP_MINUTES, MAX_SESSIONS
+  DEFAULT_GOAL_MINUTES,
+  GOAL_MAX_MINUTES,
+  GOAL_MIN_MINUTES,
+  GOAL_STEP_MINUTES,
+  MAX_SESSIONS,
 } from '../constants/history.constants';
 import { readJson, readPref, writeJson, writePref } from '../helpers/storage';
 import type { DayStat, Session } from '../models/session.model';
@@ -45,15 +49,21 @@ export class HistoryService {
 
   readonly today = computed(() => {
     const from = this.dayStart();
-    const todays = this.sessions().filter(s => s.endedAt >= from && s.kind === 'focus');
+    const todays = this.sessions().filter(
+      (s) => s.endedAt >= from && s.kind === 'focus',
+    );
     return {
-      focusMinutes: Math.round(todays.reduce((sum, s) => sum + s.activeSeconds, 0) / 60),
-      sessions: todays.filter(s => s.completed).length
+      focusMinutes: Math.round(
+        todays.reduce((sum, s) => sum + s.activeSeconds, 0) / 60,
+      ),
+      sessions: todays.filter((s) => s.completed).length,
     };
   });
 
   /** Avancement vers l'objectif du jour (0 à 1, plafonné). */
-  readonly goalProgress = computed(() => Math.min(1, this.today().focusMinutes / this.dailyGoal()));
+  readonly goalProgress = computed(() =>
+    Math.min(1, this.today().focusMinutes / this.dailyGoal()),
+  );
 
   /** Minutes de focus par jour sur les 7 derniers jours (aujourd'hui en dernier). */
   readonly week = computed<DayStat[]>(() => {
@@ -67,17 +77,25 @@ export class HistoryService {
     return Array.from({ length: 7 }, (_, i) => {
       const date = new Date(today);
       date.setDate(date.getDate() - (6 - i));
-      return { date, focusMinutes: Math.round((totals.get(dayKey(date.getTime())) ?? 0) / 60) };
+      return {
+        date,
+        focusMinutes: Math.round(
+          (totals.get(dayKey(date.getTime())) ?? 0) / 60,
+        ),
+      };
     });
   });
 
   /** Jours consécutifs (jusqu'à aujourd'hui, ou hier si rien encore aujourd'hui) avec une session de travail terminée. */
   readonly streak = computed(() => {
     const days = new Set(
-      this.sessions().filter(s => s.kind === 'focus' && s.completed).map(s => dayKey(s.endedAt))
+      this.sessions()
+        .filter((s) => s.kind === 'focus' && s.completed)
+        .map((s) => dayKey(s.endedAt)),
     );
     const cursor = new Date(this.dayStart());
-    if (!days.has(dayKey(cursor.getTime()))) cursor.setDate(cursor.getDate() - 1);
+    if (!days.has(dayKey(cursor.getTime())))
+      cursor.setDate(cursor.getDate() - 1);
     let count = 0;
     while (days.has(dayKey(cursor.getTime()))) {
       count++;
@@ -112,9 +130,12 @@ export class HistoryService {
   private scheduleMidnight(): void {
     const next = new Date(this.dayStart());
     next.setDate(next.getDate() + 1);
-    setTimeout(() => {
-      this.refreshDay();
-      this.scheduleMidnight();
-    }, Math.max(1000, next.getTime() - Date.now()));
+    setTimeout(
+      () => {
+        this.refreshDay();
+        this.scheduleMidnight();
+      },
+      Math.max(1000, next.getTime() - Date.now()),
+    );
   }
 }

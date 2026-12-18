@@ -1,11 +1,18 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { readPref, writePref } from '../helpers/storage';
-import { LANGUAGES, RTL_LANGS, type Dictionary, type I18nKey, type Lang, type LangChoice } from './i18n.model';
+import {
+  LANGUAGES,
+  RTL_LANGS,
+  type Dictionary,
+  type I18nKey,
+  type Lang,
+  type LangChoice,
+} from './i18n.model';
 import { loadDictionary } from './locales';
 import { fr } from './locales/fr';
 
 const LANG_KEY = 'lang';
-const CODES: ReadonlySet<string> = new Set(LANGUAGES.map(l => l.code));
+const CODES: ReadonlySet<string> = new Set(LANGUAGES.map((l) => l.code));
 
 function isLang(value: string | null): value is Lang {
   return value !== null && CODES.has(value);
@@ -18,7 +25,9 @@ export class I18nService {
     const c = this.choice();
     return c === 'auto' ? this.systemLang() : c;
   });
-  readonly dir = computed<'ltr' | 'rtl'>(() => (RTL_LANGS.has(this.lang()) ? 'rtl' : 'ltr'));
+  readonly dir = computed<'ltr' | 'rtl'>(() =>
+    RTL_LANGS.has(this.lang()) ? 'rtl' : 'ltr',
+  );
 
   /** Dictionnaire de la langue affichée. Le français sert de repli tant qu'il n'est pas chargé. */
   private readonly dict = signal<Dictionary>(fr);
@@ -73,7 +82,9 @@ export class I18nService {
 
   /** Langue du système si elle est disponible, sinon l'anglais. */
   private systemLang(): Lang {
-    const langs = navigator.languages?.length ? navigator.languages : [navigator.language || 'fr'];
+    const langs = navigator.languages?.length
+      ? navigator.languages
+      : [navigator.language || 'fr'];
     for (const tag of langs) {
       const base = tag.toLowerCase().split('-')[0];
       if (isLang(base)) return base;

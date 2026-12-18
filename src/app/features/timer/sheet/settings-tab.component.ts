@@ -12,7 +12,7 @@ import { IconComponent } from '../../../shared/components/icon/icon.component';
   standalone: true,
   imports: [CommonModule, FormsModule, IconComponent],
   templateUrl: './settings-tab.component.html',
-  styleUrl: './settings-tab.component.css'
+  styleUrl: './settings-tab.component.css',
 })
 export class SettingsTabComponent {
   readonly session = inject(SessionService);
@@ -20,5 +20,4 @@ export class SettingsTabComponent {
   readonly i18n = inject(I18nService);
 
   @Output() readonly closeSheet = new EventEmitter<void>();
-
 }

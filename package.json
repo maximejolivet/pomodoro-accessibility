@@ -9,6 +9,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:a11y": "playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "electron:dev": "ng build --base-href ./ && electron ."
   },
   "private": true,
@@ -51,6 +53,8 @@
     "karma-jasmine-html-reporter": "~2.3.0",
     "lucide-static": "^1.87.0",
     "postcss": "^8.5.34",
+    "prettier": "^3.10.3",
+    "prettier-plugin-java": "^2.12.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3"
   },

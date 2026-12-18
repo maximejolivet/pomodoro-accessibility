@@ -1,7 +1,13 @@
 import { Injectable } from '@angular/core';
 import type { MilestoneTone } from '../constants/timer.constants';
 import {
-  CUE_PATTERNS, ENVELOPE, SOUND_PATTERNS, SoundId, SoundPattern, level, voices
+  CUE_PATTERNS,
+  ENVELOPE,
+  SOUND_PATTERNS,
+  SoundId,
+  SoundPattern,
+  level,
+  voices,
 } from '../helpers/sound-patterns';
 
 /**
@@ -78,17 +84,23 @@ export class SoundService {
       osc.frequency.value = v.freq;
       gain.gain.setValueAtTime(ENVELOPE.floor, start);
       gain.gain.exponentialRampToValueAtTime(v.gain, start + ENVELOPE.attack);
-      gain.gain.exponentialRampToValueAtTime(v.gain * ENVELOPE.decay, start + v.dur);
+      gain.gain.exponentialRampToValueAtTime(
+        v.gain * ENVELOPE.decay,
+        start + v.dur,
+      );
       osc.connect(gain).connect(master);
       osc.start(start);
       const stopTime = start + v.dur + 0.05;
       osc.stop(stopTime);
       this.activeOscillators.push(osc);
       // Nettoyer après l'arrêt
-      setTimeout(() => {
-        const idx = this.activeOscillators.indexOf(osc);
-        if (idx >= 0) this.activeOscillators.splice(idx, 1);
-      }, (v.dur + 0.1) * 1000 + 50);
+      setTimeout(
+        () => {
+          const idx = this.activeOscillators.indexOf(osc);
+          if (idx >= 0) this.activeOscillators.splice(idx, 1);
+        },
+        (v.dur + 0.1) * 1000 + 50,
+      );
     }
   }
 

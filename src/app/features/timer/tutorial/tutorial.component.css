@@ -165,7 +165,7 @@
 }
 
 .dot::before {
-  content: "";
+  content: '';
   width: 10px;
   height: 10px;
   border-radius: 50%;
@@ -219,7 +219,7 @@
 }
 
 /* Première vue : « Précédent » ne mène nulle part, mais reste atteignable et annoncé. */
-.tutorial-actions button[aria-disabled="true"] {
+.tutorial-actions button[aria-disabled='true'] {
   opacity: 0.45;
   pointer-events: none;
 }

@@ -1,5 +1,14 @@
 import {
-  Component, ElementRef, HostListener, computed, effect, inject, output, signal, untracked, viewChild
+  Component,
+  ElementRef,
+  HostListener,
+  computed,
+  effect,
+  inject,
+  output,
+  signal,
+  untracked,
+  viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { I18nService } from '../../../core/i18n/i18n.service';
@@ -24,7 +33,7 @@ const SWIPE_PX = 50;
   standalone: true,
   imports: [CommonModule, IconComponent],
   templateUrl: './tutorial.component.html',
-  styleUrl: './tutorial.component.css'
+  styleUrl: './tutorial.component.css',
 })
 export class TutorialComponent {
   readonly i18n = inject(I18nService);
@@ -36,7 +45,8 @@ export class TutorialComponent {
   readonly index = signal(0);
 
   private readonly dialog = viewChild<ElementRef<HTMLElement>>('dialog');
-  private readonly nextButton = viewChild<ElementRef<HTMLButtonElement>>('nextButton');
+  private readonly nextButton =
+    viewChild<ElementRef<HTMLButtonElement>>('nextButton');
   private swipeFrom: { x: number; id: number } | null = null;
 
   readonly isLast = computed(() => this.index() === this.slides.length - 1);
@@ -50,8 +60,8 @@ export class TutorialComponent {
     this.i18n.t('tutorial.step', {
       n: this.index() + 1,
       total: this.slides.length,
-      title: this.i18n.t(this.slides[this.index()].titleKey)
-    })
+      title: this.i18n.t(this.slides[this.index()].titleKey),
+    }),
   );
 
   title(key: I18nKey): string {
@@ -63,11 +73,11 @@ export class TutorialComponent {
       this.close();
       return;
     }
-    this.index.update(i => i + 1);
+    this.index.update((i) => i + 1);
   }
 
   previous(): void {
-    this.index.update(i => Math.max(0, i - 1));
+    this.index.update((i) => Math.max(0, i - 1));
   }
 
   goTo(index: number): void {
@@ -89,7 +99,7 @@ export class TutorialComponent {
    * c'est déjà le choix fait sur le cadran, où → ajoute une minute en arabe aussi.
    */
   onArrowRight(): void {
-    if (!this.isLast()) this.index.update(i => i + 1);
+    if (!this.isLast()) this.index.update((i) => i + 1);
   }
 
   onArrowLeft(): void {

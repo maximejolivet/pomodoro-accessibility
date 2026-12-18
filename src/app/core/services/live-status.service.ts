@@ -28,7 +28,7 @@ export class LiveStatusService {
     const json = JSON.stringify(state);
     if (json === this.lastJson) return;
     this.lastJson = json;
-    LiveStatus.update({ json }).catch(err => {
+    LiveStatus.update({ json }).catch((err) => {
       // Notifications refusées : le décompte, lui, continue
       console.warn('[live]', err);
       this.lastJson = '';

@@ -9,9 +9,9 @@ const config: CapacitorConfig = {
       // Sans silhouette dédiée, Android réduit l'icône de l'app à un carré blanc dans la
       // barre d'état : il ne garde que l'alpha, et l'icône est opaque de bord à bord.
       smallIcon: 'ic_notification',
-      iconColor: '#8b6fd6'
-    }
-  }
+      iconColor: '#8b6fd6',
+    },
+  },
 };
 
 export default config;

@@ -13,4 +13,8 @@ export const VISUAL_ALERTS: readonly VisualAlert[] = ['off', 'soft', 'strong'];
  */
 export type SpeechMode = 'off' | 'milestones' | 'minutes';
 
-export const SPEECH_MODES: readonly SpeechMode[] = ['off', 'milestones', 'minutes'];
+export const SPEECH_MODES: readonly SpeechMode[] = [
+  'off',
+  'milestones',
+  'minutes',
+];

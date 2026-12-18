@@ -53,12 +53,11 @@ function show({ title, body, withSound, sound }) {
 function tick() {
   const now = Date.now();
 
-  sessionAlerts = sessionAlerts.filter(alert => {
+  sessionAlerts = sessionAlerts.filter((alert) => {
     if (alert.at > now) return true;
     show(alert);
     return false;
   });
-
 }
 
 function sound(id) {
@@ -77,8 +76,14 @@ function init({ openWindow: open, getWindow }) {
   ipcMain.handle('notif:schedule', (_event, alerts, withSound) => {
     const now = Date.now();
     sessionAlerts = alerts
-      .filter(a => a.at > now)
-      .map(a => ({ title: a.title, body: a.body, at: a.at, withSound, sound: sound(a.sound) }));
+      .filter((a) => a.at > now)
+      .map((a) => ({
+        title: a.title,
+        body: a.body,
+        at: a.at,
+        withSound,
+        sound: sound(a.sound),
+      }));
   });
 
   ipcMain.handle('notif:cancelAll', () => {

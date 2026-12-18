@@ -12,7 +12,13 @@ import type { Lang } from '../../../core/i18n/i18n.model';
   selector: 'app-flag',
   standalone: true,
   template: `
-    <svg class="flag" viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <svg
+      class="flag"
+      viewBox="0 0 30 20"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+      focusable="false"
+    >
       @switch (code()) {
         @case ('fr') {
           <rect width="10" height="20" fill="#002395" />
@@ -56,16 +62,22 @@ import type { Lang } from '../../../core/i18n/i18n.model';
       }
     </svg>
   `,
-  styles: [`
-    :host { display: inline-block; flex: none; line-height: 0; }
-    .flag {
-      display: block;
-      width: 22px;
-      height: 15px;
-      border-radius: 2px;
-      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
-    }
-  `]
+  styles: [
+    `
+      :host {
+        display: inline-block;
+        flex: none;
+        line-height: 0;
+      }
+      .flag {
+        display: block;
+        width: 22px;
+        height: 15px;
+        border-radius: 2px;
+        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+      }
+    `,
+  ],
 })
 export class FlagComponent {
   readonly code = input.required<Lang>();

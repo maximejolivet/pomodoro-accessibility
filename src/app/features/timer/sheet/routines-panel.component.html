@@ -1,7 +1,7 @@
 <ng-container *ngIf="!draft(); else editor">
   <h2 class="section-head">
-    <span>{{ i18n.t("routine.section") }}</span>
-    <small>{{ i18n.t("routine.sectionHint") }}</small>
+    <span>{{ i18n.t('routine.section') }}</span>
+    <small>{{ i18n.t('routine.sectionHint') }}</small>
   </h2>
 
   <section class="routines">
@@ -56,7 +56,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 5v14M5 12h14" />
       </svg>
-      {{ i18n.t("routine.new") }}
+      {{ i18n.t('routine.new') }}
     </button>
   </section>
 </ng-container>
@@ -69,7 +69,7 @@
     [style.--c]="d.steps[0].color"
   >
     <label class="field">
-      <span>{{ i18n.t("preset.name") }}</span>
+      <span>{{ i18n.t('preset.name') }}</span>
       <input
         type="text"
         name="routine-name"
@@ -80,7 +80,7 @@
     </label>
 
     <div class="field">
-      <span>{{ i18n.t("routine.icon") }}</span>
+      <span>{{ i18n.t('routine.icon') }}</span>
       <div
         class="icons"
         role="group"
@@ -100,9 +100,8 @@
       </div>
     </div>
 
-
     <div class="field">
-      <span>{{ i18n.t("routine.steps") }}</span>
+      <span>{{ i18n.t('routine.steps') }}</span>
       <ol class="step-list">
         <li
           *ngFor="let s of d.steps; let i = index"
@@ -181,7 +180,7 @@
             *ngIf="openStep() === s.id"
           >
             <label class="field">
-              <span>{{ i18n.t("preset.name") }}</span>
+              <span>{{ i18n.t('preset.name') }}</span>
               <input
                 type="text"
                 [name]="'step-name-' + s.id"
@@ -195,7 +194,7 @@
                  qui a un sens, 5 s en bas de l'échelle, 1 min en haut -->
             <label class="duration">
               <span class="duration-head">
-                <span>{{ i18n.t("settings.duration") }}</span>
+                <span>{{ i18n.t('settings.duration') }}</span>
                 <strong>{{ shortDuration(s.seconds) }}</strong>
               </span>
               <input
@@ -212,7 +211,7 @@
             </label>
 
             <div class="field">
-              <span>{{ i18n.t("routine.icon") }}</span>
+              <span>{{ i18n.t('routine.icon') }}</span>
               <div
                 class="icons"
                 role="group"
@@ -233,7 +232,7 @@
             </div>
 
             <div class="field">
-              <span>{{ i18n.t("preset.color") }}</span>
+              <span>{{ i18n.t('preset.color') }}</span>
               <div class="swatches">
                 <button
                   *ngFor="let c of presetColors"
@@ -252,8 +251,8 @@
                  n'est pas du temps de focus, réviser en est. -->
             <label class="step-counted">
               <span class="step-counted-text">
-                {{ i18n.t("routine.counted") }}
-                <small>{{ i18n.t("routine.countedHint") }}</small>
+                {{ i18n.t('routine.counted') }}
+                <small>{{ i18n.t('routine.countedHint') }}</small>
               </span>
               <input
                 type="checkbox"
@@ -276,7 +275,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 5v14M5 12h14" />
         </svg>
-        {{ i18n.t("routine.stepAdd") }}
+        {{ i18n.t('routine.stepAdd') }}
       </button>
     </div>
 
@@ -284,8 +283,8 @@
          global qu'on rallume et qu'on oublie -->
     <label class="toggle-row workout">
       <span class="toggle-text">
-        <strong>{{ i18n.t("routine.workout") }}</strong>
-        <small>{{ i18n.t("routine.workoutHint") }}</small>
+        <strong>{{ i18n.t('routine.workout') }}</strong>
+        <small>{{ i18n.t('routine.workoutHint') }}</small>
       </span>
       <input
         type="checkbox"
@@ -300,8 +299,8 @@
     <label class="duration rounds">
       <span class="duration-head">
         <span class="rounds-text">
-          <strong>{{ i18n.t("routine.rounds") }}</strong>
-          <small>{{ i18n.t("routine.roundsHint") }}</small>
+          <strong>{{ i18n.t('routine.rounds') }}</strong>
+          <small>{{ i18n.t('routine.roundsHint') }}</small>
         </span>
         <strong>×{{ d.rounds }}</strong>
       </span>
@@ -326,9 +325,9 @@
       >
         <span aria-live="polite" aria-atomic="true">
           {{
-            confirming() === "delete"
-              ? i18n.t("preset.confirm")
-              : i18n.t("routine.delete")
+            confirming() === 'delete'
+              ? i18n.t('preset.confirm')
+              : i18n.t('routine.delete')
           }}
         </span>
       </button>
@@ -338,10 +337,10 @@
         class="btn3d btn-text btn-neutral"
         (click)="cancel()"
       >
-        {{ i18n.t("preset.cancel") }}
+        {{ i18n.t('preset.cancel') }}
       </button>
       <button type="submit" class="btn3d btn-text">
-        {{ i18n.t("preset.save") }}
+        {{ i18n.t('preset.save') }}
       </button>
     </div>
   </form>

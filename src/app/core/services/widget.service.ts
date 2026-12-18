@@ -24,7 +24,7 @@ export class WidgetService {
     const json = JSON.stringify(state);
     if (json === this.lastJson) return;
     this.lastJson = json;
-    WidgetBridge.update({ json }).catch(err => {
+    WidgetBridge.update({ json }).catch((err) => {
       // Widget indisponible : on retentera au prochain changement
       console.warn('[widget]', err);
       this.lastJson = '';

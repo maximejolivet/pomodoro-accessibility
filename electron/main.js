@@ -16,7 +16,9 @@ function createWindow() {
     },
   });
 
-  win.loadFile(path.join(__dirname, '../dist/pomodoro-tdah/browser/index.html'));
+  win.loadFile(
+    path.join(__dirname, '../dist/pomodoro-tdah/browser/index.html'),
+  );
 
   // Les liens externes s'ouvrent dans le navigateur par défaut, pas dans l'app
   win.webContents.setWindowOpenHandler(({ url }) => {
@@ -26,7 +28,7 @@ function createWindow() {
 
   // Équivalent de appStateChange de Capacitor : l'app est « en arrière-plan » quand la fenêtre
   // n'a plus le focus, est réduite ou cachée. Les alertes de session prennent alors le relais.
-  const sendState = isActive => win.webContents.send('app:state', isActive);
+  const sendState = (isActive) => win.webContents.send('app:state', isActive);
   win.on('focus', () => sendState(true));
   win.on('restore', () => sendState(true));
   win.on('blur', () => sendState(false));
@@ -37,7 +39,8 @@ function createWindow() {
 }
 
 // Windows regroupe les notifications sous cet identifiant : il doit correspondre à build.appId
-if (process.platform === 'win32') app.setAppUserModelId('com.maxime.pomodoro-tdah');
+if (process.platform === 'win32')
+  app.setAppUserModelId('com.maxime.pomodoro-tdah');
 
 app.whenReady().then(() => {
   notifications.init({
