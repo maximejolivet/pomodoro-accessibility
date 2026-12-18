@@ -1,0 +1,24 @@
+# Fichiers générés
+android/app/src/main/assets/public
+android/build
+android/app/build
+android/capacitor-cordova-android-plugins/build
+www
+dist
+coverage
+test-results
+playwright-report
+.angular
+
+# Outils locaux
+.claude
+.idea
+.vscode
+.playwright-mcp
+
+# Dépendances verrouillées, générées par npm
+package-lock.json
+
+# Documentation : hors périmètre du premier formatage
+docs
+android/app/src/main/assets
