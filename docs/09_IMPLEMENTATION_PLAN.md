@@ -1,10 +1,10 @@
 # Plan d'implémentation
 
-L'application a été construite par étapes courtes entre le 24 septembre et le 13 novembre 2026 (voir `git log`). Ce document raconte l'ordre réel de construction, puis liste ce qui reste. La colonne « Étape » des [epics](08_EPICS.md) renvoie à ces étapes.
+L'application a été construite par étapes courtes entre le 24 septembre et le 18 décembre 2026 (voir `git log`). Ce document raconte l'ordre réel de construction, puis liste ce qui reste. La colonne « Étape » des [epics](08_EPICS.md) renvoie à ces étapes.
 
 ## Ordre de livraison
 
-Un seul lot publié : l'application est livrée en continu depuis `main`, sans versions anciennes maintenues. Les étapes 1 à 7 ci-dessous sont terminées.
+Un seul lot publié : l'application est livrée en continu depuis `main`, sans versions anciennes maintenues. Les étapes 1 à 8 ci-dessous sont terminées.
 
 ## Étape 1 : Application de base et accessibilité
 
@@ -74,6 +74,19 @@ Un seul lot publié : l'application est livrée en continu depuis `main`, sans v
 
 **Point de contrôle** : l'app se lance sans page blanche, et la PR passe le build et les tests d'accessibilité.
 
+## Étape 8 : Mises à jour de décembre
+
+- **Période** : 1 au 18 décembre 2026
+- **Epics** : E3-S3, E3-S6 (plafond de six tours), E8-S2 (sélecteur de langue)
+- Widget Android remis, panneau de routine sur mobile, écran allumé désactivé dans le navigateur (PR [#34](https://github.com/maximejolivet/pomodoro-accessibility/pull/34)).
+- Vibration et packaging bureau retirés, corrections RGAA, cibles tactiles de 44 px (PR [#35](https://github.com/maximejolivet/pomodoro-accessibility/pull/35)).
+- Lien d'évitement, focus non masqué sous l'en-tête, contraste de la carte de routine (PR [#36](https://github.com/maximejolivet/pomodoro-accessibility/pull/36), [#39](https://github.com/maximejolivet/pomodoro-accessibility/pull/39)).
+- Sélecteur de langue avec drapeaux, japonais, routine sur la bande, six tours au maximum (PR [#37](https://github.com/maximejolivet/pomodoro-accessibility/pull/37)).
+- Application installable, avec service worker hors ligne (PR [#38](https://github.com/maximejolivet/pomodoro-accessibility/pull/38)).
+- Notifications web, bande et éditeur de routine corrigés (PR [#45](https://github.com/maximejolivet/pomodoro-accessibility/pull/45)).
+- Prettier et vérification en CI (PR [#47](https://github.com/maximejolivet/pomodoro-accessibility/pull/47)), permissions en lecture seule des workflows.
+- Contour de focus visible sur le lien d'évitement (PR [#79](https://github.com/maximejolivet/pomodoro-accessibility/pull/79)).
+
 ## Étape suivante
 
 Ce qui reste ouvert, par ordre de priorité approximatif. Rien ici n'est une promesse ni une date : c'est la liste des bouts connus, pour qu'ils ne soient pas oubliés. La liste vivante est dans [`ROADMAP.md`](../ROADMAP.md).
@@ -94,11 +107,11 @@ Ce qui reste ouvert, par ordre de priorité approximatif. Rien ici n'est une pro
 
 # Implementation plan
 
-The application was built in short steps between 24 September and 13 November 2026 (see `git log`). This document tells the real order of construction, then lists what is left. The "Step" column of the [epics](08_EPICS.md) points to these steps.
+The application was built in short steps between 24 September and 18 December 2026 (see `git log`). This document tells the real order of construction, then lists what is left. The "Step" column of the [epics](08_EPICS.md) points to these steps.
 
 ## Delivery order
 
-A single published stream: the application ships continuously from `main`, with no older versions maintained. Steps 1 to 7 below are done.
+A single published stream: the application ships continuously from `main`, with no older versions maintained. Steps 1 to 8 below are done.
 
 ## Step 1 : Base application and accessibility
 
@@ -167,6 +180,19 @@ A single published stream: the application ships continuously from `main`, with 
 - Documentation redone as eleven numbered documents.
 
 **Checkpoint** : the app launches without a white page, and the PR passes the build and the accessibility tests.
+
+## Step 8 : December updates
+
+- **Period** : 1 to 18 December 2026
+- **Epics** : E3-S3, E3-S6 (six-round cap), E8-S2 (language picker)
+- Android widget back, routine panel on mobile, screen-on disabled in the browser (PR [#34](https://github.com/maximejolivet/pomodoro-accessibility/pull/34)).
+- Vibration and desktop packaging removed, RGAA fixes, 44 px touch targets (PR [#35](https://github.com/maximejolivet/pomodoro-accessibility/pull/35)).
+- Skip link, focus not obscured under the sticky header, contrast of the routine card (PR [#36](https://github.com/maximejolivet/pomodoro-accessibility/pull/36), [#39](https://github.com/maximejolivet/pomodoro-accessibility/pull/39)).
+- Language picker with flags, Japanese, routine step on the rail, six rounds at most (PR [#37](https://github.com/maximejolivet/pomodoro-accessibility/pull/37)).
+- Installable app with an offline service worker (PR [#38](https://github.com/maximejolivet/pomodoro-accessibility/pull/38)).
+- Web notifications, routine rail and editor fixed (PR [#45](https://github.com/maximejolivet/pomodoro-accessibility/pull/45)).
+- Prettier and CI check (PR [#47](https://github.com/maximejolivet/pomodoro-accessibility/pull/47)), read-only workflow permissions.
+- Visible focus outline on the skip-link target (PR [#79](https://github.com/maximejolivet/pomodoro-accessibility/pull/79)).
 
 ## Next step
 
