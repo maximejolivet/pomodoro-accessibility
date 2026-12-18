@@ -95,7 +95,7 @@ introduire de pression ni de jugement.
 
 ## Fonctionnalités principales
 
-Les exigences ont un identifiant `EF-<domaine>-<n>`. La priorité suit MoSCoW : **M** (indispensable), **S** (souhaitable), **C** (confort). Les numéros manquants sont des exigences retirées.
+Les exigences ont un identifiant `EF-<domaine>-<n>`. La priorité suit MoSCoW : **M** (indispensable), **S** (souhaitable), **C** (confort).
 
 ### Cadran et décompte (`EF-TIM`)
 
@@ -517,22 +517,17 @@ Publiés dans la déclaration d'accessibilité :
 
 - Score punitif, pénalité, classement : aucun objectif de performance (principe « Pas de pression »).
 
-- Retirés après essai : verrou du cadran, mode table, onglet de statistiques, écran de démarrage animé.
 
 ## Décisions prises
 
-- **Vibration retirée** (3 décembre 2026) : fonction, plugin Haptics et motifs supprimés. Le son, l'écran allumé et l'alerte visuelle restent les alertes.
 
 - **Tout est local** : pas de back end, la seule persistance est `localStorage`.
 
 - **Accessibilité par défaut** : RGAA 4.1 et WCAG 2.1 AA, vérifiés en intégration continue.
 
-- **Verrou du cadran retiré** (12 novembre 2026).
-
-- **Mode table retiré** (13 novembre 2026).
 
 
-- **Onglet de statistiques et écran de démarrage animé retirés** (octobre 2026).
+
 
 ## Critères d'acceptation
 
@@ -657,7 +652,7 @@ passes, so that a calculation is replaced by an image. Add to it the mechanisms 
 
 ## Main features
 
-Requirements carry an `EF-<domain>-<n>` identifier. Priority follows MoSCoW: **M** (must), **S** (should), **C** (could). Missing numbers are requirements that were removed.
+Requirements carry an `EF-<domain>-<n>` identifier. Priority follows MoSCoW: **M** (must), **S** (should), **C** (could).
 
 ### Dial and countdown (`EF-TIM`)
 
@@ -1073,22 +1068,17 @@ Published in the accessibility statement:
 
 - Punitive score, penalty, ranking: no performance goal (the "No pressure" principle).
 
-- Removed after trying them: dial lock, table mode, statistics tab, animated boot screen.
 
 ## Decisions made
 
-- **Vibration removed** (3 December 2026): feature, Haptics plugin and patterns deleted. Sound, screen on and the visual alert remain the alert channels.
 
 - **Everything is local**: no back end, the only persistence is `localStorage`.
 
 - **Accessibility by default**: RGAA 4.1 and WCAG 2.1 AA, checked in continuous integration.
 
-- **Dial lock removed** (12 November 2026).
-
-- **Table mode removed** (13 November 2026).
 
 
-- **Statistics tab and animated boot screen removed** (October 2026).
+
 
 ## Acceptance criteria
 

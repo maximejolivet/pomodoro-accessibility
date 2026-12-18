@@ -56,7 +56,6 @@ Une carte passe en **Terminé** quand :
 - **Branches** : le travail se fait sur `develop` ; une pull request `develop` → `main` livre un lot de changements.
 - **Cartes bloquées** : elles restent dans leur colonne avec la raison du blocage.
 - **Décisions à prendre** : elles sont soumises au porteur du projet dès qu'une carte en dépend. Elles ne sont pas tranchées dans une carte.
-- **Retraits** : une fonction retirée est notée dans l'epic E12 et dans « Décisions prises » du PRD, avec sa date.
 
 ## Indicateurs
 
@@ -139,7 +138,6 @@ A card moves to **Done** when:
 - **Branches**: work happens on `develop`; a `develop` → `main` pull request ships a batch of changes.
 - **Blocked cards**: they stay in their column with the reason for the block.
 - **Decisions to make**: they go to the project owner as soon as a card depends on them. They are not settled inside a card.
-- **Removals**: a removed feature is noted in epic E12 and in "Decisions made" of the PRD, with its date.
 
 ## Indicators
 

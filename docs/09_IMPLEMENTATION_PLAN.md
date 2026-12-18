@@ -23,7 +23,6 @@ Un seul lot publié : l'application est livrée en continu depuis `main`, sans v
 - Code rangé en `core/` et `features/` ; page du minuteur découpée en composants.
 - Boutons − / +, alerte visuelle, temps dit à voix haute.
 - Déclaration d'accessibilité publiée sur la page, section neurodiversité, page traduite en sept langues.
-- Verrou du cadran (retiré depuis, voir E12).
 
 **Point de contrôle** : le build de production passe et les tests d'accessibilité ne signalent aucune violation.
 
@@ -44,15 +43,12 @@ Un seul lot publié : l'application est livrée en continu depuis `main`, sans v
 - État du cadran transmis aux widgets et à l'écran verrouillé ; widget Android et décompte permanent.
 - Test de notification et réparation des canaux muets ; déclaration publiée dans l'ordre du décret.
 - Icônes et écrans de lancement générés pour les deux plateformes.
-- Mode table (retiré depuis, voir E12).
 
 **Point de contrôle** : la notification de test est programmée et le widget se met à jour (à vérifier sur un appareil Android).
 
 ## Étape 5 : Simplification et icônes
 
 - **Période** : 2 au 4 octobre 2026
-- **Epics** : E12
-- Retrait de l'écran de démarrage animé et de l'onglet de statistiques.
 - Remplacement des icônes dessinées à la main par un jeu d'icônes SVG intégré ; icônes du tutoriel.
 - Boîte de confirmation pour la restauration des modes.
 
@@ -71,10 +67,9 @@ Un seul lot publié : l'application est livrée en continu depuis `main`, sans v
 ## Étape 7 : Finitions et retraits
 
 - **Période** : 12 et 13 novembre 2026
-- **Epics** : E9-S3, E12
+- **Epics** : E9-S3
 - Boîtier du cadran élargi sur téléphone, cadran rond sur WebKit, feuille de réglages qui défile jusqu'au bord, en-tête de la page d'accessibilité sous la barre d'état.
 - Écran de démarrage beige avec logo et version, au lieu d'une page blanche.
-- Retrait du verrou du cadran et du mode table.
 - Documentation refaite en onze documents numérotés.
 
 **Point de contrôle** : l'app se lance sans page blanche, et la PR passe le build et les tests d'accessibilité.
@@ -87,7 +82,6 @@ Ce qui reste ouvert, par ordre de priorité approximatif. Rien ici n'est une pro
 - **Dépendances** : `@axe-core/playwright` 4.14 (noms accessibles à corriger avant de lever l'épinglage à 4.13) ; les mises à jour majeures (Electron, TypeScript, Gradle, Node), une à la fois.
 - **Tests** : aucun test unitaire ; commencer par le service de session, où vivent les règles de temps.
 - **Cadran et mise en page** : un cadran plus grand sur téléphone ; écrans courts (360 × 640 et moins) où le bouton d'accessibilité chevauche le boîtier ; paysage et bureau, où la hauteur de la fenêtre limite le cadran.
-- **Documentation** : numéros manquants dans les exigences après le retrait du verrou (EF-ROU-11, EF-PRE-13, ENF-A11-14) : les renuméroter ou les garder exprès.
 - **Entretien** : décider comment `main` est refondu dans `develop` après une livraison.
 
 <br>
@@ -123,7 +117,6 @@ A single published stream: the application ships continuously from `main`, with 
 - Code organised into `core/` and `features/`; timer page split into components.
 - − / + buttons, visual alert, time spoken aloud.
 - Accessibility statement published on the page, neurodiversity section, page translated into seven languages.
-- Dial lock (since removed, see E12).
 
 **Checkpoint** : the production build passes and the accessibility tests report no violation.
 
@@ -144,15 +137,12 @@ A single published stream: the application ships continuously from `main`, with 
 - Dial state carried to widgets and the lock screen; Android widget and persistent countdown.
 - Notification test and repair of muted channels; statement published in the decree's own order.
 - Icons and launch screens generated for both platforms.
-- Table mode (since removed, see E12).
 
 **Checkpoint** : the test notification is scheduled and the widget updates (to be checked on an Android device).
 
 ## Step 5 : Simplification and icons
 
 - **Period** : 2 to 4 October 2026
-- **Epics** : E12
-- Removal of the animated boot screen and of the statistics tab.
 - Hand-drawn icons replaced by a bundled SVG icon set; tutorial icons.
 - Confirmation dialog for restoring the modes.
 
@@ -168,13 +158,12 @@ A single published stream: the application ships continuously from `main`, with 
 
 **Checkpoint** : the dial stays readable in light and dark (contrast checked by axe-core).
 
-## Step 7 : Polish and removals
+## Step 7 : Polish
 
 - **Period** : 12 and 13 November 2026
-- **Epics** : E9-S3, E12
+- **Epics** : E9-S3
 - Dial case widened on phones, round dial on WebKit, settings sheet that scrolls to the edge, accessibility page header below the status bar.
 - Beige boot screen with logo and version, instead of a white page.
-- Removal of the dial lock and table mode.
 - Documentation redone as eleven numbered documents.
 
 **Checkpoint** : the app launches without a white page, and the PR passes the build and the accessibility tests.
@@ -187,5 +176,4 @@ What is still open, in rough priority order. Nothing here is a promise or a date
 - **Dependencies**: `@axe-core/playwright` 4.14 (accessible names to fix before lifting the pin to 4.13); major upgrades (Electron, TypeScript, Gradle, Node), one at a time.
 - **Tests**: no unit tests; start with the session service, where the timing rules live.
 - **Dial and layout**: a larger dial on phones; short screens (360 × 640 and below) where the accessibility button overlaps the case; landscape and desktop, where the window height limits the dial.
-- **Documentation**: gaps in the requirement numbering after the lock was removed (EF-ROU-11, EF-PRE-13, ENF-A11-14): renumber them or keep them on purpose.
 - **Housekeeping**: decide how `main` is merged back into `develop` after a release.
