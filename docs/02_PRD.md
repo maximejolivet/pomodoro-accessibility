@@ -95,7 +95,7 @@ introduire de pression ni de jugement.
 
 ## Fonctionnalités principales
 
-Les exigences ont un identifiant `EF-<domaine>-<n>`. La priorité suit MoSCoW : **M** (indispensable), **S** (souhaitable), **C** (confort). Les numéros manquants sont des exigences retirées.
+Les exigences ont un identifiant `EF-<domaine>-<n>`. La priorité suit MoSCoW : **M** (indispensable), **S** (souhaitable), **C** (confort).
 
 ### Cadran et décompte (`EF-TIM`)
 
@@ -146,7 +146,7 @@ ou *pause longue*.
 | EF-ROU-9  | À la dernière étape, la routine est terminée et tout est coché.          | M    |
 | EF-ROU-10 | La routine chargée est mémorisée, et se quitte d'un bouton.              | S    |
 | EF-ROU-16 | La durée d'une étape se règle d'un seul curseur.                         | M    |
-| EF-ROU-17 | Une routine peut être répétée de 1 à 20 fois.                            | S    |
+| EF-ROU-17 | Une routine peut être répétée de 1 à 6 fois.                            | S    |
 | EF-ROU-18 | Le tour en cours est affiché (« Tour 2 sur 8 ») et annoncé.              | M    |
 | EF-ROU-19 | Une routine d'entraînement est livrée : Tabata, huit tours.              | S    |
 | EF-ROU-20 | Sous la minute, le cadran gradue des **secondes** et l'affiche.          | M    |
@@ -366,7 +366,7 @@ obligation serait faux.
 | RG-14  | Sans stockage local, l'application reste utilisable.                               |
 | RG-15  | Un palier dépassé de plus de **90 s** au retour au premier plan n'est pas rejoué.  |
 | RG-16  | Une routine compte de 1 à 10 étapes ; la dernière ne peut pas être supprimée.      |
-| RG-16b | Une étape dure de **5 s à 60 min** ; une routine se joue de **1 à 20 tours**.      |
+| RG-16b | Une étape dure de **5 s à 60 min** ; une routine se joue de **1 à 6 tours**.      |
 | RG-17  | Pendant une routine, la prolongation « +5 min » ne s'applique pas.                 |
 | RG-18  | Pendant une routine, l'enchaînement suit les étapes de la routine.                 |
 | RG-19  | Une étape hors du focus du jour est enregistrée comme une pause.                   |
@@ -517,22 +517,17 @@ Publiés dans la déclaration d'accessibilité :
 
 - Score punitif, pénalité, classement : aucun objectif de performance (principe « Pas de pression »).
 
-- Retirés après essai : verrou du cadran, mode table, onglet de statistiques, écran de démarrage animé.
 
 ## Décisions prises
 
-- **Vibration retirée** (3 décembre 2026) : fonction, plugin Haptics et motifs supprimés. Le son, l'écran allumé et l'alerte visuelle restent les alertes.
 
 - **Tout est local** : pas de back end, la seule persistance est `localStorage`.
 
 - **Accessibilité par défaut** : RGAA 4.1 et WCAG 2.1 AA, vérifiés en intégration continue.
 
-- **Verrou du cadran retiré** (12 novembre 2026).
-
-- **Mode table retiré** (13 novembre 2026).
 
 
-- **Onglet de statistiques et écran de démarrage animé retirés** (octobre 2026).
+
 
 ## Critères d'acceptation
 
@@ -657,7 +652,7 @@ passes, so that a calculation is replaced by an image. Add to it the mechanisms 
 
 ## Main features
 
-Requirements carry an `EF-<domain>-<n>` identifier. Priority follows MoSCoW: **M** (must), **S** (should), **C** (could). Missing numbers are requirements that were removed.
+Requirements carry an `EF-<domain>-<n>` identifier. Priority follows MoSCoW: **M** (must), **S** (should), **C** (could).
 
 ### Dial and countdown (`EF-TIM`)
 
@@ -707,7 +702,7 @@ Requirements carry an `EF-<domain>-<n>` identifier. Priority follows MoSCoW: **M
 | EF-ROU-9  | At the last step, the routine is finished and everything is ticked.      | M    |
 | EF-ROU-10 | The loaded routine is remembered and can be left with one button.        | S    |
 | EF-ROU-16 | The duration of a step is set with a single slider.                      | M    |
-| EF-ROU-17 | A routine can be repeated from 1 to 20 times.                            | S    |
+| EF-ROU-17 | A routine can be repeated from 1 to 6 times.                            | S    |
 | EF-ROU-18 | The current round is shown ("Round 2 of 8") and announced.               | M    |
 | EF-ROU-19 | A training routine is shipped: Tabata, eight rounds.                     | S    |
 | EF-ROU-20 | Below one minute, the dial graduates in **seconds** and shows them.      | M    |
@@ -926,7 +921,7 @@ fact that no assistive technology was used.
 | RG-14  | Without local storage, the application remains usable.                                     |
 | RG-15  | A milestone passed by more than **90 s** when returning to the foreground is not replayed. |
 | RG-16  | A routine has 1 to 10 steps; the last one cannot be deleted.                               |
-| RG-16b | A step lasts **5 s to 60 min**; a routine runs for **1 to 20 rounds**.                     |
+| RG-16b | A step lasts **5 s to 60 min**; a routine runs for **1 to 6 rounds**.                     |
 | RG-17  | During a routine, the "+5 min" extension does not apply.                                   |
 | RG-18  | During a routine, chaining follows the steps of the routine.                               |
 | RG-19  | A step outside the day's focus is recorded as a break.                                     |
@@ -1073,22 +1068,17 @@ Published in the accessibility statement:
 
 - Punitive score, penalty, ranking: no performance goal (the "No pressure" principle).
 
-- Removed after trying them: dial lock, table mode, statistics tab, animated boot screen.
 
 ## Decisions made
 
-- **Vibration removed** (3 December 2026): feature, Haptics plugin and patterns deleted. Sound, screen on and the visual alert remain the alert channels.
 
 - **Everything is local**: no back end, the only persistence is `localStorage`.
 
 - **Accessibility by default**: RGAA 4.1 and WCAG 2.1 AA, checked in continuous integration.
 
-- **Dial lock removed** (12 November 2026).
-
-- **Table mode removed** (13 November 2026).
 
 
-- **Statistics tab and animated boot screen removed** (October 2026).
+
 
 ## Acceptance criteria
 

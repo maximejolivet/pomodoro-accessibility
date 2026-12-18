@@ -25,7 +25,7 @@ dont le libellé vient de `nameKey`, traduit.
 `RoutineStep` - un `Preset` plus un pictogramme : une étape se démarre et s'enregistre exactement
 comme un mode (`kind` ∈ `focus` \| `break`).
 
-`Routine` - suite ordonnée de 1 à 10 étapes (RG-16), jouée `rounds` fois (1 à 20). `workout` fait
+`Routine` - suite ordonnée de 1 à 10 étapes (RG-16), jouée `rounds` fois (1 à 6). `workout` fait
 passer la page en mode sport.
 
 
@@ -61,7 +61,7 @@ la reprise courante.
 | `TUTORIAL_SLIDES`                         | 5 vues (pictogramme, titre, texte, couleur)                                  | EF-TUT-1          |
 | `MAX_STEPS`                               | 10                                                                           | RG-16             |
 | `STEP_DURATIONS`                          | 5 → 55 s par pas de 5, puis 1 → 60 min par pas de 1                          | EF-ROU-16         |
-| `MAX_ROUNDS`                              | 20                                                                           | EF-ROU-17         |
+| `MAX_ROUNDS`                              | 6                                                                            | EF-ROU-17         |
 | `SECONDS_DIAL_BELOW`                      | 60                                                                           | EF-ROU-20         |
 | `COUNTDOWN_FROM`                          | 3                                                                            | EF-ROU-21         |
 | `NEXT_ANNOUNCE_SECONDS`                   | 5                                                                            | EF-ROU-22         |
@@ -151,7 +151,7 @@ comes from `nameKey`, translated.
 `RoutineStep` - a `Preset` plus a pictogram: a step starts and is recorded exactly like a mode
 (`kind` ∈ `focus` \| `break`).
 
-`Routine` - ordered sequence of 1 to 10 steps (RG-16), played `rounds` times (1 to 20). `workout` switches
+`Routine` - ordered sequence of 1 to 10 steps (RG-16), played `rounds` times (1 to 6). `workout` switches
 the page to sport mode.
 
 
@@ -187,7 +187,7 @@ the current resume.
 | `TUTORIAL_SLIDES`                         | 5 views (pictogram, title, text, colour)                                   | EF-TUT-1            |
 | `MAX_STEPS`                               | 10                                                                         | RG-16               |
 | `STEP_DURATIONS`                          | 5 → 55 s in steps of 5, then 1 → 60 min in steps of 1                      | EF-ROU-16           |
-| `MAX_ROUNDS`                              | 20                                                                         | EF-ROU-17           |
+| `MAX_ROUNDS`                              | 6                                                                          | EF-ROU-17           |
 | `SECONDS_DIAL_BELOW`                      | 60                                                                         | EF-ROU-20           |
 | `COUNTDOWN_FROM`                          | 3                                                                          | EF-ROU-21           |
 | `NEXT_ANNOUNCE_SECONDS`                   | 5                                                                          | EF-ROU-22           |

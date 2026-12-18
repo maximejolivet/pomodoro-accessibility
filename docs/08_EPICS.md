@@ -4,7 +4,7 @@ Les identifiants de stories ont la forme `E<epic>-S<story>`. Ils s'utilisent dan
 
 **Priorités** : P0 = indispensable (M dans le PRD), P1 = souhaitable (S), P2 = confort (C).
 
-Toutes les stories ci-dessous sont **livrées**, sauf celles de l'epic E12, retiré.
+Toutes les stories ci-dessous sont **livrées**.
 
 ## E1 : Cadran et décompte (P0, P1)
 
@@ -40,7 +40,7 @@ Toutes les stories ci-dessous sont **livrées**, sauf celles de l'epic E12, reti
 | E3-S2 | En tant qu'utilisateur, je veux charger une routine sans rien démarrer, et la quitter d'un bouton, afin de me préparer avant de commencer. | EF-ROU-5, 10 | 3 | P0 |
 | E3-S3 | En tant qu'utilisateur, je veux voir la bande des étapes et aller directement à l'une d'elles, afin de savoir où j'en suis. | EF-ROU-6, 7 | 3 | P0 |
 | E3-S4 | En tant qu'utilisateur, je veux que les étapes s'enchaînent seules, la suivante étant annoncée, afin de n'avoir rien à lire ni à relancer. | EF-ROU-8, 9 | 3 | P0 |
-| E3-S6 | En tant qu'utilisateur, je veux répéter une routine de 1 à 20 tours, le tour en cours étant annoncé, afin de suivre un entraînement. | EF-ROU-17, 18 | 3 | P1 |
+| E3-S6 | En tant qu'utilisateur, je veux répéter une routine de 1 à 6 tours, le tour en cours étant annoncé, afin de suivre un entraînement. | EF-ROU-17, 18 | 3 | P1 |
 | E3-S7 | En tant qu'utilisateur, je veux des étapes de quelques secondes, avec les trois dernières comptées et la suivante annoncée, afin d'enchaîner des exercices courts. | EF-ROU-20, 21, 22 | 3 | P1 |
 | E3-S8 | En tant qu'utilisateur, je veux des routines d'exemple, dont un Tabata, afin de comprendre le principe sans rien créer. | EF-ROU-3, 19 | 3 | P1 |
 | E3-S9 | En tant qu'utilisateur, je veux qu'une routine d'entraînement teinte toute la page de la couleur de l'étape, avec une horloge agrandie, afin de la lire de loin. | EF-ROU-23, 24, 25 | 3 | P1 |
@@ -130,19 +130,6 @@ Toutes les stories ci-dessous sont **livrées**, sauf celles de l'epic E12, reti
 | E11-S3 | En tant qu'utilisateur, je veux que les pages se chargent à la demande, dans un budget de poids, et qu'un service indisponible ne bloque jamais l'application, afin qu'elle reste rapide et fiable. | ENF-PER-1 à 5 | 1 | P1 |
 | E11-S4 | En tant que contributeur, je veux ajouter une langue avec un seul dictionnaire, garder les couleurs centralisées et suivre un format de commit, afin que le projet reste simple à faire évoluer. | ENF-MNT-1, 2, 4 | 1 | P1 |
 
-## E12 : Retiré
-
-Fonctions livrées puis supprimées. Elles restent listées pour qu'on ne les remette pas par accident.
-
-| ID | Fonction | Livrée | Retirée |
-| --- | --- | --- | --- |
-| E12-S1 | Verrouiller le cadran contre les touchers accidentels | 25 sept. 2026 | 12 nov. 2026 |
-| E12-S2 | Mode table : le cadran en grand pour un téléphone posé sur un bureau | 29 sept. 2026 | 13 nov. 2026 |
-| E12-S4 | Écran de démarrage animé (le cadran qui tourne) | 29 sept. 2026 | 2 oct. 2026 |
-| E12-S5 | Onglet de statistiques dans les réglages | - | oct. 2026 |
-| E12-S6 | Vibration au réglage du cadran et à la fin (EF-TIM-10) | - | 3 déc. 2026 |
-| E12-S7 | Motif de vibration par palier et pour la fin (EF-ALE-9, 10) | - | 3 déc. 2026 |
-
 <br>
 
 <p align="center">
@@ -157,7 +144,7 @@ Story identifiers have the form `E<epic>-S<story>`. They are used in commits and
 
 **Priorities**: P0 = must (M in the PRD), P1 = should (S), P2 = could (C).
 
-Every story below is **delivered**, except those of epic E12, which was removed.
+Every story below is **delivered**.
 
 ## E1 : Dial and countdown (P0, P1)
 
@@ -193,7 +180,7 @@ Every story below is **delivered**, except those of epic E12, which was removed.
 | E3-S2 | As a user, I want to load a routine without starting anything, and to leave it with one button, so that I can get ready before beginning. | EF-ROU-5, 10 | 3 | P0 |
 | E3-S3 | As a user, I want to see the strip of steps and jump straight to one of them, so that I know where I am. | EF-ROU-6, 7 | 3 | P0 |
 | E3-S4 | As a user, I want the steps to chain on their own, with the next one announced, so that I have nothing to read or restart. | EF-ROU-8, 9 | 3 | P0 |
-| E3-S6 | As a user, I want to repeat a routine from 1 to 20 rounds, with the current round announced, so that I can follow a workout. | EF-ROU-17, 18 | 3 | P1 |
+| E3-S6 | As a user, I want to repeat a routine from 1 to 6 rounds, with the current round announced, so that I can follow a workout. | EF-ROU-17, 18 | 3 | P1 |
 | E3-S7 | As a user, I want steps of a few seconds, with the last three counted and the next one announced, so that I can chain short exercises. | EF-ROU-20, 21, 22 | 3 | P1 |
 | E3-S8 | As a user, I want example routines, including a Tabata, so that I understand the idea without creating anything. | EF-ROU-3, 19 | 3 | P1 |
 | E3-S9 | As a user, I want a training routine to tint the whole page with the colour of the step, with an enlarged clock, so that I can read it from afar. | EF-ROU-23, 24, 25 | 3 | P1 |
@@ -282,16 +269,3 @@ Every story below is **delivered**, except those of epic E12, which was removed.
 | E11-S2 | As a security researcher, I want to report a vulnerability privately, so that it is fixed before it is public. | ENF-SEC-4 | 1 | P1 |
 | E11-S3 | As a user, I want pages to load on demand, within a size budget, and an unavailable service never to block the application, so that it stays fast and reliable. | ENF-PER-1 à 5 | 1 | P1 |
 | E11-S4 | As a contributor, I want to add a language with a single dictionary, keep colours centralised and follow a commit format, so that the project stays easy to evolve. | ENF-MNT-1, 2, 4 | 1 | P1 |
-
-## E12 : Removed
-
-Features shipped and then removed. They stay listed so they are not brought back by accident.
-
-| ID | Feature | Shipped | Removed |
-| --- | --- | --- | --- |
-| E12-S1 | Lock the dial against accidental touches | 25 Sep 2026 | 12 Nov 2026 |
-| E12-S2 | Table mode: the dial writ large for a phone stood on a desk | 29 Sep 2026 | 13 Nov 2026 |
-| E12-S4 | Animated boot screen (the turning dial) | 29 Sep 2026 | 2 Oct 2026 |
-| E12-S5 | Statistics tab in the settings | - | Oct 2026 |
-| E12-S6 | Vibration when adjusting the dial and at the end (EF-TIM-10) | - | 3 Dec 2026 |
-| E12-S7 | A vibration pattern per milestone and for the end (EF-ALE-9, 10) | - | 3 Dec 2026 |
