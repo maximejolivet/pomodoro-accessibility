@@ -16,7 +16,7 @@ Le travail circule en continu. Il n'y a pas de sprints fixes. Une nouvelle carte
 
 Chaque carte correspond à une story, nommée avec son identifiant d'epic : par exemple `E1-S5 Boutons − / +`. Les points de [`ROADMAP.md`](../ROADMAP.md) sans story gardent leur intitulé.
 
-Le document des epics reste la source des stories. [`ROADMAP.md`](../ROADMAP.md) liste ce qui est ouvert, et les issues GitHub (dont le tableau de bord Renovate) portent les mises à jour de dépendances.
+Le document des epics reste la source des stories, et chaque story P0 et P1 est une issue GitHub, qui est la carte. Son titre commence par l'identifiant de la story (`E1-S5 …`), et son corps reprend le texte et les critères d'acceptation de l'epic. [`ROADMAP.md`](../ROADMAP.md) liste ce qui est ouvert, et les issues portent aussi les mises à jour de dépendances (tableau de bord Renovate, [#15](https://github.com/maximejolivet/pomodoro-accessibility/issues/15)).
 
 ## Limites de travail en cours
 
@@ -99,7 +99,7 @@ Work flows continuously. There are no fixed sprints. A new card starts when a sl
 
 Each card matches a story, named with its epic identifier: for example `E1-S5 − / + buttons`. [`ROADMAP.md`](../ROADMAP.md) items that have no story keep their own title.
 
-The epics document stays the source of the stories. [`ROADMAP.md`](../ROADMAP.md) lists what is open, and GitHub issues (including the Renovate dashboard) carry the dependency updates.
+The epics document stays the source of the stories, and each P0 and P1 story is a GitHub issue, which is the card. Its title starts with the story identifier (`E1-S5 …`), and its body repeats the epic's text and acceptance criteria. [`ROADMAP.md`](../ROADMAP.md) lists what is open, and the issues also carry the dependency updates (Renovate dashboard, [#15](https://github.com/maximejolivet/pomodoro-accessibility/issues/15)).
 
 ## Work-in-progress limits
 
