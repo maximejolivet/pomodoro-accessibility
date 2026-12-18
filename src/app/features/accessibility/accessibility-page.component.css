@@ -105,7 +105,8 @@
 }
 
 #contenu-principal:focus {
-  outline: none;
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
 }
 
 .accessibility-container {
