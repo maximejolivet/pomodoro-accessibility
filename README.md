@@ -76,7 +76,7 @@ reste. Ce n'est ni un manque de volonté ni de la mauvaise humeur : c'est une au
 percevoir la durée. Un disque qui rétrécit remplace un calcul par une image.
 
 **TDAH** - estimer la durée, démarrer, s'arrêter à temps.
-→ Un repère visuel, des sessions courtes suivies de pauses, un mode *Focus TDAH*.
+→ Un repère visuel, des sessions courtes suivies de pauses, un mode _Focus TDAH_.
 
 **Autisme** - passer d'une activité à une autre, supporter l'imprévu et le bruit.
 → Des paliers annoncés à l'avance, des routines en images, des sons doux et désactivables.
@@ -131,7 +131,7 @@ d'obstacles inutiles. Un minuteur visuel est un outil simple, discret et sans co
   petit-déjeuner, dents, cartable - chacune avec son image et sa durée
 - 🔁 **Tours et secondes** - une étape dure de 5 s à 60 min, une routine se rejoue jusqu'à
   20 fois : « effort 20 s, repos 10 s » × 8, c'est un Tabata
-- 🎨 **Mode sport** - une routine marquée *entraînement* teinte toute la page de la couleur de
+- 🎨 **Mode sport** - une routine marquée _entraînement_ teinte toute la page de la couleur de
   l'étape : rouge à l'effort, vert au repos
 - 🔁 **Enchaînement automatique** - travail → pause → travail, avec une pause longue tous les
   4 cycles (désactivable)
@@ -148,8 +148,6 @@ d'obstacles inutiles. Un minuteur visuel est un outil simple, discret et sans co
   écouter sans regarder (désactivé par défaut)
 - 📲 **Notifications** - alertes même téléphone verrouillé ou application en arrière-plan, avec
   les mêmes sons que l'application
-- 🧪 **Test de notification** - un bouton programme une notification à cinq secondes : le temps de
-  verrouiller l'écran, et de savoir avant d'en avoir besoin si l'appareil prévient
 - ⏱️ **+5 min automatique** - à 0, cinq minutes de plus pour terminer ce qui est en cours
   (désactivable)
 
@@ -185,16 +183,16 @@ Récupère la dernière version sur la [page des releases](https://github.com/ma
 
 ## Comment s'en servir
 
-| Geste                        | Action                                                                                                    |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------- |
-| **Toucher** le cadran ou ▶   | Démarrer, mettre en pause ou reprendre                                                                    |
-| **Glisser** sur le cadran    | Régler les minutes (0 → 60)                                                                               |
-| **−** / **+** sous le cadran | Retirer ou ajouter une minute ; appui maintenu pour défiler                                               |
-| ↺                            | Remettre à zéro                                                                                           |
-| ⚙︎ → **Modes**                | Choisir, créer, modifier ou supprimer un mode                                                             |
-| ⚙︎ → **Modes** → *Routines*   | Lancer une routine, en créer une, réordonner ses étapes                                                   |
-| ⚙︎ → **Modes** → ✎ → *Tours*  | Rejouer la suite d'étapes : huit tours pour un Tabata                                                     |
-| **Toucher** une étape        | Aller directement à cette étape de la routine ; ✕ pour quitter la routine                                 |
+| Geste                        | Action                                                                                         |
+| ---------------------------- | ---------------------------------------------------------------------------------------------- |
+| **Toucher** le cadran ou ▶   | Démarrer, mettre en pause ou reprendre                                                         |
+| **Glisser** sur le cadran    | Régler les minutes (0 → 60)                                                                    |
+| **−** / **+** sous le cadran | Retirer ou ajouter une minute ; appui maintenu pour défiler                                    |
+| ↺                            | Remettre à zéro                                                                                |
+| ⚙︎ → **Modes**                | Choisir, créer, modifier ou supprimer un mode                                                  |
+| ⚙︎ → **Modes** → _Routines_   | Lancer une routine, en créer une, réordonner ses étapes                                        |
+| ⚙︎ → **Modes** → ✎ → _Tours_  | Rejouer la suite d'étapes : huit tours pour un Tabata                                          |
+| **Toucher** une étape        | Aller directement à cette étape de la routine ; ✕ pour quitter la routine                      |
 | ⚙︎ → **Réglages**             | Mode sombre, sons, alerte visuelle, annonce vocale, +5 min, enchaînement, écran allumé, langue |
 
 <p align="center">
@@ -239,7 +237,7 @@ L'application est pensée pour être utilisable par tout le monde :
   0,6 Hz, cinq fois sous le seuil des trois éclats par seconde qui peuvent déclencher une crise
   d'épilepsie photosensible (WCAG 2.3.1) - et elle se fige si l'appareil demande moins de mouvement.
 - 🗣️ **Sans regarder le cadran** : l'annonce vocale dit le temps restant aux paliers ou à chaque minute,
-  avec la voix de l'appareil, hors ligne (⚙︎ → *Annonce vocale*).
+  avec la voix de l'appareil, hors ligne (⚙︎ → _Annonce vocale_).
 - 👁️ **Lisible pour tous** : contrastes soignés, mode sombre, couleurs toujours accompagnées d'un nom.
 - 🖼️ **Sans savoir lire** : chaque étape d'une routine porte un pictogramme avant son nom, et la
   bande montre ce qui est fait, ce qui se joue et ce qui vient après.
@@ -391,7 +389,7 @@ lack of willpower or a bad mood; it is a different way of perceiving duration. A
 disc replaces a calculation with an image.
 
 **ADHD** - estimating duration, starting, stopping on time.
-→ A visual cue, short sessions followed by breaks, a *Focus TDAH* mode.
+→ A visual cue, short sessions followed by breaks, a _Focus TDAH_ mode.
 
 **Autism** - switching activities, coping with the unexpected and with noise.
 → Milestones announced in advance, routines in pictures, soft sounds that can be turned off.
@@ -447,7 +445,7 @@ visual timer is a simple, discreet and free tool at that level.
   teeth, school bag - each with its picture and its length
 - 🔁 **Rounds and seconds** - a step lasts from 5 s to 60 min, a routine replays up to 20 times:
   "work 20 s, rest 10 s" × 8 is a Tabata
-- 🎨 **Workout mode** - a routine marked *workout* tints the whole page with the step's colour:
+- 🎨 **Workout mode** - a routine marked _workout_ tints the whole page with the step's colour:
   red for work, green for rest
 - 🔁 **Automatic chaining** - work → break → work, with a long break every 4 cycles (can be
   turned off)
@@ -464,8 +462,6 @@ visual timer is a simple, discreet and free tool at that level.
   instead of looking (off by default)
 - 📲 **Notifications** - alerts even with a locked phone or the app in the background, with the
   same sounds as the app
-- 🧪 **Notification test** - a button schedules a notification five seconds out: time enough to
-  lock the screen, and to know the device warns you before you need it
 - ⏱️ **Automatic +5 min** - at 0, five more minutes to finish what you're doing (can be turned
   off)
 
@@ -501,17 +497,17 @@ Get the latest version from the [Releases page](https://github.com/maximejolivet
 
 ## How to use it
 
-| Gesture                        | Action                                                                                         |
-| ------------------------------ | ---------------------------------------------------------------------------------------------- |
-| **Tap** the dial or ▶          | Start, pause or resume                                                                         |
-| **Drag** on the dial           | Set the minutes (0 → 60)                                                                       |
-| **−** / **+** under the dial   | Remove or add a minute; press and hold to run through them                                     |
-| ↺                              | Reset                                                                                          |
-| ⚙︎ → **Modes**                  | Choose, create, edit or delete a mode                                                          |
-| ⚙︎ → **Modes** → *Routines*     | Start a routine, create one, reorder its steps                                                 |
-| ⚙︎ → **Modes** → ✎ → *Rounds*   | Replay the steps: eight rounds for a Tabata                                                    |
-| **Tap** a step                 | Jump straight to that step of the routine; ✕ leaves the routine                                |
-| ⚙︎ → **Settings**               | Dark mode, sounds, visual alert, spoken time, +5 min, chaining, screen on, language |
+| Gesture                      | Action                                                                              |
+| ---------------------------- | ----------------------------------------------------------------------------------- |
+| **Tap** the dial or ▶        | Start, pause or resume                                                              |
+| **Drag** on the dial         | Set the minutes (0 → 60)                                                            |
+| **−** / **+** under the dial | Remove or add a minute; press and hold to run through them                          |
+| ↺                            | Reset                                                                               |
+| ⚙︎ → **Modes**                | Choose, create, edit or delete a mode                                               |
+| ⚙︎ → **Modes** → _Routines_   | Start a routine, create one, reorder its steps                                      |
+| ⚙︎ → **Modes** → ✎ → _Rounds_ | Replay the steps: eight rounds for a Tabata                                         |
+| **Tap** a step               | Jump straight to that step of the routine; ✕ leaves the routine                     |
+| ⚙︎ → **Settings**             | Dark mode, sounds, visual alert, spoken time, +5 min, chaining, screen on, language |
 
 <p align="center">
   <img src="docs/screenshot-routine.png" alt="The morning routine loaded, with the strip of its four steps" width="260">
@@ -554,7 +550,7 @@ The app is designed to be usable by everyone:
   the three-flashes-per-second threshold that can trigger a photosensitive seizure (WCAG 2.3.1) -
   and it holds still if your device asks for less motion.
 - 🗣️ **Without looking at the dial**: spoken time reads the minutes left at the milestones or every
-  minute, with the device voice, offline (⚙︎ → *Spoken time*).
+  minute, with the device voice, offline (⚙︎ → _Spoken time_).
 - 👁️ **Readable for all**: careful contrast, dark mode, colors always paired with a name.
 - 🖼️ **Without reading**: every step of a routine carries a picture before its name, and the strip
   shows what is done, what is playing and what comes next.
