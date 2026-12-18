@@ -132,7 +132,7 @@ d'obstacles inutiles. Un minuteur visuel est un outil simple, discret et sans co
 - 🧩 **Routines en pictogrammes** - une suite d'étapes qui s'enchaînent - s'habiller,
   petit-déjeuner, dents, cartable - chacune avec son image et sa durée
 - 🔁 **Tours et secondes** - une étape dure de 5 s à 60 min, une routine se rejoue jusqu'à
-  20 fois : « effort 20 s, repos 10 s » × 8, c'est un Tabata
+  6 fois : « effort 20 s, repos 10 s » × 6, c'est un Tabata
 - 🎨 **Mode sport** - une routine marquée _entraînement_ teinte toute la page de la couleur de
   l'étape : rouge à l'effort, vert au repos
 - 🔁 **Enchaînement automatique** - travail → pause → travail, avec une pause longue tous les

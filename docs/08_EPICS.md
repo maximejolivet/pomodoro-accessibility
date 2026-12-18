@@ -40,7 +40,7 @@ Toutes les stories ci-dessous sont **livrées**.
 | E3-S2 | En tant qu'utilisateur, je veux charger une routine sans rien démarrer, et la quitter d'un bouton, afin de me préparer avant de commencer. | EF-ROU-5, 10 | 3 | P0 |
 | E3-S3 | En tant qu'utilisateur, je veux voir la bande des étapes et aller directement à l'une d'elles, afin de savoir où j'en suis. | EF-ROU-6, 7 | 3 | P0 |
 | E3-S4 | En tant qu'utilisateur, je veux que les étapes s'enchaînent seules, la suivante étant annoncée, afin de n'avoir rien à lire ni à relancer. | EF-ROU-8, 9 | 3 | P0 |
-| E3-S6 | En tant qu'utilisateur, je veux répéter une routine de 1 à 20 tours, le tour en cours étant annoncé, afin de suivre un entraînement. | EF-ROU-17, 18 | 3 | P1 |
+| E3-S6 | En tant qu'utilisateur, je veux répéter une routine de 1 à 6 tours, le tour en cours étant annoncé, afin de suivre un entraînement. | EF-ROU-17, 18 | 3 | P1 |
 | E3-S7 | En tant qu'utilisateur, je veux des étapes de quelques secondes, avec les trois dernières comptées et la suivante annoncée, afin d'enchaîner des exercices courts. | EF-ROU-20, 21, 22 | 3 | P1 |
 | E3-S8 | En tant qu'utilisateur, je veux des routines d'exemple, dont un Tabata, afin de comprendre le principe sans rien créer. | EF-ROU-3, 19 | 3 | P1 |
 | E3-S9 | En tant qu'utilisateur, je veux qu'une routine d'entraînement teinte toute la page de la couleur de l'étape, avec une horloge agrandie, afin de la lire de loin. | EF-ROU-23, 24, 25 | 3 | P1 |
@@ -180,7 +180,7 @@ Every story below is **delivered**.
 | E3-S2 | As a user, I want to load a routine without starting anything, and to leave it with one button, so that I can get ready before beginning. | EF-ROU-5, 10 | 3 | P0 |
 | E3-S3 | As a user, I want to see the strip of steps and jump straight to one of them, so that I know where I am. | EF-ROU-6, 7 | 3 | P0 |
 | E3-S4 | As a user, I want the steps to chain on their own, with the next one announced, so that I have nothing to read or restart. | EF-ROU-8, 9 | 3 | P0 |
-| E3-S6 | As a user, I want to repeat a routine from 1 to 20 rounds, with the current round announced, so that I can follow a workout. | EF-ROU-17, 18 | 3 | P1 |
+| E3-S6 | As a user, I want to repeat a routine from 1 to 6 rounds, with the current round announced, so that I can follow a workout. | EF-ROU-17, 18 | 3 | P1 |
 | E3-S7 | As a user, I want steps of a few seconds, with the last three counted and the next one announced, so that I can chain short exercises. | EF-ROU-20, 21, 22 | 3 | P1 |
 | E3-S8 | As a user, I want example routines, including a Tabata, so that I understand the idea without creating anything. | EF-ROU-3, 19 | 3 | P1 |
 | E3-S9 | As a user, I want a training routine to tint the whole page with the colour of the step, with an enlarged clock, so that I can read it from afar. | EF-ROU-23, 24, 25 | 3 | P1 |
