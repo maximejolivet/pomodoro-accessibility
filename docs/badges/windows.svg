@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="54" viewBox="0 0 180 54" role="img" aria-label="ZIP Windows">
+  <title>ZIP Windows</title>
+  <rect x=".5" y=".5" width="179" height="53" rx="9" fill="#000" stroke="#a6a6a6"/>
+  <g transform="translate(16 13) scale(1.2)" fill="#fff"><rect x="2" y="2" width="9" height="9" rx="1"/><rect x="13" y="2" width="9" height="9" rx="1"/><rect x="2" y="13" width="9" height="9" rx="1"/><rect x="13" y="13" width="9" height="9" rx="1"/></g>
+  <text x="56" y="23" fill="#fff" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11">ZIP · x64</text>
+  <text x="56" y="43" fill="#fff" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="600">Windows</text>
+</svg>

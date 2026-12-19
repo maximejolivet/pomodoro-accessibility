@@ -37,9 +37,8 @@ The versions in use are listed in the [TRD](docs/04_TRD.md).
 - [ ] **GitHub Actions**: pin the actions by SHA (Renovate can do it with its `helpers:pinGitHubActionDigests` preset).
 - [ ] **Deprecated Angular packages**: `@angular/animations` (move to `animate.enter` / `animate.leave`). Remove
       `@angular/platform-browser-dynamic`: nothing in `src/` imports it, but removing it changes the lockfile.
-- [ ] Major upgrades, one at a time, each with a full test run: Electron 45, TypeScript 7, `uuid` 14
-      (also drop the `overrides` entry), Gradle and the Android Gradle plugin 9, Node 26
-      (`engines`, `.nvmrc` and the CI workflow change together).
+- [ ] Major upgrades, one at a time, each with a full test run: TypeScript 7, `uuid` 14
+      (also drop the `overrides` entry).
 
 ## Accessibility
 

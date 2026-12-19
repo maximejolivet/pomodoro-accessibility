@@ -303,7 +303,7 @@ Aucun serveur, aucune requête sortante, aucun compte. La surface d'attaque, la 
 ## Environnements
 
 Le build web est un ensemble de fichiers statiques : n'importe quel hébergement statique convient,
-sans variable d'environnement ni service annexe. Les versions mobiles sont produites depuis Android Studio. Il n'existe pas de versions publiées : seule la dernière version de `main` est
+sans variable d'environnement ni service annexe. Les versions mobiles sont produites depuis Android Studio. Les builds publiés figurent sur la page des releases ; seule la dernière version de `main` est
 maintenue.
 
 ## Contrôles qualité
@@ -633,7 +633,7 @@ No server, no outgoing request, no account. The attack surface, privacy and vuln
 ## Environments
 
 The web build is a set of static files: any static host will do, with no environment variable and no add-on service. The mobile
-versions are produced from Android Studio. There are no published versions: only the latest version of `main` is maintained.
+versions are produced from Android Studio. Published builds are listed on the Releases page; only the latest version of `main` is maintained.
 
 ## Quality checks
 

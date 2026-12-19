@@ -2,7 +2,7 @@
 
 ## Versions prises en charge
 
-Pomodoro Accessibilité n'a pas de versions publiées : seule la dernière version de la branche `main`
+Les builds publiés sont listés sur la page des releases ; seule la dernière version de la branche `main`
 reçoit des correctifs de sécurité.
 
 ## Signaler une vulnérabilité
@@ -55,7 +55,7 @@ widget) et les scripts de build de ce dépôt.
 
 ## Supported versions
 
-Pomodoro Accessibilité has no published releases: only the latest version of the `main` branch receives
+Published builds are listed on the Releases page; only the latest version of the `main` branch receives
 security fixes.
 
 ## Reporting a vulnerability

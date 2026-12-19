@@ -72,7 +72,7 @@ introduire de pression ni de jugement.
 | ------------------------ | ---------------- | --------------------------------------------------------- |
 | Web (navigateur moderne) | Cible principale | Sons Web Audio, Wake Lock si disponible                   |
 | Android                  | Via Capacitor    | Notifications locales avec canaux sonores       |
-| macOS, Windows           | Via Electron     | Application de bureau (lancement local, non distribuée), notifications du système |
+| macOS, Windows           | Via Electron     | Application de bureau (builds non signés publiés sur la page des releases), notifications du système |
 
 ### Écrans
 
@@ -191,7 +191,7 @@ passes, so that a calculation is replaced by an image. Add to it the mechanisms 
 | -------------------- | ------------- | ------------------------------------------------ |
 | Web (modern browser) | Main target   | Web Audio sounds, Wake Lock where available      |
 | Android              | Via Capacitor | Local notifications with sound channels |
-| macOS, Windows       | Via Electron  | Desktop app (local run, not distributed), system notifications |
+| macOS, Windows       | Via Electron  | Desktop app (unsigned builds published on the Releases page), system notifications |
 
 ### Screens
 
