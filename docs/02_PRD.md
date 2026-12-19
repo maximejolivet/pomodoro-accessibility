@@ -70,7 +70,7 @@ introduire de pression ni de jugement.
 
 ## Versions
 
-- **Version publiée** : 1.0 (`1.0.0` dans `package.json`).
+- **Version publiée** : 1.0.1 (`1.0.1` dans `package.json`).
 
 - **Maintenance** : seule la dernière version de `main` reçoit des correctifs ; il n'y a pas de versions anciennes publiées.
 
@@ -84,7 +84,7 @@ introduire de pression ni de jugement.
 | ------------------------ | ---------------- | --------------------------------------------------------- |
 | Web (navigateur moderne) | Cible principale | Sons Web Audio, Wake Lock si disponible                   |
 | Android                  | Via Capacitor    | Notifications locales avec canaux sonores       |
-| macOS, Windows           | Via Electron     | Application de bureau (lancement local, non distribuée), notifications du système |
+| macOS, Windows           | Via Electron     | Application de bureau (builds non signés publiés sur la page des releases), notifications du système |
 
 ### Écrans
 
@@ -497,7 +497,7 @@ Publiés dans la déclaration d'accessibilité :
 | ----------- | -------------------------------------------------------------------------------------------------- |
 | Navigateurs | Navigateurs modernes supportant Web Audio et les propriétés logiques CSS                           |
 | Android     | Notifications à canaux ; la permission d'alarme exacte peut être nécessaire à partir d'Android 12  |
-| macOS, Windows | Application Electron (lancement local, non distribuée) |
+| macOS, Windows | Application Electron (builds non signés publiés sur la page des releases) |
 | Écrans      | Conception mobile d'abord ; thème clair et sombre ; sens d'écriture gauche→droite et droite→gauche |
 
 ### Maintenabilité
@@ -627,7 +627,7 @@ passes, so that a calculation is replaced by an image. Add to it the mechanisms 
 
 ## Versions
 
-- **Published version**: 1.0 (`1.0.0` in `package.json`).
+- **Published version**: 1.0.1 (`1.0.1` in `package.json`).
 
 - **Maintenance**: only the latest version of `main` receives fixes; no older versions are published.
 
@@ -641,7 +641,7 @@ passes, so that a calculation is replaced by an image. Add to it the mechanisms 
 | -------------------- | ------------- | ------------------------------------------------ |
 | Web (modern browser) | Main target   | Web Audio sounds, Wake Lock where available      |
 | Android              | Via Capacitor | Local notifications with sound channels |
-| macOS, Windows       | Via Electron  | Desktop app (local run, not distributed), system notifications |
+| macOS, Windows       | Via Electron  | Desktop app (unsigned builds published on the Releases page), system notifications |
 
 ### Screens
 
@@ -1048,7 +1048,7 @@ Published in the accessibility statement:
 | -------- | --------------------------------------------------------------------------------------------- |
 | Browsers | Modern browsers supporting Web Audio and CSS logical properties                               |
 | Android  | Channel-based notifications; the exact alarm permission may be required from Android 12       |
-| macOS, Windows | Electron app (local run, not distributed) |
+| macOS, Windows | Electron app (unsigned builds published on the Releases page) |
 | Screens  | Mobile-first design; light and dark themes; left-to-right and right-to-left writing direction |
 
 ### Maintainability

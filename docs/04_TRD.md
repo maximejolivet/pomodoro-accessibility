@@ -6,7 +6,7 @@
 | ----------- | -------------------------------------------------------------------------------------------------- |
 | Navigateurs | Navigateurs modernes supportant Web Audio et les propriétés logiques CSS                           |
 | Android     | Notifications à canaux ; la permission d'alarme exacte peut être nécessaire à partir d'Android 12  |
-| macOS, Windows | Application Electron (lancement local, non distribuée) |
+| macOS, Windows | Application Electron, publiée en builds non signés (page des releases) |
 | Écrans      | Conception mobile d'abord ; thème clair et sombre ; sens d'écriture gauche→droite et droite→gauche |
 
 ## Technologies
@@ -17,12 +17,12 @@
 | Langage               | TypeScript                    | 6                              | Typage strict du domaine                                      |
 | Flux asynchrones      | RxJS                          | 7.8                            | Ticks du décompte                                             |
 | Styles                | Tailwind CSS + PostCSS        | 4 / 8                          | Utilitaires, jetons de thème                                  |
-| Natif                 | Capacitor                     | 8                              | Pont web ↔ Android                                      |
-| Bureau                | Electron                      | 44 / 26                        | Application macOS et Windows, lancement local (non distribuée) |
-| Widget Android        | Java, `AppWidgetProvider`     | Android 7+ (API 24)            | Widget d'écran d'accueil                                      |
+| Natif                 | Capacitor                     | 9                              | Pont web ↔ Android                                      |
+| Bureau                | Electron                      | 45.8                           | Application macOS et Windows, publiée en builds non signés      |
+| Widget Android        | Java, `AppWidgetProvider`     | Android 8+ (API 26, `minSdk`)  | Widget d'écran d'accueil                                      |
 | Tests unitaires       | Karma + Jasmine               | 6 / 7                          | Outillage en place, **aucune spécification écrite à ce jour** |
-| Tests d'accessibilité | Playwright + axe-core         | 1.63 / 4.13                    | Non-régression RGAA / WCAG                                    |
-| Exécution             | Node.js                       | ^24.15.0 (`engines`, `.nvmrc`) | Outillage et scripts                                          |
+| Tests d'accessibilité | Playwright + axe-core         | 1.66 / 4.13                    | Non-régression RGAA / WCAG                                    |
+| Exécution             | Node.js                       | ^26.13.1 (`engines`), 26 (`.nvmrc`) | Outillage et scripts                                    |
 
 Plugins Capacitor : `@capacitor/app`, `@capacitor/local-notifications`, plus les plugins locaux Android `WidgetBridge` et `LiveStatus`.
 
@@ -130,7 +130,7 @@ Icônes et écrans de lancement des deux plateformes sont générés par `make i
 
 ### Application de bureau (Electron)
 
-L'application tourne aussi sur macOS et Windows, dans une fenêtre Electron (`electron/`) qui charge le build web (`dist/pomodoro-tdah/browser`). Elle se lance en local depuis les sources (`make electron-dev`) : aucun binaire macOS ou Windows n'est produit ni distribué, la configuration `electron-builder` ayant été retirée. Seul l'APK Android est publié.
+L'application tourne aussi sur macOS et Windows, dans une fenêtre Electron (`electron/`) qui charge le build web (`dist/pomodoro-tdah/browser`). Elle se lance en local depuis les sources (`make electron-dev`, macOS) et se publie en builds macOS et Windows non signés, sur la page des releases (voir « Publication des builds »). Il n'existe ni cible `make` ni configuration `electron-builder` pour le packaging : il se fait à la main.
 
 - **Fenêtre** : 1100 × 800 par défaut, 360 × 600 au minimum. `contextIsolation` est actif et `nodeIntegration` coupé ; les liens externes s'ouvrent dans le navigateur par défaut.
 - **Passerelle** : `electron/preload.js` n'expose à la page que `window.electronAPI` : la plateforme et les fonctions de notification (programmer, tout annuler, changement d'état).
@@ -285,8 +285,15 @@ La version de Node vient de `.nvmrc` ; le cache npm est activé.
 ### Déploiement
 
 Le build web est un ensemble de fichiers statiques : n'importe quel hébergement statique convient,
-sans variable d'environnement ni service annexe. Les versions mobiles sont produites depuis Android Studio. Il n'existe pas de versions publiées : seule la dernière version de `main` est
+sans variable d'environnement ni service annexe. Les versions mobiles sont produites depuis Android Studio. Les builds publiés figurent sur la page des releases ; seule la dernière version de `main` est
 maintenue.
+
+#### Publication des builds
+
+- **Android** (APK signé) : `npm run build && npx cap sync android`, puis `cd android && ANDROID_HOME=<SDK> ./gradlew assembleRelease`. La signature lit `POMODORO_RELEASE_STORE_FILE`, `POMODORO_RELEASE_STORE_PASSWORD`, `POMODORO_RELEASE_KEY_ALIAS` et `POMODORO_RELEASE_KEY_PASSWORD` dans `~/.gradle/gradle.properties`, hors du dépôt. Sans ces propriétés, le build release n'est pas signé. Sortie : `android/app/build/outputs/apk/release/app-release.apk`.
+- **macOS et Windows** (builds non signés) : copier `electron/` et `dist/pomodoro-tdah/browser` dans un dossier de travail, avec un `package.json` minimal (`main` : `electron/main.js`, même `version` que le projet, et `electron` en devDependency à la version du projet). Puis `npx @electron/packager . "Pomodoro Accessibilité" --platform=darwin,win32 --arch=arm64,x64 --asar`. Archiver avec `ditto -c -k --sequesterRsrc --keepParent`.
+- **Avant de publier** : incrémenter `version` dans `package.json` et `versionName` dans `android/app/build.gradle`, et surtout `versionCode` (sans cela, l'APK ne peut pas mettre à jour une installation existante). Publier ensuite la release avec les SHA-256 des fichiers.
+- **Non faits** : signature Apple (certificat Developer ID et notarisation) et signature Windows (certificat Authenticode). Sans eux, macOS et Windows affichent un avertissement au premier lancement.
 
 ## Sécurité et confidentialité
 
@@ -356,7 +363,7 @@ alternative et améliorée) où les symboles sont déjà ceux de la personne.
 | -------- | --------------------------------------------------------------------------------------------- |
 | Browsers | Modern browsers supporting Web Audio and CSS logical properties                               |
 | Android  | Channel-based notifications; the exact alarm permission may be required from Android 12       |
-| macOS, Windows | Electron app (local run, not distributed) |
+| macOS, Windows | Electron app, published as unsigned builds (Releases page) |
 | Screens  | Mobile-first design; light and dark themes; left-to-right and right-to-left writing direction |
 
 ## Technologies
@@ -367,12 +374,12 @@ alternative et améliorée) où les symboles sont déjà ceux de la personne.
 | Language             | TypeScript                    | 6                              | Strict typing of the domain                            |
 | Asynchronous streams | RxJS                          | 7.8                            | Countdown ticks                                        |
 | Styles               | Tailwind CSS + PostCSS        | 4 / 8                          | Utilities, theme tokens                                |
-| Native               | Capacitor                     | 8                              | Web ↔ Android bridge                             |
-| Desktop              | Electron                      | 44 / 26                        | macOS and Windows app, local run (not distributed) |
-| Android widget       | Java, `AppWidgetProvider`     | Android 7+ (API 24)            | Home screen widget                                     |
+| Native               | Capacitor                     | 9                              | Web ↔ Android bridge                             |
+| Desktop              | Electron                      | 45.8                           | macOS and Windows app, published as unsigned builds |
+| Android widget       | Java, `AppWidgetProvider`     | Android 8+ (API 26, `minSdk`)  | Home screen widget                                     |
 | Unit tests           | Karma + Jasmine               | 6 / 7                          | Tooling in place, **no specification written to date** |
-| Accessibility tests  | Playwright + axe-core         | 1.63 / 4.13                    | RGAA / WCAG regression testing                         |
-| Runtime              | Node.js                       | ^24.15.0 (`engines`, `.nvmrc`) | Tooling and scripts                                    |
+| Accessibility tests  | Playwright + axe-core         | 1.66 / 4.13                    | RGAA / WCAG regression testing                         |
+| Runtime              | Node.js                       | ^26.13.1 (`engines`), 26 (`.nvmrc`) | Tooling and scripts                                |
 
 Capacitor plugins: `@capacitor/app`, `@capacitor/local-notifications`, plus the local Android plugins `WidgetBridge` and `LiveStatus`.
 
@@ -471,7 +478,7 @@ from `resources/app-icon.svg` and `resources/app-icon-foreground.svg` - see "Mob
 
 ### Desktop app (Electron)
 
-The application also runs on macOS and Windows, in an Electron window (`electron/`) that loads the web build (`dist/pomodoro-tdah/browser`). It runs locally from the sources (`make electron-dev`): no macOS or Windows binary is built or distributed, since the `electron-builder` configuration was removed. Only the Android APK is released.
+The application also runs on macOS and Windows, in an Electron window (`electron/`) that loads the web build (`dist/pomodoro-tdah/browser`). It runs locally from the sources (`make electron-dev`, macOS) and is published as unsigned macOS and Windows builds on the Releases page (see "Publishing builds"). There is no `make` target or `electron-builder` configuration for packaging: it is done by hand.
 
 - **Window**: 1100 × 800 by default, 360 × 600 at the least. `contextIsolation` is on and `nodeIntegration` off; external links open in the default browser.
 - **Bridge**: `electron/preload.js` exposes only `window.electronAPI` to the page: the platform and the notification functions (schedule, cancel all, app state).
@@ -621,7 +628,14 @@ The Node version comes from `.nvmrc`; the npm cache is enabled.
 ### Deployment
 
 The web build is a set of static files: any static host will do, with no environment variable and no add-on service. The mobile
-versions are produced from Android Studio. There are no published versions: only the latest version of `main` is maintained.
+versions are produced from Android Studio. Published builds are listed on the Releases page; only the latest version of `main` is maintained.
+
+#### Publishing builds
+
+- **Android** (signed APK): `npm run build && npx cap sync android`, then `cd android && ANDROID_HOME=<SDK> ./gradlew assembleRelease`. Signing reads `POMODORO_RELEASE_STORE_FILE`, `POMODORO_RELEASE_STORE_PASSWORD`, `POMODORO_RELEASE_KEY_ALIAS` and `POMODORO_RELEASE_KEY_PASSWORD` from `~/.gradle/gradle.properties`, outside the repository. Without them, the release build is unsigned. Output: `android/app/build/outputs/apk/release/app-release.apk`.
+- **macOS and Windows** (unsigned builds): copy `electron/` and `dist/pomodoro-tdah/browser` into a working folder, with a minimal `package.json` (`main`: `electron/main.js`, the project's `version`, and `electron` as a devDependency at the project's version). Then `npx @electron/packager . "Pomodoro Accessibilité" --platform=darwin,win32 --arch=arm64,x64 --asar`. Archive with `ditto -c -k --sequesterRsrc --keepParent`.
+- **Before publishing**: bump `version` in `package.json` and `versionName` in `android/app/build.gradle`, and above all `versionCode` (otherwise the APK cannot update an existing install). Then publish the release with the SHA-256 of each file.
+- **Not done**: Apple signing (Developer ID certificate and notarisation) and Windows signing (Authenticode certificate). Without them, macOS and Windows show a warning on first launch.
 
 ## Security and privacy
 

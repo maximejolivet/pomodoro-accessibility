@@ -176,12 +176,14 @@ verrouille : au retour, tout est à jour.
 ## Téléchargements
 
 <p align="center">
-<a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.0/Pomodoro-TDAH-1.0.0.apk"><img src="docs/badges/android.svg" alt="Télécharger pour Android (APK)" height="54"></a>
+<a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.1/Pomodoro-TDAH-1.0.1.apk"><img src="docs/badges/android.svg" alt="Télécharger pour Android (APK)" height="54"></a>
 </p>
 
 Récupère la dernière version sur la [page des releases](https://github.com/maximejolivet/pomodoro-accessibility/releases/latest) :
 
-- **Android** : `Pomodoro-TDAH-1.0.0.apk`
+- **Android** : `Pomodoro-TDAH-1.0.1.apk`
+- **macOS** (Apple Silicon) : `Pomodoro-Accessibilite-1.0.1-mac-arm64.zip` (non signé)
+- **Windows** (x64) : `Pomodoro-Accessibilite-1.0.1-win-x64.zip` (non signé)
 
 ## Comment s'en servir
 
@@ -274,7 +276,7 @@ et la CI les relance à chaque push.
 ![RxJS](https://img.shields.io/badge/RxJS-7-B7178C?logo=reactivex&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![PostCSS](https://img.shields.io/badge/PostCSS-8-DD3A0A?logo=postcss&logoColor=white)
-![Capacitor](https://img.shields.io/badge/Capacitor-8-119EFF?logo=capacitor&logoColor=white)
+![Capacitor](https://img.shields.io/badge/Capacitor-9-119EFF?logo=capacitor&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-26-5FA04E?logo=nodedotjs&logoColor=white)
 ![Jasmine](https://img.shields.io/badge/Jasmine-7-8A4182?logo=jasmine&logoColor=white)
 
@@ -489,12 +491,14 @@ when you come back, everything is up to date.
 ## Download
 
 <p align="center">
-<a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.0/Pomodoro-TDAH-1.0.0.apk"><img src="docs/badges/android.svg" alt="Download for Android (APK)" height="54"></a>
+<a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.1/Pomodoro-TDAH-1.0.1.apk"><img src="docs/badges/android.svg" alt="Download for Android (APK)" height="54"></a>
 </p>
 
 Get the latest version from the [Releases page](https://github.com/maximejolivet/pomodoro-accessibility/releases/latest):
 
-- **Android**: `Pomodoro-TDAH-1.0.0.apk`
+- **Android**: `Pomodoro-TDAH-1.0.1.apk`
+- **macOS** (Apple Silicon): `Pomodoro-Accessibilite-1.0.1-mac-arm64.zip` (unsigned)
+- **Windows** (x64): `Pomodoro-Accessibilite-1.0.1-win-x64.zip` (unsigned)
 
 ## How to use it
 
@@ -585,7 +589,7 @@ sizes; the modal focus trap; no horizontal scrolling at 320 px), and CI runs the
 ![RxJS](https://img.shields.io/badge/RxJS-7-B7178C?logo=reactivex&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![PostCSS](https://img.shields.io/badge/PostCSS-8-DD3A0A?logo=postcss&logoColor=white)
-![Capacitor](https://img.shields.io/badge/Capacitor-8-119EFF?logo=capacitor&logoColor=white)
+![Capacitor](https://img.shields.io/badge/Capacitor-9-119EFF?logo=capacitor&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-26-5FA04E?logo=nodedotjs&logoColor=white)
 ![Jasmine](https://img.shields.io/badge/Jasmine-7-8A4182?logo=jasmine&logoColor=white)
 
