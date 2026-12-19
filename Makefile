@@ -67,6 +67,7 @@ electron-package: build ## Package macOS (arm64) et Windows (x64), non signés, 
 	mkdir -p $(ELECTRON_DIR)/stage/dist/pomodoro-tdah
 	cp -R electron $(ELECTRON_DIR)/stage/
 	cp -R $(DIST) $(ELECTRON_DIR)/stage/dist/pomodoro-tdah/
+	sed -i '' 's|<base href="/">|<base href="./">|' $(ELECTRON_DIR)/stage/dist/pomodoro-tdah/browser/index.html # file:// : assets relatifs
 	node -e 'const p=require("./package.json");require("fs").writeFileSync(process.argv[1],JSON.stringify({name:"pomodoro-tdah",productName:"Pomodoro Accessibilité",version:p.version,main:"electron/main.js",private:true},null,2))' $(ELECTRON_DIR)/stage/package.json
 	npx -y @electron/packager $(ELECTRON_DIR)/stage "Pomodoro Accessibilité" --electron-version=$(ELECTRON_VERSION) --platform=darwin --arch=arm64 --asar --icon=electron/icon --out=$(ELECTRON_DIR)/out --overwrite
 	npx -y @electron/packager $(ELECTRON_DIR)/stage "Pomodoro Accessibilité" --electron-version=$(ELECTRON_VERSION) --platform=win32 --arch=x64 --asar --icon=electron/icon --out=$(ELECTRON_DIR)/out --overwrite
