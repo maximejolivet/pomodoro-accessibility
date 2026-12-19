@@ -130,7 +130,7 @@ Icônes et écrans de lancement des deux plateformes sont générés par `make i
 
 ### Application de bureau (Electron)
 
-L'application tourne aussi sur macOS et Windows, dans une fenêtre Electron (`electron/`) qui charge le build web (`dist/pomodoro-tdah/browser`). Elle se lance en local depuis les sources (`make electron-dev`, macOS) et se publie en builds macOS et Windows non signés, sur la page des releases (voir « Publication des builds »). Il n'existe ni cible `make` ni configuration `electron-builder` pour le packaging : il se fait à la main.
+L'application tourne aussi sur macOS et Windows, dans une fenêtre Electron (`electron/`) qui charge le build web (`dist/pomodoro-tdah/browser`). Elle se lance en local depuis les sources (`make electron-dev`, macOS) et se publie en builds macOS et Windows non signés, sur la page des releases (voir « Publication des builds »). Le packaging passe par `make electron-package`.
 
 - **Fenêtre** : 1100 × 800 par défaut, 360 × 600 au minimum. `contextIsolation` est actif et `nodeIntegration` coupé ; les liens externes s'ouvrent dans le navigateur par défaut.
 - **Passerelle** : `electron/preload.js` n'expose à la page que `window.electronAPI` : la plateforme et les fonctions de notification (programmer, tout annuler, changement d'état).
@@ -243,6 +243,7 @@ Lancer `make` seul affiche l'aide.
 | `make android`           | Ajoute la plateforme native (une seule fois)                                       |
 | `make open-android` | Sync puis ouvre Android Studio                                             |
 | `make electron-dev`                   | Build puis lance l'app Electron (macOS)                                            |
+| `make electron-package`               | Package macOS (arm64) et Windows (x64), non signés, dans `dist/electron/release`   |
 | `make clean`                          | Supprime `dist/`, `www/` et le cache Angular                                                   |
 
 La première exécution de `make test-a11y` demande le navigateur de test :
@@ -254,7 +255,7 @@ La première exécution de `make test-a11y` demande le navigateur de test :
 ### Commandes
 
 Le `Makefile` est le point d'entrée (`make` seul affiche l'aide) : `install`, `dev`, `build`,
-`watch`, `test`, `sync`, `sounds`, `icons`, `ui-icons`, `android`, `open-android`, `electron-dev`, `clean`.
+`watch`, `test`, `sync`, `sounds`, `icons`, `ui-icons`, `android`, `open-android`, `electron-dev`, `electron-package`, `clean`.
 Les scripts npm correspondants sont `start`, `build`, `watch`, `test`, `test:a11y`, `electron:dev`.
 
 ### Build web
@@ -291,7 +292,7 @@ maintenue.
 #### Publication des builds
 
 - **Android** (APK signé) : `npm run build && npx cap sync android`, puis `cd android && ANDROID_HOME=<SDK> ./gradlew assembleRelease`. La signature lit `POMODORO_RELEASE_STORE_FILE`, `POMODORO_RELEASE_STORE_PASSWORD`, `POMODORO_RELEASE_KEY_ALIAS` et `POMODORO_RELEASE_KEY_PASSWORD` dans `~/.gradle/gradle.properties`, hors du dépôt. Sans ces propriétés, le build release n'est pas signé. Sortie : `android/app/build/outputs/apk/release/app-release.apk`.
-- **macOS et Windows** (builds non signés) : copier `electron/` et `dist/pomodoro-tdah/browser` dans un dossier de travail, avec un `package.json` minimal (`main` : `electron/main.js`, même `version` que le projet, et `electron` en devDependency à la version du projet). Puis `npx @electron/packager . "Pomodoro Accessibilité" --platform=darwin,win32 --arch=arm64,x64 --asar`. Archiver avec `ditto -c -k --sequesterRsrc --keepParent`.
+- **macOS et Windows** (builds non signés) : `make electron-package`. La cible compile le web, copie `electron/` et le build dans `dist/electron/stage` avec un `package.json` minimal, package avec `@electron/packager` à la version d'Electron du projet, archive avec `ditto` et écrit `SHA256SUMS`. Sortie : `dist/electron/release/`.
 - **Avant de publier** : incrémenter `version` dans `package.json` et `versionName` dans `android/app/build.gradle`, et surtout `versionCode` (sans cela, l'APK ne peut pas mettre à jour une installation existante). Publier ensuite la release avec les SHA-256 des fichiers.
 - **Non faits** : signature Apple (certificat Developer ID et notarisation) et signature Windows (certificat Authenticode). Sans eux, macOS et Windows affichent un avertissement au premier lancement.
 
@@ -478,7 +479,7 @@ from `resources/app-icon.svg` and `resources/app-icon-foreground.svg` - see "Mob
 
 ### Desktop app (Electron)
 
-The application also runs on macOS and Windows, in an Electron window (`electron/`) that loads the web build (`dist/pomodoro-tdah/browser`). It runs locally from the sources (`make electron-dev`, macOS) and is published as unsigned macOS and Windows builds on the Releases page (see "Publishing builds"). There is no `make` target or `electron-builder` configuration for packaging: it is done by hand.
+The application also runs on macOS and Windows, in an Electron window (`electron/`) that loads the web build (`dist/pomodoro-tdah/browser`). It runs locally from the sources (`make electron-dev`, macOS) and is published as unsigned macOS and Windows builds on the Releases page (see "Publishing builds"). Packaging runs through `make electron-package`.
 
 - **Window**: 1100 × 800 by default, 360 × 600 at the least. `contextIsolation` is on and `nodeIntegration` off; external links open in the default browser.
 - **Bridge**: `electron/preload.js` exposes only `window.electronAPI` to the page: the platform and the notification functions (schedule, cancel all, app state).
@@ -586,6 +587,7 @@ Running `make` on its own shows the help.
 | `make android`           | Adds the native platform (once only)                                                    |
 | `make open-android` | Syncs, then opens Android Studio                                                |
 | `make electron-dev`                   | Builds then runs the Electron app (macOS)                                 |
+| `make electron-package`               | Packages unsigned macOS (arm64) and Windows (x64) builds into `dist/electron/release` |
 | `make clean`                          | Removes `dist/`, `www/` and the Angular cache                                                       |
 
 The first run of `make test-a11y` requires the test browser:
@@ -597,7 +599,7 @@ The first run of `make test-a11y` requires the test browser:
 ### Commands
 
 The `Makefile` is the entry point (`make` on its own shows the help): `install`, `dev`, `build`, `watch`, `test`, `sync`,
-`sounds`, `icons`, `ui-icons`, `android`, `open-android`, `electron-dev`, `clean`. The matching npm scripts are `start`, `build`, `watch`,
+`sounds`, `icons`, `ui-icons`, `android`, `open-android`, `electron-dev`, `electron-package`, `clean`. The matching npm scripts are `start`, `build`, `watch`,
 `test`, `test:a11y`, `electron:dev`.
 
 ### Web build
@@ -633,7 +635,7 @@ versions are produced from Android Studio. Published builds are listed on the Re
 #### Publishing builds
 
 - **Android** (signed APK): `npm run build && npx cap sync android`, then `cd android && ANDROID_HOME=<SDK> ./gradlew assembleRelease`. Signing reads `POMODORO_RELEASE_STORE_FILE`, `POMODORO_RELEASE_STORE_PASSWORD`, `POMODORO_RELEASE_KEY_ALIAS` and `POMODORO_RELEASE_KEY_PASSWORD` from `~/.gradle/gradle.properties`, outside the repository. Without them, the release build is unsigned. Output: `android/app/build/outputs/apk/release/app-release.apk`.
-- **macOS and Windows** (unsigned builds): copy `electron/` and `dist/pomodoro-tdah/browser` into a working folder, with a minimal `package.json` (`main`: `electron/main.js`, the project's `version`, and `electron` as a devDependency at the project's version). Then `npx @electron/packager . "Pomodoro Accessibilité" --platform=darwin,win32 --arch=arm64,x64 --asar`. Archive with `ditto -c -k --sequesterRsrc --keepParent`.
+- **macOS and Windows** (unsigned builds): `make electron-package`. The target builds the web app, copies `electron/` and the build into `dist/electron/stage` with a minimal `package.json`, packages with `@electron/packager` at the project's Electron version, archives with `ditto` and writes `SHA256SUMS`. Output: `dist/electron/release/`.
 - **Before publishing**: bump `version` in `package.json` and `versionName` in `android/app/build.gradle`, and above all `versionCode` (otherwise the APK cannot update an existing install). Then publish the release with the SHA-256 of each file.
 - **Not done**: Apple signing (Developer ID certificate and notarisation) and Windows signing (Authenticode certificate). Without them, macOS and Windows show a warning on first launch.
 

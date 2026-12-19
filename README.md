@@ -177,6 +177,8 @@ verrouille : au retour, tout est à jour.
 
 <p align="center">
 <a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.1/Pomodoro-TDAH-1.0.1.apk"><img src="docs/badges/android.svg" alt="Télécharger pour Android (APK)" height="54"></a>
+<a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.1/Pomodoro-Accessibilite-1.0.1-mac-arm64.zip"><img src="docs/badges/macos.svg" alt="Télécharger pour macOS (Apple Silicon, non signé)" height="54"></a>
+<a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.1/Pomodoro-Accessibilite-1.0.1-win-x64.zip"><img src="docs/badges/windows.svg" alt="Télécharger pour Windows (x64, non signé)" height="54"></a>
 </p>
 
 Récupère la dernière version sur la [page des releases](https://github.com/maximejolivet/pomodoro-accessibility/releases/latest) :
@@ -492,6 +494,8 @@ when you come back, everything is up to date.
 
 <p align="center">
 <a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.1/Pomodoro-TDAH-1.0.1.apk"><img src="docs/badges/android.svg" alt="Download for Android (APK)" height="54"></a>
+<a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.1/Pomodoro-Accessibilite-1.0.1-mac-arm64.zip"><img src="docs/badges/macos.svg" alt="Download for macOS (Apple Silicon, unsigned)" height="54"></a>
+<a href="https://github.com/maximejolivet/pomodoro-accessibility/releases/download/v1.0.1/Pomodoro-Accessibilite-1.0.1-win-x64.zip"><img src="docs/badges/windows.svg" alt="Download for Windows (x64, unsigned)" height="54"></a>
 </p>
 
 Get the latest version from the [Releases page](https://github.com/maximejolivet/pomodoro-accessibility/releases/latest):
