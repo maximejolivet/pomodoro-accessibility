@@ -292,7 +292,7 @@ maintenue.
 #### Publication des builds
 
 - **Android** (APK signé) : `npm run build && npx cap sync android`, puis `cd android && ANDROID_HOME=<SDK> ./gradlew assembleRelease`. La signature lit `POMODORO_RELEASE_STORE_FILE`, `POMODORO_RELEASE_STORE_PASSWORD`, `POMODORO_RELEASE_KEY_ALIAS` et `POMODORO_RELEASE_KEY_PASSWORD` dans `~/.gradle/gradle.properties`, hors du dépôt. Sans ces propriétés, le build release n'est pas signé. Sortie : `android/app/build/outputs/apk/release/app-release.apk`.
-- **macOS et Windows** (builds non signés) : `make electron-package`. La cible compile le web, copie `electron/` et le build dans `dist/electron/stage` avec un `package.json` minimal, package avec `@electron/packager` à la version d'Electron du projet, archive avec `ditto` et écrit `SHA256SUMS`. Sortie : `dist/electron/release/`.
+- **macOS et Windows** (builds non signés) : `make electron-package`. La cible compile le web, copie `electron/` et le build dans `dist/electron/stage` avec un `package.json` minimal, package avec `@electron/packager` à la version d'Electron du projet, re-signe ad-hoc l'app macOS (sinon Gatekeeper la déclare endommagée), archive avec `ditto` et écrit `SHA256SUMS`. Sortie : `dist/electron/release/`.
 - **Avant de publier** : incrémenter `version` dans `package.json` et `versionName` dans `android/app/build.gradle`, et surtout `versionCode` (sans cela, l'APK ne peut pas mettre à jour une installation existante). Publier ensuite la release avec les SHA-256 des fichiers.
 - **Non faits** : signature Apple (certificat Developer ID et notarisation) et signature Windows (certificat Authenticode). Sans eux, macOS et Windows affichent un avertissement au premier lancement.
 
@@ -635,7 +635,7 @@ versions are produced from Android Studio. Published builds are listed on the Re
 #### Publishing builds
 
 - **Android** (signed APK): `npm run build && npx cap sync android`, then `cd android && ANDROID_HOME=<SDK> ./gradlew assembleRelease`. Signing reads `POMODORO_RELEASE_STORE_FILE`, `POMODORO_RELEASE_STORE_PASSWORD`, `POMODORO_RELEASE_KEY_ALIAS` and `POMODORO_RELEASE_KEY_PASSWORD` from `~/.gradle/gradle.properties`, outside the repository. Without them, the release build is unsigned. Output: `android/app/build/outputs/apk/release/app-release.apk`.
-- **macOS and Windows** (unsigned builds): `make electron-package`. The target builds the web app, copies `electron/` and the build into `dist/electron/stage` with a minimal `package.json`, packages with `@electron/packager` at the project's Electron version, archives with `ditto` and writes `SHA256SUMS`. Output: `dist/electron/release/`.
+- **macOS and Windows** (unsigned builds): `make electron-package`. The target builds the web app, copies `electron/` and the build into `dist/electron/stage` with a minimal `package.json`, packages with `@electron/packager` at the project's Electron version, re-signs the macOS app ad-hoc (otherwise Gatekeeper reports it as damaged), archives with `ditto` and writes `SHA256SUMS`. Output: `dist/electron/release/`.
 - **Before publishing**: bump `version` in `package.json` and `versionName` in `android/app/build.gradle`, and above all `versionCode` (otherwise the APK cannot update an existing install). Then publish the release with the SHA-256 of each file.
 - **Not done**: Apple signing (Developer ID certificate and notarisation) and Windows signing (Authenticode certificate). Without them, macOS and Windows show a warning on first launch.
 
