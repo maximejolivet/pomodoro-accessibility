@@ -68,8 +68,8 @@ electron-package: build ## Package macOS (arm64) et Windows (x64), non signés, 
 	cp -R electron $(ELECTRON_DIR)/stage/
 	cp -R $(DIST) $(ELECTRON_DIR)/stage/dist/pomodoro-tdah/
 	node -e 'const p=require("./package.json");require("fs").writeFileSync(process.argv[1],JSON.stringify({name:"pomodoro-tdah",productName:"Pomodoro Accessibilité",version:p.version,main:"electron/main.js",private:true},null,2))' $(ELECTRON_DIR)/stage/package.json
-	npx -y @electron/packager $(ELECTRON_DIR)/stage "Pomodoro Accessibilité" --electron-version=$(ELECTRON_VERSION) --platform=darwin --arch=arm64 --asar --out=$(ELECTRON_DIR)/out --overwrite
-	npx -y @electron/packager $(ELECTRON_DIR)/stage "Pomodoro Accessibilité" --electron-version=$(ELECTRON_VERSION) --platform=win32 --arch=x64 --asar --out=$(ELECTRON_DIR)/out --overwrite
+	npx -y @electron/packager $(ELECTRON_DIR)/stage "Pomodoro Accessibilité" --electron-version=$(ELECTRON_VERSION) --platform=darwin --arch=arm64 --asar --icon=electron/icon --out=$(ELECTRON_DIR)/out --overwrite
+	npx -y @electron/packager $(ELECTRON_DIR)/stage "Pomodoro Accessibilité" --electron-version=$(ELECTRON_VERSION) --platform=win32 --arch=x64 --asar --icon=electron/icon --out=$(ELECTRON_DIR)/out --overwrite
 	codesign --force --deep --sign - "$(ELECTRON_DIR)/out/Pomodoro Accessibilité-darwin-arm64/Pomodoro Accessibilité.app"
 	mkdir -p $(ELECTRON_DIR)/release
 	cd $(ELECTRON_DIR)/out && ditto -c -k --sequesterRsrc --keepParent "Pomodoro Accessibilité-darwin-arm64" "../release/Pomodoro-Accessibilite-$(APP_VERSION)-mac-arm64.zip"
