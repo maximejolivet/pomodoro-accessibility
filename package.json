@@ -44,7 +44,7 @@
     "@tailwindcss/postcss": "^4.3.5",
     "@types/jasmine": "^7.0.0",
     "autoprefixer": "^10.7.1",
-    "electron": "^44.13.3",
+    "electron": "^45.8.2",
     "jasmine-core": "~7.1.0",
     "karma": "~6.4.4",
     "karma-chrome-launcher": "~3.2.0",
