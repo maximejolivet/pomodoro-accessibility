@@ -3,6 +3,7 @@ package com.maximejolivet.pomodorotdah;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
+import androidx.activity.EdgeToEdge;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
@@ -15,6 +16,7 @@ public class MainActivity extends BridgeActivity {
         // Plugin local à l'app : il s'enregistre avant que le bridge ne démarre.
         registerPlugin(WidgetBridgePlugin.class);
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
         // targetSdk 36 impose le bord-à-bord : setStatusBarColor est ignoré. On retire le contenu
         // sous la barre d'état et on laisse le fond noir de la fenêtre la peindre.
         View content = findViewById(android.R.id.content);
