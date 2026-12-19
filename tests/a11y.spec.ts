@@ -870,11 +870,17 @@ test.describe("tutoriel d'accueil", () => {
    * ne se trouve derrière son texte - le contraste est calculé contre le blanc du canevas
    * et le thème sombre paraît illisible.
    */
+  /**
+   * Attend que la vue soit en place ET que les animations sont finies : le fondu
+   * d'ouverture (0,2 s) fausse le contraste mesuré par axe, qui lit l'opacité en cours.
+   */
   async function settled(page: Page) {
     await page.waitForFunction(() => {
       const slide = document.querySelector('.tutorial .slide:not([inert])');
       const viewport = document.querySelector('.tutorial .viewport');
       if (!slide || !viewport) return false;
+      if (document.getAnimations().some((a) => a.playState === 'running'))
+        return false;
       return (
         Math.abs(
           slide.getBoundingClientRect().left -
